@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Split from '../components/Split.astro';
+import Education from '../components/Education.astro';
+---
+<Layout title="Education & Certifications — Datshin Abinanth Raj" description="Education, certifications and ongoing research of Datshin Abinanth Raj: BBA in Business IT at Haaga-Helia, thesis on AI adoption in BIM, Elements of AI.">
+  <section class="section" style="padding-top:9rem" aria-labelledby="ce-h">
+    <div class="wrap">
+      <p class="kicker">Education, research & certifications</p>
+      <Split lines={['Always building.', 'Always learning.']} tag="h1" size="h-xl" id="ce-h" />
+      <div style="margin-top:3rem"><Education filters /></div>
+    </div>
+  </section>
+</Layout>

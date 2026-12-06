@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Split from '../../components/Split.astro';
+import Visual from '../../components/Visual.astro';
+import Frame from '../../components/Frame.astro';
+import { projects, site } from '../../data/profile';
+export function getStaticPaths() { return projects.map((p) => ({ params: { slug: p.slug }, props: { p: p } })); }
+const { p } = Astro.props;
+const i = projects.findIndex((x) => x.slug === p.slug);
+const next = projects[(i + 1) % projects.length];
+const words = p.title.split(' ');
+const lines = words.length > 2 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : [p.title];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title, description: p.short,
+  author: { '@type': 'Person', name: site.fullName, url: site.url }, dateCreated: p.year.slice(0, 4), keywords: p.tags.join(', '),
+  ...(p.github ? { codeRepository: p.github } : {}), url: `${site.url}/projects/${p.slug}`,
+};
+const s = p.study;
+---
+<Layout title={`${p.title} — Case study | Datshin Abinanth Raj`} description={`${p.kicker}. ${p.short}`} jsonld={[ld]}>
+  <article>
+    <header class="section ch" aria-labelledby="c-h">
+      <div class="wrap">
+        <a class="tlink" href="/projects">← All projects</a>
+        <p class="kicker" style="margin-top:2rem">{String(i + 1).padStart(2, '0')} · {p.type} · {p.year}</p>
+        <Split lines={lines} tag="h1" size="h-xl" id="c-h" />
+        <p class="lead rv" style="margin-top:1.4rem">{p.kicker}. {p.short}</p>
+        <ul class="tags rv" style="margin-top:1.4rem">{p.tags.map((t) => <li>{t}</li>)}</ul>
+        <div class="btns rv" style="margin-top:1.6rem">
+          {p.github && <a class="btn primary" href={p.github} target="_blank" rel="noopener">GitHub repository ↗</a>}
+          {p.link && <a class="btn primary" href={p.link} target="_blank" rel="noopener">Visit site ↗</a>}
+          <a class="btn" href={p.track === 'ai' ? '/ai' : '/bim'}>{p.track === 'ai' ? 'AI & Human Data' : 'BIM & Engineering'} track</a>
+        </div>
+        <div class="cvis rv"><Visual kind={p.visual} label={`Technical illustration for ${p.title}`} /></div>
+      </div>
+    </header>
+    <div class="section" style="padding-top:2rem">
+      <div class="wrap cbody">
+        <aside class="cmeta mono">
+          <dl>
+            <dt>Type</dt><dd>{p.type}</dd>
+            <dt>Year</dt><dd>{p.year}</dd>
+            <dt>Track</dt><dd>{p.track === 'ai' ? 'AI & Human Data' : 'BIM & Engineering'}</dd>
+            <dt>Categories</dt><dd>{p.categories.join(', ')}</dd>
+            {s.standards && (<><dt>Standards</dt><dd>{s.standards.join(', ')}</dd></>)}
+          </dl>
+        </aside>
+        <div class="cmain">
+          <section class="rv"><h2 class="display">Problem</h2><p>{s.problem}</p></section>
+          <section class="rv"><h2 class="display">Objective</h2><p>{s.objective}</p></section>
+          <section class="rv"><h2 class="display">My role</h2><Frame label="Role" state="verified"><p>{s.role}</p></Frame></section>
+          <section class="rv"><h2 class="display">Method</h2><ol>{s.method.map((m) => <li>{m}</li>)}</ol></section>
+          {s.quality && <section class="rv"><h2 class="display">Quality approach</h2><p>{s.quality}</p></section>}
+          {s.results && <section class="rv"><h2 class="display">Results</h2><ul class="res">{s.results.map((r) => <li>{r}</li>)}</ul></section>}
+          <section class="rv"><h2 class="display">Deliverables</h2><ul>{s.deliverables.map((d) => <li>{d}</li>)}</ul></section>
+          {s.lessons && <section class="rv"><h2 class="display">Lessons & limits</h2><p>{s.lessons}</p></section>}
+        </div>
+      </div>
+    </div>
+    <nav class="section nextp" aria-label="Next project">
+      <div class="wrap"><a href={`/projects/${next.slug}`}><span class="mono">Next project</span><span class="display h-lg">{next.title}<span class="red">→</span></span></a></div>
+    </nav>
+  </article>
+</Layout>
+<style>
+  .ch { padding-top: 8rem; }
+  .cvis { margin-top: 3rem; border: 1px solid var(--line); }
+  .cbody { display: grid; grid-template-columns: 260px 1fr; gap: 4rem; }
+  .cmeta dl { margin: 0; position: sticky; top: 7rem; display: grid; gap: .3rem; }
+  .cmeta dt { color: var(--red); margin-top: .8rem; } .cmeta dd { margin: 0; color: #ddd; text-transform: none; letter-spacing: .02em; }
+  .cmain section { padding: 0 0 2.4rem; margin-bottom: 2.4rem; border-bottom: 1px solid var(--line); max-width: 72ch; }
+  .cmain h2 { font-size: 1.7rem; margin-bottom: .8rem; }
+  .cmain p, .cmain li { color: #d4d4d8; font-size: 1.05rem; }
+  .cmain ol, .cmain ul { padding-left: 1.2rem; } .cmain li { margin-bottom: .45rem; } .cmain li::marker { color: var(--red); }
+  .res li { color: #fff; }
+  .nextp a { text-decoration: none; display: grid; gap: .6rem; } .nextp a:hover .display { color: var(--red); }
+  @media (max-width: 860px) { .cbody { grid-template-columns: 1fr; gap: 1rem; } .cmeta dl { position: static; } }
+</style>

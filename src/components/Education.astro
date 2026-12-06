@@ -1,0 +1,65 @@
+---
+import { education, certifications } from '../data/profile';
+interface Props { filters?: boolean }
+const { filters = false } = Astro.props;
+const cats = [...new Set(certifications.map((c) => c.category))];
+---
+<div class="edu">
+  <div>
+    <h2 class="mono sub">Education</h2>
+    <ol class="elist">
+      {education.map((e) => (
+        <li class="rv">
+          <div class="mono"><span class={`st ${e.status}`}>{e.status === 'ongoing' ? 'Ongoing' : 'Completed'}</span> {e.period}</div>
+          <h3 class="display">{e.degree}</h3>
+          <p>{e.school} · <span class="muted">{e.place}</span></p>
+          {e.detail && <p class="muted small">{e.detail}</p>}
+        </li>
+      ))}
+    </ol>
+    <div class="research rv">
+      <div class="mono"><span class="st ongoing">Ongoing research</span> Thesis · 2026 – 2027</div>
+      <h3 class="display">Adoption of AI in BIM-based workflows</h3>
+      <p class="muted">Drivers and barriers in Finnish AEC and construction-technology firms, studied through the Technology–Organization–Environment (TOE) framework with semi-structured interviews. No findings are published until the thesis is complete.</p>
+      <a class="tlink" href="/projects/ai-in-bim-thesis">Research outline →</a>
+    </div>
+  </div>
+  <div>
+    <h2 class="mono sub">Certifications</h2>
+    {filters && (
+      <div class="fbar" data-filter="certs" role="group" aria-label="Filter certifications">
+        <button data-f="all" aria-pressed="true">All</button>
+        {cats.map((c) => <button data-f={c} aria-pressed="false">{c}</button>)}
+        <span class="mono" data-status="certs" aria-live="polite"></span>
+      </div>
+    )}
+    <ul class="clist" data-group="certs">
+      {certifications.map((c) => (
+        <li class={`cert rv ${c.status}`} data-cats={c.category}>
+          <div class="mono">{c.category}</div>
+          <h3>{c.name}</h3>
+          <p class="muted">{c.issuer} · {c.date}</p>
+          {c.url && <a class="tlink" href={c.url} target="_blank" rel="noopener">Verify credential ↗</a>}
+        </li>
+      ))}
+    </ul>
+    <p class="mono note">Planned items are a learning roadmap, not completed credentials.</p>
+  </div>
+</div>
+<style>
+  .edu { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+  .sub { color: var(--text); border-bottom: 1px solid var(--line); padding-bottom: .8rem; margin: 0 0 1.4rem; font-weight: 400; }
+  .elist { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.8rem; }
+  .elist h3, .research h3 { font-size: clamp(1.4rem, 2.3vw, 2rem); margin: .5rem 0 .4rem; line-height: 1.05; }
+  .elist p { margin: 0 0 .2rem; } .small { font-size: .88rem; }
+  .st { display: inline-block; padding: .15rem .45rem; border-radius: 3px; margin-right: .5rem; }
+  .st.ongoing { background: var(--red-ui); color: #fff; } .st.completed { border: 1px solid #444; color: #ddd; }
+  .research { margin-top: 2.2rem; padding: 1.5rem; border: 1px solid #3a1512; background: linear-gradient(135deg, rgba(255,59,48,.09), transparent 60%); }
+  .clist { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .cert { background: var(--bg); padding: 1.1rem 1.2rem; }
+  .cert h3 { margin: .35rem 0 .2rem; font-size: 1.05rem; } .cert p { margin: 0; font-size: .9rem; }
+  .cert.planned h3, .cert.planned p { color: #b4b4bb; } .cert.planned h3::after { content: ' — planned'; font-weight: 400; color: var(--muted); font-size: .85rem; }
+  .cert.completed .mono::before { content: '● '; color: #22c55e; }
+  .note { margin-top: 1rem; }
+  @media (max-width: 900px) { .edu { grid-template-columns: 1fr; } }
+</style>

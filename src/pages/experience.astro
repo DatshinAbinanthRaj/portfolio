@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Split from '../components/Split.astro';
+import Timeline from '../components/Timeline.astro';
+---
+<Layout title="Experience — Datshin Abinanth Raj | AI Trainer & Structural Detailing Career" description="Career timeline of Datshin Abinanth Raj: AI training at micro1 and eight structural detailing and BIM roles in India, Germany and UK projects since 2015.">
+  <section class="section" style="padding-top:9rem" aria-labelledby="x-h">
+    <div class="wrap">
+      <p class="kicker">Professional experience</p>
+      <Split lines={['Experience', 'that matters.']} tag="h1" size="h-xl" id="x-h" />
+      <p class="lead rv" style="margin:1.6rem 0 3rem">Newest first. Filter between AI and engineering roles.</p>
+      <Timeline />
+    </div>
+  </section>
+</Layout>

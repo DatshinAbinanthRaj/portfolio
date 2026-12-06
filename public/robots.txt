@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://datshin.dev/sitemap.xml
+Sitemap: https://datshinabinanth.com/sitemap-index.xml

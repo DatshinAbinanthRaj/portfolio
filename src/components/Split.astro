@@ -1,0 +1,12 @@
+---
+/** Heading whose lines slide up on reveal. Last line can be red. */
+interface Props { lines: string[]; tag?: string; size?: string; redLast?: boolean; redFrom?: number; dot?: boolean; id?: string }
+const { lines, tag = 'h2', size = 'h-lg', redLast = true, redFrom, dot = true, id } = Astro.props;
+const Tag = tag as any;
+const from = redFrom ?? (redLast ? lines.length - 1 : 99);
+---
+<Tag class={`display ${size} split rv-split`} id={id}>
+  {lines.map((l, i) => (
+    <span class="line"><span style={`--i:${i}`} class={`${i >= from ? 'red' : ''} ${dot && i === lines.length - 1 ? 'dotr' : ''}`}>{l.replace(/\.$/, '')}</span></span>
+  ))}
+</Tag>

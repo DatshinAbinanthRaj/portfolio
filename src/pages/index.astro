@@ -1,37 +1,222 @@
 ---
-// src/pages/index.astro
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import Marquee from '../components/Marquee.astro';
-import SelectedWork from '../components/SelectedWork.astro';
-import About from '../components/About.astro';
+import Split from '../components/Split.astro';
+import Cursors from '../components/Cursors.astro';
+import Frame from '../components/Frame.astro';
+import Counter from '../components/Counter.astro';
+import TrackPanels from '../components/TrackPanels.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Timeline from '../components/Timeline.astro';
 import Skills from '../components/Skills.astro';
-import Experience from '../components/Experience.astro';
+import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
+import { site, projects, metrics, cursorLabels, philosophy } from '../data/profile';
+
+const featured = ['pulsetrace', 'german-rc-detailing', 'ai-evaluation-toolkit', 'semiconductor-fab-bim', 'human-data-lab', 'detailing-team-swiss-pilot']
+  .map((s) => projects.find((p) => p.slug === s)!);
+const heroLabels = [...cursorLabels.ai.slice(0, 6), ...cursorLabels.bim.slice(0, 6)];
 ---
-
 <Layout
-  title="Datshin Abinanth Raj | AI Trainer & Data Lead in Helsinki"
-  description="Datshin Abinanth Raj is an AI Trainer and Human Data Lead in Helsinki, bridging 10+ years of structural precision with LLM evaluation and RLHF operations."
+  title="Datshin Abinanth Raj — AI Trainer & Structural BIM Specialist, Helsinki"
+  description="Portfolio of Datshin Abinanth Raj, Helsinki: AI training and LLM evaluation work, human data tooling, and ten years of structural BIM and rebar detailing across eight countries."
 >
-  <!-- Hero Section -->
-  <Hero />
+  <!-- 01 HERO -->
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="bigword display" data-bigword aria-hidden="true">Portfolio</div>
+    <picture class="portrait" data-parallax>
+      <source media="(max-width: 700px)" srcset="/images/portrait-bw-sm.webp" />
+      <img src="/images/portrait-bw.webp" width="900" height="1130" alt="Portrait of Datshin Abinanth Raj in a dark suit" fetchpriority="high" />
+    </picture>
+    <Cursors labels={heroLabels} seed={3} zone="hero" />
+    <div class="hero-in wrap">
+      <div class="intro">
+        <p class="hello">Hello, I'm</p>
+        <h1 class="display name" id="hero-name">
+          <span class="line"><span style="--i:0">{site.firstName}</span></span>
+          <span class="line"><span style="--i:1" class="dotr">{site.lastName}</span></span>
+        </h1>
+        <p class="display tagline"><span>{site.headline[0]}</span><span class="red">{site.headline[1]}</span></p>
+        <p class="hero-p">{site.intro}</p>
+        <p class="mono loc"><span aria-hidden="true">◉</span> {site.location}</p>
+        <div class="btns">
+          <a class="btn primary" href="/ai">AI & Human Data <span aria-hidden="true">→</span></a>
+          <a class="btn primary alt" href="/bim">BIM & Engineering <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="btns sm">
+          <a class="tlink" href="/projects">View projects</a>
+          <a class="tlink" href="/resume">Download résumé</a>
+          <a class="tlink" href={site.linkedin} target="_blank" rel="me noopener">LinkedIn ↗</a>
+          <a class="tlink" href={site.github} target="_blank" rel="me noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <ul class="side" aria-label="Key facts">
+        <li><span class="display">10<b>+</b></span><span class="mono">Years in structural detailing</span></li>
+        <li><span class="display">08</span><span class="mono">Countries of project work</span></li>
+        <li><span class="display">02</span><span class="mono">Career tracks, one standard</span></li>
+      </ul>
+    </div>
+    <a class="scroll mono" href="#domains"><span>Scroll</span><i aria-hidden="true"></i></a>
+  </section>
 
-  <!-- Companies / Tools Infinite Marquee -->
-  <Marquee />
+  <!-- 02 TWO DOMAINS -->
+  <section class="section" id="domains" aria-labelledby="dom-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">Professional identity</p><Split lines={['Two domains.', 'One vision.']} id="dom-h" /></div>
+        <Frame label="Intro"><p class="lead">{site.statement}</p></Frame>
+      </div>
+      <TrackPanels />
+    </div>
+  </section>
 
-  <!-- Selected Work Bento Grid -->
-  <SelectedWork />
+  <!-- 03 WORK -->
+  <section class="section" id="work" aria-labelledby="work-h">
+    <Cursors labels={['Python', 'Revit', 'pytest', 'SOFiCAD', 'Rubric QA']} seed={5} />
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">Selected work</p><Split lines={['Work that', 'delivers.']} id="work-h" /></div>
+        <div>
+          <Frame label="Body"><p class="lead">Independent AI projects you can run from GitHub, and engineering work from ten years of real projects. Each case study says which is which.</p></Frame>
+          <a class="btn" href="/projects" style="margin-top:1.4rem">All projects <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <ProjectList items={featured} />
+    </div>
+  </section>
 
-  <!-- About Section with Candid Photo and Stats -->
-  <About />
+  <!-- 04 ACHIEVEMENTS -->
+  <section class="section ach" aria-labelledby="ach-h">
+    <div class="wrap">
+      <p class="kicker">Career numbers</p>
+      <Split lines={['Built with precision.', 'Delivered with purpose.']} id="ach-h" />
+      <div class="ach-grid">
+        <Counter big value={metrics[0].value} suffix={metrics[0].suffix} label={metrics[0].label} note={metrics[0].note} />
+        <div class="ach-rest">
+          {metrics.slice(1).map((m) => <Counter value={m.value} suffix={m.suffix} label={m.label} note={m.note} />)}
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- Skills and Methodologies Grid -->
-  <Skills />
+  <!-- 05 EXPERIENCE -->
+  <section class="section" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">Experience</p><Split lines={['Experience', 'that matters.']} id="exp-h" /></div>
+        <Frame label="Body"><p class="lead">Eight engineering roles from junior draftsman to team leader and assistant manager, then a move into AI training. Filter by track.</p></Frame>
+      </div>
+      <Timeline full={false} />
+      <a class="btn" href="/experience" style="margin-top:2rem">Full experience <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
 
-  <!-- Experience & Trajectory Timeline -->
-  <Experience />
+  <!-- 06 SKILLS -->
+  <section class="section" id="skills" aria-labelledby="sk-h">
+    <Cursors labels={[...cursorLabels.ai.slice(4), ...cursorLabels.bim.slice(5)]} seed={11} />
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">Skills & technologies</p><Split lines={['The tools', 'behind the work.']} id="sk-h" /></div>
+        <p class="lead rv">No percentages. Red means I've used it professionally for years; outlined means working knowledge; dashed means I'm learning it now.</p>
+      </div>
+      <Skills />
+    </div>
+  </section>
 
-  <!-- Contact & Collaboration Section -->
+  <!-- 07 EDUCATION -->
+  <section class="section" id="learning" aria-labelledby="ed-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">Education & certifications</p><Split lines={['Always building.', 'Always learning.']} id="ed-h" /></div>
+        <p class="lead rv">Finishing a BBA in Business IT in Helsinki, with a thesis on how Finnish AEC firms adopt AI in BIM work.</p>
+      </div>
+      <Education />
+    </div>
+  </section>
+
+  <!-- 08 PHILOSOPHY -->
+  <section class="section philo" aria-labelledby="ph-h">
+    <div class="wrap pgrid">
+      <div>
+        <p class="kicker">How I work</p>
+        <Split lines={['Not just data.', 'Real impact.']} id="ph-h" />
+        <ol class="plist2">
+          {philosophy.map((p, i) => (
+            <li class="rv" style={`--d:${i * 0.06}s`}><span class="red display">{p.n}</span><div><h3>{p.t}</h3><p class="muted">{p.d}</p></div></li>
+          ))}
+        </ol>
+      </div>
+      <aside class="redcard rv" aria-label="Principle">
+        <p class="display">Check it against the standard. Then check it again. A wrong bar on paper costs minutes. On site it costs days.</p>
+        <span class="mono">— Ten years of drawing QA</span>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 09 CONTACT -->
   <Contact />
 </Layout>
+
+<style>
+  /* ---- Hero ---- */
+  .hero { position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: flex-end; padding: 7rem 0 7.5rem; isolation: isolate; }
+  .glow { position: absolute; inset: 0; z-index: -2; background:
+      radial-gradient(42% 55% at 55% 70%, rgba(255,59,48,.55), rgba(230,46,27,.18) 45%, transparent 72%),
+      radial-gradient(80% 50% at 50% 110%, rgba(120,10,5,.6), transparent 70%), var(--bg); }
+  .bigword { position: absolute; z-index: -1; left: 50%; top: clamp(4.5rem, 9vh, 7rem); translate: -50% 0; font-size: clamp(5rem, 21.5vw, 26rem); line-height: .8; white-space: nowrap;
+    background: linear-gradient(180deg, #ff3b30 0%, #e62e1b 45%, rgba(120,15,8,.15) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -.005em;
+    animation: bigin 1.4s var(--ease) both; }
+  @keyframes bigin { from { opacity: 0; letter-spacing: .08em; filter: blur(8px); } }
+  .portrait { position: absolute; z-index: 0; left: 50%; bottom: 0; translate: -30% 0; width: min(37vw, 540px); animation: pin 1.6s .25s var(--ease) both; }
+  .portrait img { width: 100%; height: auto; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); filter: drop-shadow(0 0 60px rgba(0,0,0,.6)); }
+  @keyframes pin { from { opacity: 0; transform: translateY(40px) scale(1.03); } }
+  .hero-in { position: relative; z-index: 6; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+  .intro { max-width: 600px; }
+  .hello { font-family: var(--display); font-size: clamp(1.4rem, 2.2vw, 2rem); margin: 0 0 .4rem; letter-spacing: .02em; animation: up .8s .3s var(--ease) both; }
+  .name { font-size: clamp(3.4rem, 6.4vw, 6.6rem); line-height: .88; white-space: nowrap; }
+  .name .line > span { animation: rise 1s var(--ease) both; animation-delay: calc(.4s + var(--i) * .12s); }
+  @keyframes rise { from { transform: translateY(105%); } }
+  @keyframes up { from { opacity: 0; transform: translateY(18px); } }
+  .tagline { font-size: clamp(1.5rem, 2.8vw, 2.6rem); line-height: .95; margin: 1rem 0 1rem; display: grid; animation: up .9s .75s var(--ease) both; }
+  .hero-p { color: #e4e4e7; max-width: 46ch; font-size: .98rem; animation: up .9s .9s var(--ease) both; text-shadow: 0 1px 12px rgba(0,0,0,.8); }
+  .loc { color: #e4e4e7; margin: 0 0 1.2rem; animation: up .9s 1s var(--ease) both; } .loc span { color: var(--red); }
+  .hero .btns { animation: up .9s 1.1s var(--ease) both; }
+  .btn.alt { background: #f5f5f5; border-color: #f5f5f5; color: #0b0b0b; } .btn.alt:hover { background: #fff; }
+  .btns.sm { gap: 1.2rem; margin-top: 1.2rem; }
+  .side { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; text-align: right; animation: up .9s 1.2s var(--ease) both; }
+  .side li { display: grid; justify-items: end; }
+  .side .display { font-size: clamp(2.2rem, 3.6vw, 3.4rem); color: var(--red); line-height: 1; } .side b { font-weight: 400; color: var(--text); }
+  .side .mono { font-size: .64rem; max-width: 14ch; }
+  .scroll { position: absolute; right: var(--pad); bottom: 1.6rem; z-index: 6; text-decoration: none; display: grid; justify-items: center; gap: .5rem; font-size: .66rem; }
+  .scroll i { width: 1px; height: 38px; background: linear-gradient(var(--red), transparent); animation: drip 1.8s infinite; transform-origin: top; }
+  @keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  @media (max-width: 1100px) { .side { display: none; } .portrait { translate: -8% 0; width: min(48vw, 520px); } }
+  @media (max-width: 900px) and (min-width: 701px) { .portrait { translate: 0 0; opacity: .55; } }
+  @media (max-width: 700px) {
+    .hero { padding-top: 5.5rem; padding-bottom: 6rem; align-items: flex-end; min-height: 100svh; }
+    .bigword { top: 5.2rem; font-size: 25vw; }
+    .portrait { translate: -50% 0; width: 92vw; top: 10.5vh; bottom: auto; opacity: .95; }
+    .portrait img { -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 82%); mask-image: linear-gradient(180deg, #000 45%, transparent 82%); }
+    .glow { background: radial-gradient(70% 40% at 50% 32%, rgba(255,59,48,.5), transparent 75%), linear-gradient(180deg, transparent 45%, #080808 70%), var(--bg); }
+    .scroll { display: none; }
+    .intro { padding-top: 46vh; }
+  }
+
+  /* ---- Achievements ---- */
+  .ach { background: linear-gradient(180deg, transparent, rgba(255,59,48,.05)); }
+  .ach-grid { margin-top: clamp(2.5rem, 6vw, 5rem); display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: end; }
+  .ach-rest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+  @media (max-width: 900px) { .ach-grid { grid-template-columns: 1fr; } .ach-rest { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .ach-rest { grid-template-columns: 1fr; } }
+
+  /* ---- Philosophy ---- */
+  .pgrid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .plist2 { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .plist2 li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; }
+  .plist2 .display { font-size: 2rem; line-height: 1; }
+  .plist2 h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+  .redcard { position: sticky; top: 7rem; background: var(--red); color: #fff; padding: clamp(1.6rem, 3vw, 2.6rem); transform: rotate(-1.5deg); box-shadow: 0 30px 80px rgba(255,59,48,.25); }
+  .redcard .display { font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: .98; margin-bottom: 1.4rem; }
+  .redcard .mono { color: rgba(255,255,255,.85); }
+  @media (max-width: 900px) { .pgrid { grid-template-columns: 1fr; } .plist2 { grid-template-columns: 1fr; } .redcard { position: relative; top: 0; } }
+</style>

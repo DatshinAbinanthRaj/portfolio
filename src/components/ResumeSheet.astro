@@ -1,0 +1,79 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/anton/400.css';
+import { site, experience, projects, education, certifications, skills } from '../data/profile';
+interface Props { track: 'ai' | 'bim' }
+const { track } = Astro.props;
+const isAI = track === 'ai';
+const title = isAI ? 'AI Trainer · Human Data & LLM Evaluation' : 'Structural BIM Specialist · Rebar Detailing';
+const summary = isAI
+  ? 'AI Trainer (contract) at micro1, writing multimodal reasoning tasks and reinforcement-learning environments for engineering AI. Brings ten years of structural drawing QA — checking work line by line against a standard — to evaluation and human data work. Builds and publishes Python tools for evidence checks, annotation agreement and review queues. Finishing a BBA in Business IT in Helsinki.'
+  : 'Structural CAD/BIM specialist with ten years of reinforced concrete detailing for projects in eight countries, to Eurocode 2, DIN 1045, BS 8666 and IS 456. Led a team of eight drafters, won a Swiss client with SOFiCAD pilot drawings, and coordinated civil and structural BIM on a semiconductor fab. Now also trains AI models on engineering workflows. Based in Helsinki.';
+const jobs = isAI ? [...experience.filter((j) => j.track === 'ai'), ...experience.filter((j) => j.track === 'bim')] : experience;
+const projs = projects.filter((p) => p.track === 'ai' && p.type !== 'Academic research').slice(0, isAI ? 4 : 2);
+const sk = isAI ? [...skills.filter((s) => s.track === 'ai'), skills.find((s) => s.group === 'Standards')!] : [...skills.filter((s) => s.track === 'bim'), skills.find((s) => s.group === 'Programming & automation')!];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{site.fullName} — {isAI ? 'AI & Human Data' : 'BIM & Engineering'} profile</title>
+  <meta name="description" content={`Print-friendly ${isAI ? 'AI & Human Data' : 'BIM & Engineering'} profile of ${site.fullName}.`} />
+  <link rel="canonical" href={`${site.url}/resume/${track}`} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <div class="bar"><a href="/resume">← Résumé center</a><span><a href={site.resumes[track]} download>Download PDF</a> · <button onclick="window.print()">Print</button></span></div>
+  <main class="sheet">
+    <header>
+      <div><h1>{site.fullName}</h1><p class="ttl">{title}</p></div>
+      <p class="ct">{site.location}<br /><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={site.linkedin}>linkedin.com/in/datshin-abinanth-raj-n-h-a09144176</a><br /><a href={site.github}>github.com/DatshinAbinanthRaj</a></p>
+    </header>
+    <section><h2>Profile</h2><p>{summary}</p></section>
+    <section><h2>Experience</h2>
+      {jobs.map((j) => (
+        <div class="job">
+          <div class="jh"><strong>{j.role}</strong><span>{j.start}{j.start !== j.end ? ` – ${j.end}` : ''}</span></div>
+          <div class="jc">{j.company} · {j.location}</div>
+          <ul>{(isAI && j.track === 'bim' ? j.points.slice(0, 1) : j.points).map((p) => <li>{p}</li>)}</ul>
+        </div>
+      ))}
+    </section>
+    <section class="keep"><h2>{isAI ? 'Selected projects' : 'AI & data projects'}</h2>
+      {projs.map((p) => (<div class="job"><div class="jh"><strong>{p.title}</strong><span>{p.type} · {p.year}</span></div><p class="pp">{p.short} {p.github && <a href={p.github}>{p.github.replace('https://', '')}</a>}</p></div>))}
+    </section>
+    <section class="two">
+      <div><h2>Skills</h2>{sk.map((g) => <p class="sk"><strong>{g.group}:</strong> {[...g.pro, ...g.working].join(', ')}</p>)}</div>
+      <div><h2>Education</h2>{education.map((e) => <p class="sk"><strong>{e.degree}</strong><br />{e.school}, {e.period}{e.status === 'ongoing' ? ' (ongoing)' : ''}</p>)}
+        <h2>Certifications</h2>{certifications.filter((c) => c.status === 'completed').map((c) => <p class="sk">{c.name} — {c.issuer}</p>)}
+        <h2>Languages</h2><p class="sk">English (professional) · Tamil (native) · Telugu (fluent) · Finnish and German (beginner)</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+<style is:global>
+  @page { size: A4; margin: 13mm 14mm; }
+  body { margin: 0; background: #e7e7e7; color: #111; font: 10pt/1.45 Inter, Arial, sans-serif; }
+  .bar { max-width: 210mm; margin: 0 auto; padding: 12px 4px; display: flex; justify-content: space-between; font-size: 13px; }
+  .bar a, .bar button { color: #c0221a; background: none; border: 0; cursor: pointer; font: inherit; padding: 0; }
+  .sheet { background: #fff; max-width: 210mm; margin: 0 auto 40px; padding: 14mm; box-sizing: border-box; box-shadow: 0 2px 20px rgba(0,0,0,.12); }
+  header { display: flex; justify-content: space-between; gap: 20px; border-bottom: 3px solid #e62e1b; padding-bottom: 10px; margin-bottom: 6px; }
+  h1 { font: 400 26pt/1 Anton, Impact, sans-serif; text-transform: uppercase; margin: 0; letter-spacing: .01em; }
+  .ttl { color: #c0221a; font-weight: 600; margin: 6px 0 0; }
+  .ct { text-align: right; margin: 0; font-size: 8.6pt; } .ct a, .pp a { color: #111; text-decoration: none; }
+  h2 { font: 400 11pt/1 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: #c0221a; margin: 12px 0 6px; }
+  section > p { margin: 0; }
+  h2 { break-after: avoid; page-break-after: avoid; }
+  section.keep { break-inside: avoid; page-break-inside: avoid; }
+  .job { margin-bottom: 7px; break-inside: avoid; }
+  .jh { display: flex; justify-content: space-between; gap: 10px; } .jh span { color: #555; font-size: 9pt; white-space: nowrap; }
+  .jc { color: #444; font-size: 9pt; }
+  .job ul { margin: 2px 0 0; padding-left: 15px; } .job li { margin: 0; }
+  .pp { margin: 1px 0 0; }
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+  .sk { margin: 0 0 5px; font-size: 9pt; }
+  @media print { body { background: #fff; } .bar { display: none; } .sheet { box-shadow: none; padding: 0; margin: 0; max-width: none; } }
+  @media (max-width: 640px) { header { flex-direction: column; } .ct { text-align: left; } .two { grid-template-columns: 1fr; } .sheet { padding: 18px; } }
+</style>

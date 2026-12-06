@@ -1,0 +1,24 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Split from '../../components/Split.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import Cursors from '../../components/Cursors.astro';
+import { projects, cursorLabels } from '../../data/profile';
+const filters = ['AI', 'LLM Evaluation', 'Human Data', 'Automation', 'BIM', 'Structural Engineering', 'Research'];
+---
+<Layout title="Projects — Datshin Abinanth Raj | AI Evaluation & Structural BIM Case Studies" description="Case studies by Datshin Abinanth Raj: deepfake screening, AI evaluation tools, human data QA, fairness auditing, semiconductor-fab BIM and German RC detailing.">
+  <section class="section" style="padding-top:9rem" aria-labelledby="p-h">
+    <Cursors labels={[...cursorLabels.ai.slice(0, 4), ...cursorLabels.bim.slice(0, 4)]} seed={9} zone="right" />
+    <div class="wrap">
+      <p class="kicker">All projects · {projects.length}</p>
+      <Split lines={['Work that', 'delivers.']} tag="h1" size="h-xl" id="p-h" />
+      <p class="lead rv" style="margin:1.6rem 0 2.5rem">Every card says whether it is an independent project, course work, academic research or professional work. Professional case studies leave out client names and drawings.</p>
+      <div class="fbar" data-filter="projects" role="group" aria-label="Filter projects">
+        <button data-f="all" aria-pressed="true">All projects</button>
+        {filters.map((f) => <button data-f={f} aria-pressed="false">{f}</button>)}
+        <span class="mono" data-status="projects" aria-live="polite"></span>
+      </div>
+      <ProjectList items={projects} />
+    </div>
+  </section>
+</Layout>

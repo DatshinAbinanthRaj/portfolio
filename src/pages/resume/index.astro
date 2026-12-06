@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Split from '../../components/Split.astro';
+import { site } from '../../data/profile';
+const cards = [
+  { k: 'ai', n: '01', t: 'AI & Human Data', d: 'For Human Data Manager, AI Operations, LLM Evaluator, AI Trainer and AI QA roles.', pdf: site.resumes.ai },
+  { k: 'bim', n: '02', t: 'BIM & Engineering', d: 'For BIM Coordinator, Structural CAD Designer, Rebar Detailer and engineering team lead roles.', pdf: site.resumes.bim },
+];
+---
+<Layout title="Résumés — Datshin Abinanth Raj | AI & Human Data and BIM & Engineering CVs" description="Download the AI & Human Data résumé or the BIM & Engineering résumé of Datshin Abinanth Raj, or view the print-friendly profiles.">
+  <section class="section" style="padding-top:9rem" aria-labelledby="r-h">
+    <div class="wrap">
+      <p class="kicker">Résumé center</p>
+      <Split lines={['Pick the', 'right résumé.']} tag="h1" size="h-xl" id="r-h" />
+      <p class="lead rv" style="margin:1.5rem 0 3rem">Two versions of the same verified career, ordered for each type of role. No form to fill in.</p>
+      <div class="rgrid">
+        {cards.map((c) => (
+          <article class="rcard rv">
+            <span class="display rn">{c.n}</span>
+            <h2 class="display h-md">{c.t}<span class="red">.</span></h2>
+            <p class="muted">{c.d}</p>
+            <div class="btns">
+              <a class="btn primary" href={c.pdf} download>Download PDF ↓</a>
+              <a class="btn" href={`/resume/${c.k}`}>View profile</a>
+              <a class="btn" href={`/${c.k}`}>{c.k.toUpperCase()} track →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+<style>
+  .rgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .rcard { background: var(--bg); padding: clamp(1.5rem, 3vw, 3rem); display: grid; gap: 1rem; transition: background .3s; }
+  .rcard:hover { background: #0e0e0e; }
+  .rn { font-size: 5rem; line-height: .9; color: transparent; -webkit-text-stroke: 1px var(--red); }
+  @media (max-width: 800px) { .rgrid { grid-template-columns: 1fr; } }
+</style>

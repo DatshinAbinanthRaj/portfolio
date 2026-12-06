@@ -1,0 +1,32 @@
+---
+/** Floating "collaborator cursors" carrying real skill labels (reference-video motif). */
+interface Props { labels: string[]; seed?: number; zone?: 'hero' | 'wide' | 'right' | 'track' }
+const { labels, seed = 1, zone = 'wide' } = Astro.props;
+const colors = ['#facc15', '#4ade80', '#60a5fa', '#f472b6', '#a78bfa', '#fb923c', '#2dd4bf', '#f87171', '#e5e7eb', '#84cc16'];
+let s = seed * 9301 + 49297;
+const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+const box = zone === 'track' ? [68, 94, 12, 42] : zone === 'hero' ? [60, 84, 36, 92] : zone === 'right' ? [72, 96, 12, 30] : [52, 94, 4, 14];
+const items = labels.map((label, i) => ({
+  label,
+  color: colors[(i + seed) % colors.length],
+  x: (box[0] + rnd() * (box[1] - box[0])).toFixed(1),
+  y: (box[2] + rnd() * (box[3] - box[2])).toFixed(1),
+  my: (13 + rnd() * 9).toFixed(1),
+  mx: (i % 2 ? 62 + rnd() * 10 : 2 + rnd() * 10).toFixed(1),
+}));
+---
+<div class={`cursors z-${zone}`} aria-hidden="true" data-cursors>
+  {items.map((c) => (
+    <div class="fc" style={`left:${c.x}%;top:${c.y}%;--mx:${c.mx}%;--my:${c.my}%`}>
+      <svg viewBox="0 0 16 16"><path d="M1 1l5.2 13 1.9-5.3L13.5 7z" fill={c.color} stroke="#0b0b0b" stroke-width="1" /></svg>
+      <span style={`background:${c.color}`}>{c.label}</span>
+    </div>
+  ))}
+</div>
+<style>
+  @media (max-width: 700px) {
+    .z-hero .fc { left: var(--mx) !important; top: var(--my) !important; }
+    .z-hero .fc:nth-child(n+3) { display: none; }
+    .cursors:not(.z-hero) .fc { display: none; }
+  }
+</style>

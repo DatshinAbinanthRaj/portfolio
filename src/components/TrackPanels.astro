@@ -1,0 +1,54 @@
+---
+import { tracks, site } from '../data/profile';
+const t = [
+  { key: 'ai', ...tracks.ai, href: '/ai', resume: site.resumes.ai, words: ['Rubric', 'Annotate', 'Compare A/B', 'Verify', 'Review queue'] },
+  { key: 'bim', ...tracks.bim, href: '/bim', resume: site.resumes.bim, words: ['GA', 'Rebar', 'BBS', 'Clash', 'Issue'] },
+];
+---
+<div class="tp">
+  {t.map((p, i) => (
+    <article class={`panel ${p.key} rv`} style={`--d:${i * 0.1}s`} aria-labelledby={`tp-${p.key}`}>
+      <div class="pbg" aria-hidden="true">
+        {p.key === 'ai' ? (
+          <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
+            {[[40,40],[40,100],[40,160],[150,30],[150,80],[150,130],[150,180],[260,70],[260,130]].map(([x,y]) => <circle cx={x} cy={y} r="5" fill="none" stroke="currentColor" />)}
+            <path stroke="currentColor" stroke-width=".6" fill="none" d="M45 40L145 30M45 40L145 80M45 100L145 80M45 100L145 130M45 160L145 130M45 160L145 180M155 30L255 70M155 80L255 70M155 130L255 130M155 180L255 130M155 80L255 130" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
+            <g stroke="currentColor" fill="none" stroke-width=".8"><path d="M30 180V40H270V180M30 110H270M110 40V180M190 40V180" /><path d="M30 40L110 110L190 40L270 110" stroke-dasharray="3 3" /></g>
+            {[0,1,2,3,4,5,6,7].map((i) => <circle cx={42 + i * 31} cy="170" r="3" fill="currentColor" />)}
+          </svg>
+        )}
+      </div>
+      <div class="pin">
+        <span class="display pn">{p.num}</span>
+        <p class="mono plabel">{p.label}</p>
+        <h3 class="display h-md" id={`tp-${p.key}`}>{p.headline[0]}<br /><span class="red">{p.headline[1].replace('.', '')}</span>.</h3>
+        <p class="ptext">{p.pitch}</p>
+        <ul class="flow mono" aria-label="Typical workflow">{p.words.map((w) => <li>{w}</li>)}</ul>
+        <div class="btns">
+          <a class="btn primary" href={p.href}>Explore {p.key.toUpperCase()} track <span aria-hidden="true">→</span></a>
+          <a class="btn" href={p.resume} download>Résumé PDF</a>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+<style>
+  .tp { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .panel { position: relative; background: var(--bg); overflow: hidden; min-height: 620px; display: flex; transition: background .5s var(--ease); }
+  .pbg { position: absolute; inset: 0; color: #232323; transition: color .6s, transform 1.2s var(--ease); }
+  .pbg svg { width: 100%; height: 100%; }
+  .panel:hover .pbg { color: rgba(255,59,48,.45); transform: scale(1.06); }
+  .panel:hover { background: #0c0c0c; }
+  .pin { position: relative; padding: clamp(1.5rem, 3.5vw, 3rem); display: flex; flex-direction: column; justify-content: flex-end; gap: .9rem; }
+  .pn { font-size: clamp(4rem, 9vw, 8rem); color: transparent; -webkit-text-stroke: 1px var(--red); line-height: .85; transition: color .5s; }
+  .panel:hover .pn { color: var(--red); }
+  .plabel { color: var(--text); margin: 0; }
+  .ptext { color: #d4d4d8; max-width: 52ch; margin: 0; }
+  .flow { list-style: none; margin: .4rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+  .flow li { padding: .3rem .55rem; border: 1px solid #333; border-radius: 4px; font-size: .66rem; background: rgba(8,8,8,.8); }
+  .flow li:not(:last-child)::after { content: ' →'; color: var(--red); }
+  @media (max-width: 900px) { .tp { grid-template-columns: 1fr; } .panel { min-height: 520px; } }
+</style>

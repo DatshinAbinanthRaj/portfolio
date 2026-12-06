@@ -1,0 +1,17 @@
+---
+interface Props { value: number; suffix?: string; label: string; note?: string; big?: boolean }
+const { value, suffix = '', label, note, big = false } = Astro.props;
+const pad = value < 10 ? '0' + value : String(value);
+---
+<div class={`counter rv ${big ? 'big' : ''}`}>
+  <div class="display num"><span data-count={value} data-pad={value < 10 ? '2' : '0'}>{pad}</span><span class="suf">{suffix}</span><span class="red">.</span></div>
+  <div class="mono lbl">{label}</div>
+  {note && <div class="note">{note}</div>}
+</div>
+<style>
+  .counter .num { font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1; }
+  .counter.big .num { font-size: clamp(5rem, 14vw, 12rem); color: var(--red); }
+  .counter.big .num .red { color: var(--text); }
+  .counter .lbl { margin-top: .6rem; color: #d4d4d8; }
+  .counter .note { font-size: .82rem; color: var(--muted); margin-top: .35rem; max-width: 30ch; }
+</style>

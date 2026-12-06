@@ -1,0 +1,44 @@
+---
+import type { Project } from '../data/profile';
+import Visual from './Visual.astro';
+interface Props { items: Project[]; start?: number; group?: string }
+const { items, start = 1, group = 'projects' } = Astro.props;
+---
+<ol class="plist" data-group={group}>
+  {items.map((p, i) => (
+    <li class="pitem rv" data-cats={[...p.categories, p.track === 'ai' ? 'AI' : 'BIM'].join('|')} style={`--d:${(i % 2) * 0.08}s`}>
+      <a class="pcard" href={`/projects/${p.slug}`} data-hover>
+        <div class="phead">
+          <span class="display pnum">{String(start + i).padStart(2, '0')}</span>
+          <span class="mono pmeta">{p.type} · {p.year}</span>
+        </div>
+        <h3 class="display ptitle">{p.title}<span class="red">.</span></h3>
+        <p class="pkick">{p.kicker}</p>
+        <div class="pvis"><Visual kind={p.visual} label={`Illustration for ${p.title}`} /></div>
+        <p class="pshort">{p.short}</p>
+        <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+        <span class="tlink pgo">View case study <span aria-hidden="true">→</span></span>
+      </a>
+      {p.github && <a class="mono gh" href={p.github} target="_blank" rel="noopener">GitHub ↗<span class="sr"> — {p.title} repository</span></a>}
+    </li>
+  ))}
+</ol>
+<style>
+  .plist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 4vw, 4rem); }
+  .pitem { position: relative; }
+  .pitem:nth-child(even) { margin-top: clamp(0rem, 8vw, 8rem); }
+  .pcard { display: block; text-decoration: none; }
+  .phead { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .6rem; }
+  .pnum { color: var(--red); font-size: clamp(2.4rem, 4vw, 3.6rem); line-height: 1; }
+  .ptitle { font-size: clamp(2.2rem, 4.2vw, 3.8rem); margin-top: 1rem; transition: color .3s; }
+  .pkick { color: var(--muted); margin: .4rem 0 1.2rem; }
+  .pvis { border: 1px solid var(--line); overflow: hidden; margin-bottom: 1.2rem; }
+  .pvis :global(svg) { transition: transform .8s var(--ease), filter .6s; filter: grayscale(.5) brightness(.85); }
+  .pcard:hover .pvis :global(svg) { transform: scale(1.04); filter: none; }
+  .pcard:hover .ptitle { color: var(--red); }
+  .pshort { color: #d4d4d8; max-width: 52ch; }
+  .pgo { display: inline-block; margin-top: 1.2rem; }
+  .gh { position: absolute; right: 0; bottom: 0; text-decoration: none; color: var(--muted); padding: .4rem 0; }
+  .gh:hover { color: var(--red); }
+  @media (max-width: 860px) { .plist { grid-template-columns: 1fr; } .pitem:nth-child(even) { margin-top: 0; } }
+</style>

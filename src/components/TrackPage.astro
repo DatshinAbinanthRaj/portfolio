@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Split from './Split.astro';
+import Cursors from './Cursors.astro';
+import Frame from './Frame.astro';
+import Counter from './Counter.astro';
+import ProjectList from './ProjectList.astro';
+import Timeline from './Timeline.astro';
+import Skills from './Skills.astro';
+import Contact from './Contact.astro';
+import { site, tracks, projects, cursorLabels, metrics, aiMetrics } from '../data/profile';
+interface Props { track: 'ai' | 'bim' }
+const { track } = Astro.props;
+const t = tracks[track];
+const other = track === 'ai' ? 'bim' : 'ai';
+const list = projects.filter((p) => p.track === track || (track === 'bim' && p.slug === 'human-data-lab'));
+const m = track === 'ai' ? aiMetrics : metrics;
+const title = track === 'ai'
+  ? 'AI & Human Data — Datshin Abinanth Raj | AI Trainer & LLM Evaluation, Helsinki'
+  : 'BIM & Structural Engineering — Datshin Abinanth Raj | Structural BIM & Rebar Detailing, Finland';
+const desc = track === 'ai'
+  ? 'AI training and evaluation profile of Datshin Abinanth Raj: multimodal task authoring at micro1, Python evaluation tools, human data QA, and target roles in Human Data Management and AI Operations.'
+  : 'Structural BIM and rebar detailing profile of Datshin Abinanth Raj: ten years across eight countries, Eurocode 2, DIN 1045 and BS 8666, team leadership, and BIM coordination.';
+---
+<Layout title={title} description={desc}>
+  <section class={`thero ${track}`} aria-labelledby="t-h">
+    <Cursors labels={cursorLabels[track]} seed={track === 'ai' ? 2 : 4} zone="track" />
+    <div class="tnum display" aria-hidden="true">{t.num}</div>
+    <div class="wrap tin">
+      <p class="kicker">Track {t.num} — {t.label}</p>
+      <Split lines={t.headline} size="h-xl" tag="h1" id="t-h" />
+      <div class="tgrid">
+        <Frame label="Summary" state="editing"><p class="lead">{t.pitch}</p></Frame>
+        <div class="btns rv">
+          <a class="btn primary" href={site.resumes[track]} download>Download {track === 'ai' ? 'AI & Human Data' : 'BIM & Engineering'} résumé</a>
+          <a class="btn" href={`/resume/${track}`}>View profile</a>
+          <a class="btn" href={`/${other}`}>Switch to {other.toUpperCase()} track ⇄</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-m">
+    <div class="wrap">
+      <h2 class="sr" id="t-m">Key numbers</h2>
+      <div class="mgrid">{m.map((x) => <Counter value={x.value} suffix={x.suffix} label={x.label} note={x.note} />)}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-w">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="kicker">Case studies</p><Split lines={['Work that', 'delivers.']} id="t-w" /></div>
+      <p class="lead rv">{track === 'ai' ? 'Independent and course projects are labelled as such. Confidential client tasks from AI-training work are never shown.' : 'Project names and drawings stay confidential. These case studies describe my role, scope, tools and standards only.'}</p></div>
+      <ProjectList items={list} group={`tp-${track}`} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-e">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="kicker">Verified experience</p><Split lines={['Experience', 'that matters.']} id="t-e" /></div></div>
+      <Timeline only={track} />
+      {track === 'ai' && <p class="muted" style="margin-top:1.5rem">The ten years of engineering QA behind this work are on the <a class="tlink" href="/bim">BIM track</a>.</p>}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-s">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="kicker">Skills</p><Split lines={['The tools', 'behind the work.']} id="t-s" /></div></div>
+      <Skills only={track} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-r">
+    <div class="wrap">
+      <p class="kicker">Roles I'm targeting</p>
+      <Split lines={['Where I can', 'help next.']} id="t-r" size="h-md" />
+      <p class="muted rv" style="margin-top:1rem">These are the roles I'm applying for — not titles I have held.</p>
+      <ul class="targets rv">{t.targets.map((r) => <li>{r}</li>)}</ul>
+    </div>
+  </section>
+
+  <Contact />
+</Layout>
+<style>
+  .thero { position: relative; min-height: 92svh; display: flex; align-items: flex-end; padding: 8rem 0 5rem; overflow: hidden; }
+  .thero.ai { background: radial-gradient(50% 60% at 75% 35%, rgba(255,59,48,.22), transparent 70%); }
+  .thero.bim { background: radial-gradient(50% 60% at 75% 35%, rgba(255,90,31,.2), transparent 70%),
+      linear-gradient(#141414 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(90deg, #141414 1px, transparent 1px) 0 0 / 48px 48px; }
+  .tnum { position: absolute; right: -2vw; top: 8vh; font-size: clamp(14rem, 38vw, 38rem); line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(255,59,48,.35); z-index: 0; }
+  .tin { position: relative; z-index: 5; }
+  .tgrid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .targets { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .targets li { font-family: var(--display); text-transform: uppercase; font-size: clamp(1.2rem, 2vw, 1.7rem); padding: .4rem .9rem; border: 1px solid #333; border-radius: 999px; transition: background .25s, border-color .25s; }
+  .targets li:hover { background: var(--red); border-color: var(--red); }
+  @media (max-width: 900px) { .tgrid { grid-template-columns: 1fr; } .mgrid { grid-template-columns: 1fr 1fr; } }
+</style>

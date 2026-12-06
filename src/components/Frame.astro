@@ -1,0 +1,10 @@
+---
+/** Text block shown as if being edited live (blue selection frame + tag). */
+interface Props { label?: string; state?: string; class?: string }
+const { label = 'Body', state = 'typing', class: cls = '' } = Astro.props;
+---
+<div class={`frame ${cls}`} data-frame>
+  <span class="ftag" aria-hidden="true">{label} <b>{state}</b></span>
+  <i class="h" aria-hidden="true"></i><i class="h" aria-hidden="true"></i><i class="h" aria-hidden="true"></i><i class="h" aria-hidden="true"></i>
+  <slot />
+</div>

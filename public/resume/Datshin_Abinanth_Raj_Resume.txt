@@ -13,14 +13,14 @@ Technical: Review of Python and computational outputs; Python for data analysis 
 
 EXPERIENCE
 
-AI Trainer - Engineering & STEM Evaluation (Independent Contractor)
-micro1 | Remote | Mar 2026 - Present
+AI Trainer
+micro1 | Remote · Independent contractor | Mar 2026 - Present
 - Author complex engineering and STEM evaluation tasks with realistic scenarios, measurable deliverables, reference files and expected solutions, designed to expose reasoning weaknesses in frontier language models.
 - Engineer scoring rubrics with objective criteria for technical accuracy, completeness and instruction compliance; remove ambiguous, overlapping or contradictory criteria to make grading consistent.
 - Evaluate multimodal, multi-document reasoning across structural, architectural, MEP and geotechnical drawings, PDF reports, specifications and calculations; verify model interpretations against ground truth and flag discrepancies between sources.
 - Verify numerical answers for unit consistency, rounding, tolerances and calculation logic against reference solutions, keeping objective checks separate from subjective quality judgement.
 - Assess responses for factual accuracy, reasoning quality and instruction following; identify hallucinations, unsupported assumptions and inconsistencies, and give structured feedback.
-- Review Python and computational outputs of engineering calculations and simulations for correctness against reference solutions.
+- Review Python and computational outputs of engineering calculations for correctness against reference solutions.
 - Diagnose automated quality-validation failures and revise tasks from evaluator feedback, iterating prompt, rubric and reference alignment before submission.
 
 AI Tech Team Lead (Internship)

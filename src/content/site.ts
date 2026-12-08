@@ -38,7 +38,7 @@ export const facts = [
 export type Role = { org: string; title: string; type?: string; place: string; when: string; points: string[] };
 
 export const roles: Role[] = [
-  { org: 'micro1', title: 'AI Trainer – Engineering & STEM Evaluation', type: 'Independent contractor', place: 'Remote', when: 'Mar 2026 – present', points: [
+  { org: 'micro1', title: 'AI Trainer', type: 'Independent contractor', place: 'Remote', when: 'Mar 2026 – present', points: [
     'Author complex engineering and STEM tasks, with reference files and expected solutions, that expose reasoning weaknesses in frontier language models.',
     'Engineer scoring rubrics with objective criteria for technical accuracy, completeness and instruction compliance.',
     'Evaluate multimodal, multi-document reasoning across structural, architectural, MEP and geotechnical drawings, reports and calculations, checking every interpretation against ground truth.',

@@ -8,7 +8,8 @@ const featured = projects.slice(0, 4);
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: site.url,
   description: 'Engineering Intelligence and Technical AI Evaluation: ten years in structural CAD, rebar detailing and BIM, now evaluating frontier AI models on engineering and STEM tasks.',
-  jobTitle: 'AI Trainer (Engineering & STEM Evaluation)',
+  jobTitle: 'AI Trainer',
+  worksFor: { '@type': 'Organization', name: 'micro1' },
   homeLocation: { '@type': 'Place', name: 'Helsinki, Finland' },
   sameAs: [site.linkedin, site.github],
 };

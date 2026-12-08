@@ -1,37 +1,64 @@
 ---
-// src/pages/index.astro
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import Marquee from '../components/Marquee.astro';
-import SelectedWork from '../components/SelectedWork.astro';
-import About from '../components/About.astro';
-import Skills from '../components/Skills.astro';
-import Experience from '../components/Experience.astro';
-import Contact from '../components/Contact.astro';
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../components/projects';
+import { site, facts, roles } from '../content/site';
+const featured = projects.slice(0, 4);
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: site.url,
+  description: 'AI evaluation and engineering data quality; ten years in structural CAD, rebar detailing and BIM.',
+  homeLocation: { '@type': 'Place', name: 'Helsinki, Finland' },
+  sameAs: [site.linkedin, site.github],
+};
 ---
+<Base title={site.name} code="A-000 · Home" description="Structural engineer of ten years who now evaluates frontier AI models. AI evaluation, engineering data quality and technical delivery, based in Helsinki." jsonld={jsonld}>
+  <section class="page-head">
+    <p class="mono">AI evaluation · engineering data · technical delivery</p>
+    <h1 style="max-width:16ch;margin-top:14px">I check that things are right before they ship.</h1>
+    <p class="lede">For ten years that meant structural drawings: rebar, formwork and BIM models checked against codes and calculations before they reached site. Since March 2026 it means AI models: at micro1 I author engineering and STEM evaluation tasks, engineer the rubrics that score them, and verify model answers against drawings, reports and calculations.</p>
+    <div class="btns">
+      <a class="btn primary" href={site.resumePdf}>Download resume (PDF)</a>
+      <a class="btn secondary" href="/work/">See the work</a>
+      <a class="btn secondary" href={`mailto:${site.email}`}>Email me</a>
+    </div>
+  </section>
 
-<Layout
-  title="Datshin Abinanth Raj | AI Trainer & Data Lead in Helsinki"
-  description="Datshin Abinanth Raj is an AI Trainer and Human Data Lead in Helsinki, bridging 10+ years of structural precision with LLM evaluation and RLHF operations."
->
-  <!-- Hero Section -->
-  <Hero />
+  <div class="facts" role="list">
+    {facts.map((f) => <div role="listitem"><span class="mono">{f.k}</span><strong>{f.v}</strong><span>{f.d}</span></div>)}
+  </div>
 
-  <!-- Companies / Tools Infinite Marquee -->
-  <Marquee />
+  <section class="block" aria-labelledby="sel">
+    <SectionHead n="01" title="Selected work" id="sel" />
+    <div class="grid2">{featured.map((p) => <ProjectCard p={p} />)}</div>
+    <p style="margin-top:24px"><a href="/work/">All work, including engineering projects →</a></p>
+  </section>
 
-  <!-- Selected Work Bento Grid -->
-  <SelectedWork />
+  <section class="block" aria-labelledby="now">
+    <SectionHead n="02" title="Now" id="now" />
+    <div class="split">
+      <span class="mono">Dec 2026</span>
+      <ul class="read">
+        <li>Technical AI evaluation at micro1 (independent contractor): task authoring, rubric engineering, multimodal and numerical verification.</li>
+        <li>Finishing a BBA in Business Information Technology at Haaga-Helia: 214 of 210 credits done, thesis on AI adoption in BIM in progress.</li>
+        <li>Open to roles in technical AI evaluation and quality, human data and AI training operations, technical program management, and AI for engineering and construction. Finland, Europe or remote.</li>
+      </ul>
+    </div>
+  </section>
 
-  <!-- About Section with Candid Photo and Stats -->
-  <About />
+  <section class="block" aria-labelledby="exp">
+    <SectionHead n="03" title="Recent experience" id="exp" />
+    {roles.slice(0, 4).map((r) => (
+      <div class="role">
+        <span class="when num">{r.when}</span>
+        <div><h3>{r.title}</h3><p class="org">{r.org}{r.type ? ` · ${r.type}` : ''}</p></div>
+      </div>
+    ))}
+    <p style="margin-top:16px"><a href="/experience/">Full experience since 2015 →</a></p>
+  </section>
 
-  <!-- Skills and Methodologies Grid -->
-  <Skills />
-
-  <!-- Experience & Trajectory Timeline -->
-  <Experience />
-
-  <!-- Contact & Collaboration Section -->
-  <Contact />
-</Layout>
+  <section class="block" aria-labelledby="contact">
+    <SectionHead n="04" title="Contact" id="contact" />
+    <p class="read">The quickest way to reach me is email: <a href={`mailto:${site.email}`}>{site.email}</a>. Phone <a href={site.phoneHref}>{site.phone}</a>. I am based in Helsinki and work remotely across time zones.</p>
+  </section>
+</Base>

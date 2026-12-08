@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { site, skills, thesis } from '../content/site';
+---
+<Base title="About" code="A-300 · About" description="About Datshin Abinanth Raj: from structural engineering to AI evaluation, how he works, skills and thesis research on AI adoption in BIM.">
+  <section class="page-head">
+    <div class="split" style="grid-template-columns:240px 1fr;align-items:start">
+      <img class="portrait" src="/images/datshin-abinanth-raj.jpg" width="220" height="275" alt="Portrait of Datshin Abinanth Raj" />
+      <div class="read">
+        <h1>About</h1>
+        <p class="lede">I started as a rebar detailer in 2015 and spent the next decade on structural drawings and BIM models for projects in Germany, the UK, Dubai, North America and India.</p>
+        <p>Most of that work was about catching mistakes before they became concrete: a bar that does not fit, a schedule that does not match the calculation, a model that disagrees with the drawing. I led a detailing team, introduced a new tool to win a client, and coordinated BIM on a semiconductor fab.</p>
+        <p>In 2026 I started a business IT degree at Haaga-Helia in Helsinki and began working on AI. At micro1 I author engineering and STEM evaluation tasks, design the rubrics that score them, and check model answers against drawings, reports and calculations. The skill is the same one: read the source, check every value, and be clear about what is wrong.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="how">
+    <SectionHead n="01" title="How I work" id="how" />
+    <ul class="read">
+      <li><strong>Check against the source.</strong> A value is right when it matches the drawing, the code or the calculation, not when it looks plausible.</li>
+      <li><strong>Say what is not known.</strong> Every project here lists its limits, and AI-assisted work is labelled.</li>
+      <li><strong>Make checks repeatable.</strong> I turn manual reviews into small tools with tests.</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="skills">
+    <SectionHead n="02" title="Skills" id="skills" />
+    <div class="grid2">
+      {skills.map((g) => <div class="card"><span class="label">{g.area}</span><ul class="tags" style="margin-top:12px">{g.items.map((i) => <li>{i}</li>)}</ul></div>)}
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="research">
+    <SectionHead n="03" title="Research" id="research" />
+    <div class="read">
+      <h3>{thesis.title}</h3>
+      <p class="muted" style="margin-top:6px">Bachelor’s thesis, Haaga-Helia University of Applied Sciences</p>
+      <p>{thesis.method}</p>
+      <p>{thesis.status}</p>
+    </div>
+  </section>
+</Base>

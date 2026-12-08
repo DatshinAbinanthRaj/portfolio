@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../components/projects';
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, i } }));
+}
+const { p, i } = Astro.props;
+const f = p.frontmatter;
+const Content = p.Content;
+const code = `${f.group === 'ai' ? 'A' : 'E'}-1${String(i + 1).padStart(2, '0')} · Detail`;
+---
+<Base title={f.title} code={code} description={f.summary}>
+  <article class="read">
+    <section class="page-head">
+      <p><a href="/work/">← Work</a></p>
+      <span class={/AI-assisted/.test(f.label) ? 'label ai' : 'label'}>{f.label}</span>
+      <h1 style="margin-top:10px">{f.title}</h1>
+      <p class="lede">{f.summary}</p>
+    </section>
+    <table class="meta-table">
+      <tbody>
+        <tr><th scope="row">My role</th><td>{f.role}</td></tr>
+        <tr><th scope="row">When</th><td>{f.period}</td></tr>
+        <tr><th scope="row">Tools</th><td>{f.stack.join(', ')}</td></tr>
+        <tr><th scope="row">Evidence</th><td>{f.evidence.map((e: any, k: number) => <>{k > 0 && <br />}<a href={e.href} rel="noopener">{e.label} ↗</a></>)}</td></tr>
+      </tbody>
+    </table>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

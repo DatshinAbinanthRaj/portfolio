@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../content/site';
+interface Props { title: string; description: string; code: string; jsonld?: object }
+const { title, description, code, jsonld } = Astro.props;
+const fullTitle = title === site.name ? `${site.name} · ${site.role}` : `${title} · ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${site.url}/og.png`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/">{site.name}</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div class="titleblock mono" aria-hidden="true">
+        <span>{code}</span><span>Rev {site.revision}</span><span>{site.location}</span><span>60.17°N 24.94°E</span>
+      </div>
+      <slot />
+    </div>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>© 2026 {site.name}. No tracking, no cookies.</span>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>Email</a></li>
+        <li><a href={site.linkedin} rel="me">LinkedIn</a></li>
+        <li><a href={site.github} rel="me">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

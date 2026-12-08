@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../components/projects';
+const ai = projects.filter((p) => p.frontmatter.group === 'ai');
+const eng = projects.filter((p) => p.frontmatter.group === 'engineering');
+---
+<Base title="Work" code="A-100 · Work" description="AI evaluation projects and structural engineering work by Datshin Abinanth Raj, each labelled as own work, team work or AI-assisted, with links to evidence.">
+  <section class="page-head">
+    <h1>Work</h1>
+    <p class="lede">Each project says what I did, how it was made and where to check it. Labels show own work, team work and AI-assisted work.</p>
+  </section>
+  <section class="block" aria-labelledby="ai">
+    <SectionHead n="01" title="AI evaluation and data quality" id="ai" />
+    <div class="grid2">{ai.map((p) => <ProjectCard p={p} />)}</div>
+  </section>
+  <section class="block" aria-labelledby="eng">
+    <SectionHead n="02" title="Engineering and BIM" id="eng" />
+    <div class="grid2">{eng.map((p) => <ProjectCard p={p} />)}</div>
+  </section>
+</Base>

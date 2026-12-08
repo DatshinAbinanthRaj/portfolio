@@ -1,0 +1,84 @@
+Datshin Abinanth Raj
+Technical AI Evaluation | Engineering-Domain AI Expertise | Engineering Quality & Delivery
+Helsinki, Finland | abinanth28@gmail.com | +358 46 575 2287 | datshinabinanth.com | linkedin.com/in/datshin-abinanth-raj-n-h-a09144176 | github.com/DatshinAbinanthRaj
+
+PROFILE
+Engineering professional with more than ten years in structural CAD, reinforcement detailing and BIM coordination, including team leadership and drawing quality control, now applying that domain expertise to technical AI evaluation. Since March 2026 at micro1, I author engineering and STEM evaluation tasks, engineer scoring rubrics, and verify multimodal and numerical model outputs against drawings, reports and calculations. Led a detailing team of 8-10, coordinated BIM on a semiconductor fab, and research AI adoption in BIM for my thesis. Undergraduate Certificate of Completion in Computer Science (Golden Gate University, USA); BBA in Business Information Technology at Haaga-Helia, Helsinki (214 of 210 ECTS, thesis in progress).
+
+CORE CAPABILITIES
+AI evaluation: Technical task authoring, rubric engineering, multimodal and multi-document evaluation, numerical and evidence verification, hallucination and reasoning-error detection, human-in-the-loop quality assurance
+Engineering domain: Reinforced concrete and reinforcement detailing, BIM coordination and clash resolution, structural, architectural, MEP and geotechnical document interpretation; Eurocode 2 / DIN 1045, BS 8666, IS 456, ACI; Revit, Tekla Structures, Navisworks, AutoCAD, SOFiCAD, Allplan, RebarCAD
+Delivery & leadership: Team leadership, task allocation, drawing-package planning and progress tracking, quality checks before issue, training, client pilots
+Technical: Review of Python and computational outputs; Python for data analysis and evaluation tooling (pandas, scikit-learn, Fairlearn, pytest; developing), Git and GitHub, Excel. Learning: SQL, cloud fundamentals
+
+EXPERIENCE
+
+AI Trainer - Engineering & STEM Evaluation (Independent Contractor)
+micro1 | Remote | Mar 2026 - Present
+- Author complex engineering and STEM evaluation tasks with realistic scenarios, measurable deliverables, reference files and expected solutions, designed to expose reasoning weaknesses in frontier language models.
+- Engineer scoring rubrics with objective criteria for technical accuracy, completeness and instruction compliance; remove ambiguous, overlapping or contradictory criteria to make grading consistent.
+- Evaluate multimodal, multi-document reasoning across structural, architectural, MEP and geotechnical drawings, PDF reports, specifications and calculations; verify model interpretations against ground truth and flag discrepancies between sources.
+- Verify numerical answers for unit consistency, rounding, tolerances and calculation logic against reference solutions, keeping objective checks separate from subjective quality judgement.
+- Assess responses for factual accuracy, reasoning quality and instruction following; identify hallucinations, unsupported assumptions and inconsistencies, and give structured feedback.
+- Review Python and computational outputs of engineering calculations and simulations for correctness against reference solutions.
+- Diagnose automated quality-validation failures and revise tasks from evaluator feedback, iterating prompt, rubric and reference alignment before submission.
+
+AI Tech Team Lead (Internship)
+HappyVerse Summit Finland | Helsinki, remote | Apr 2026 - Jun 2026
+- Built the event website happyversesummit.com for an international summit held in Kirkkonummi, Finland, in August 2026.
+
+Assistant Manager - Civil & Structural (BIM)
+Tata Projects | Gujarat, India | Mar 2025 - Jan 2026
+- Coordinated civil and structural BIM deliverables for a large semiconductor fab project in Dholera, Gujarat.
+- Reviewed and validated structural drawings and models before issue, and resolved clashes between design and site teams.
+- Ran planning and progress tracking for drawing packages across cross-functional teams.
+
+Senior CAD Designer - BIM, Ports & Onshore
+Assystem India | Chennai, India | May 2024 - Mar 2025
+- Produced and checked 2D/3D structural CAD and BIM drawings for port and onshore infrastructure in India, the Maldives and France, coordinating models in Revit and AutoCAD with multi-discipline teams.
+
+CAD Team Lead - Structural Detailing
+Hadrian Solutions | Chennai, India | Sep 2023 - Apr 2024
+- Led 8-10 CAD technicians delivering rebar and shop drawings for German structural projects; owned task allocation, deadlines and the final check before drawings went to clients.
+- Won a new Swiss client by producing the pilot drawings in SOFiCAD, then trained the team and 6-7 drafters in a second office on the software and detailing standards.
+
+Rebar & Formwork Detailer
+ESTATIKA GmbH | Remote, Germany | Mar 2021 - Sep 2023
+- Produced reinforcement and formwork drawings for German residential and industrial concrete projects to DIN 1045 / Eurocode 2, with bar bending schedules and steel lists from engineers' calculations.
+- Worked in a five-person remote detailing team, splitting packages and cross-checking each other's drawings and revisions before issue.
+
+Earlier engineering roles (2015 - 2021)
+- Senior CAD Draftsman / Checker, Enoia Babcock Borsig (Oct 2020 - Feb 2021): checked rebar and structural drawings for UK and Dubai projects; built Excel rebar calculation sheets to BS 8666.
+- Senior Engineer - Rebar Detailing, Tata Projects (Aug 2019 - Jul 2020): rebar drawings and schedules to IS 456 / IS 2502 for EPC infrastructure and industrial projects.
+- Associate Rebar Detailer, cadeploy (Apr 2018 - Jul 2019): reinforcement detailing and schedules for US and Canadian buildings to ACI/CRSI standards.
+- CAD Technician / Rebar Detailer, C-Tech RC Design India (Jun 2015 - Mar 2018): structural and reinforcement drawings for Dubai and UK building projects.
+
+SELECTED PROJECTS
+AI Evaluation Portfolio (github.com/DatshinAbinanthRaj/ai-evaluation-portfolio)
+Twelve Python tools for evidence-span checking, unit-aware numeric verification, annotation agreement (Cohen's kappa), retrieval metrics, evaluation regression gates and agent-trace auditing, with 44 automated tests. Synthetic data; built with AI assistance.
+
+EU AI Act Fairness Audit (Haaga-Helia team project, 2026) (github.com/DatshinAbinanthRaj/eu-ai-act-fairness-audit)
+My part: the model, the per-group audit with Fairlearn, the mitigation tests and the charts. Showed that an 85.2%-accurate income model that never saw sex as an input still widened the gap between groups, and compared two mitigation methods and their trade-offs.
+
+Human Data Management Lab (github.com/DatshinAbinanthRaj/AI-Projects-by-Datshin)
+Six small tools covering human-in-the-loop rebar QA, annotation quality control, LLM response scoring, bar bending schedule validation and multi-annotator agreement (Python, SQLite, pandas, Streamlit, pytest).
+
+EDUCATION
+Bachelor of Business Administration, Business Information Technology (Digital Services)
+Haaga-Helia University of Applied Sciences, Helsinki | Expected spring 2027
+- 214 ECTS completed against a 210-ECTS requirement; graduation subject to thesis completion and degree approval.
+- Thesis: Artificial Intelligence Adoption in Building Information Modeling. Qualitative study using the Technology-Organization-Environment (TOE) framework, with interviews of industry professionals.
+- Coursework: AI Augmented Business, Basics of AI, ICT Project Management, Robotic Process Automation. Erasmus+ exchange, EhB Brussels (2026).
+
+Undergraduate Certificate of Completion in Computer Science
+Golden Gate University, San Francisco, USA | Awarded Aug 2025
+- 30 US academic credits, delivered with upGrad: Computer Science I and II, Python machine learning, business intelligence and data mining, statistics, calculus. Credits recognised towards the Haaga-Helia degree.
+
+Diploma in Civil Engineering
+Murugappa Polytechnic College, Chennai, India | 2015
+
+CERTIFICATIONS AND TRAINING
+AI Agent Fundamentals (KAMK and Microsoft, 2026); Career Essentials in Project Management (Microsoft and LinkedIn, 2026); Career Essentials in Data Analysis (Microsoft and LinkedIn, 2026); Agile Project Management Professional Certificate (Atlassian, 2026); SQL Essential Training (LinkedIn Learning, 2026)
+
+LANGUAGES
+Tamil (native); English (professional working proficiency); Finnish (currently learning); German (currently learning)

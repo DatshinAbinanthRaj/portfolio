@@ -1,10 +1,9 @@
 import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
-// https://astro.build/config
 export default defineConfig({
-  site: 'https://datshin.dev',
-  vite: {
-    plugins: [tailwindcss()],
-  },
+  site: 'https://www.datshinabinanth.com',
+  trailingSlash: 'always',
+  integrations: [sitemap()],
+  build: { inlineStylesheets: 'always' },
 });

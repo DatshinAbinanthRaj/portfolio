@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { roles } from '../content/site';
+---
+<Base title="Experience" code="A-200 · Experience" description="Experience of Datshin Abinanth Raj: AI Trainer at micro1 since March 2026, and ten years in structural CAD, rebar detailing and BIM coordination across India, Germany, the UK, the Middle East and North America.">
+  <section class="page-head">
+    <h1>Experience</h1>
+    <p class="lede">Ten years of structural detailing and BIM, then a move into AI evaluation in 2026. The thread through all of it is checking work before it is issued.</p>
+  </section>
+
+  <section class="block" aria-labelledby="lead">
+    <SectionHead n="01" title="Technical leadership" id="lead" />
+    <div class="grid2">
+      <div class="card"><span class="label">Team lead</span><h3>8–10 CAD technicians</h3><p>Task allocation, deadlines and the final check before drawings went to clients, at Hadrian Solutions.</p></div>
+      <div class="card"><span class="label">Client pilot</span><h3>Won a Swiss client</h3><p>Produced the pilot drawings in SOFiCAD, a tool new to the team, and trained the team on it.</p></div>
+      <div class="card"><span class="label">Training</span><h3>6–7 drafters, second office</h3><p>Trained them on SOFiCAD, detailing standards and drawing rules.</p></div>
+      <div class="card"><span class="label">Coordination</span><h3>Semiconductor fab BIM</h3><p>Coordinated civil and structural BIM deliverables between design and site teams at Tata Projects.</p></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="hist">
+    <SectionHead n="02" title="Roles" id="hist" />
+    {roles.map((r) => (
+      <div class="role">
+        <span class="when num">{r.when}</span>
+        <div>
+          <h3>{r.title}</h3>
+          <p class="org">{r.org}{r.type ? ` · ${r.type}` : ''}{r.place ? ` · ${r.place}` : ''}</p>
+          <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>
+        </div>
+      </div>
+    ))}
+  </section>
+</Base>

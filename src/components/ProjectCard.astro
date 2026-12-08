@@ -1,0 +1,10 @@
+---
+const { p } = Astro.props;
+const ai = /AI-assisted/.test(p.frontmatter.label);
+---
+<a class="card" href={`/work/${p.slug}/`}>
+  <span class={ai ? 'label ai' : 'label'}>{p.frontmatter.label}</span>
+  <h3>{p.frontmatter.title}</h3>
+  <p>{p.frontmatter.summary}</p>
+  <ul class="tags">{p.frontmatter.stack.slice(0, 4).map((s: string) => <li>{s}</li>)}</ul>
+</a>

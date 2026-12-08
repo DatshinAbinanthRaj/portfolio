@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { education, certifications, languages } from '../content/site';
+---
+<Base title="Education" code="A-400 · Education" description="Education and certifications of Datshin Abinanth Raj: BBA Business Information Technology at Haaga-Helia (expected 2027), Undergraduate Certificate of Completion in Computer Science from Golden Gate University, Diploma in Civil Engineering.">
+  <section class="page-head"><h1>Education</h1></section>
+  <section class="block" aria-labelledby="deg">
+    <SectionHead n="01" title="Degrees and diplomas" id="deg" />
+    {education.map((e) => (
+      <div class="role">
+        <span class="when">{e.when}</span>
+        <div><h3>{e.award}</h3><p class="org">{e.school}</p>{e.points.length > 0 && <ul>{e.points.map((pt) => <li>{pt}</li>)}</ul>}</div>
+      </div>
+    ))}
+  </section>
+  <section class="block" aria-labelledby="cert">
+    <SectionHead n="02" title="Certifications and training" id="cert" />
+    {certifications.map((c) => (
+      <div class="role"><span class="when">{c.year}</span><div><h3>{c.name}</h3><p class="org" style="margin:0">{c.issuer}</p></div></div>
+    ))}
+  </section>
+  <section class="block" aria-labelledby="lang">
+    <SectionHead n="03" title="Languages" id="lang" />
+    {languages.map((l) => (<div class="role"><span class="when">{l.level}</span><div><h3>{l.name}</h3></div></div>))}
+  </section>
+</Base>

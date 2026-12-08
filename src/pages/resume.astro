@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { site } from '../content/site';
 ---
-<Base title="Resume and contact" code="A-500 · Resume" description="Download the resume of Datshin Abinanth Raj as PDF or plain text, and contact details.">
+<Base title="Resume and contact" code="A-500 · Resume" description="Download the resume of Datshin Abinanth Raj as PDF or plain text, three role-focused versions, and contact details.">
   <section class="page-head">
     <h1>Resume and contact</h1>
     <p class="lede">Two pages, updated {new Date(site.revision).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. Every line on it can be traced to a document or a public link.</p>
@@ -12,8 +12,15 @@ import { site } from '../content/site';
       <a class="btn secondary" href={site.resumeTxt}>Plain text for applicant tracking systems</a>
     </div>
   </section>
+  <section class="block" aria-labelledby="v">
+    <SectionHead n="01" title="Role-focused versions" id="v" />
+    <p class="read">Same employment history and qualifications as the main resume, ordered for three kinds of role.</p>
+    <ul class="read">
+      {site.targeted.map((t) => <li><a href={t.pdf}>{t.label} (PDF)</a></li>)}
+    </ul>
+  </section>
   <section class="block" aria-labelledby="c">
-    <SectionHead n="01" title="Contact" id="c" />
+    <SectionHead n="02" title="Contact" id="c" />
     <div class="split">
       <span class="mono">Email</span><a href={`mailto:${site.email}`}>{site.email}</a>
       <span class="mono">Phone</span><a href={site.phoneHref}>{site.phone}</a>

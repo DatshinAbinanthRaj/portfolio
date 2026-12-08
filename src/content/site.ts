@@ -3,7 +3,7 @@
 export const site = {
   name: 'Datshin Abinanth Raj',
   url: 'https://www.datshinabinanth.com',
-  role: 'AI evaluation and engineering data',
+  role: 'Engineering Intelligence & Technical AI Evaluation',
   location: 'Helsinki, Finland',
   email: 'abinanth28@gmail.com',
   phone: '+358 46 575 2287',
@@ -13,6 +13,11 @@ export const site = {
   revision: '2026-12-08',
   resumePdf: '/resume/Datshin_Abinanth_Raj_Resume.pdf',
   resumeTxt: '/resume/Datshin_Abinanth_Raj_Resume.txt',
+  targeted: [
+    { label: 'Technical AI evaluation and human data operations', pdf: '/resume/Datshin_Abinanth_Raj_Resume_AI_Evaluation.pdf' },
+    { label: 'Engineering intelligence, BIM and AEC technology', pdf: '/resume/Datshin_Abinanth_Raj_Resume_Engineering_Intelligence_BIM.pdf' },
+    { label: 'Technical operations and technology programme management', pdf: '/resume/Datshin_Abinanth_Raj_Resume_Technical_Operations.pdf' },
+  ],
 };
 
 export const nav = [
@@ -88,7 +93,7 @@ export const education = [
     'Coursework includes Basics of AI, AI Augmented Business, ICT Project Management and Robotic Process Automation.',
     'Erasmus+ exchange week, Erasmus University College Brussels (EhB), October 2026.',
   ]},
-  { school: 'Golden Gate University, San Francisco, USA', award: 'Undergraduate Certificate of Completion in Computer Science', when: 'Awarded August 2025', points: [
+  { school: 'Golden Gate University, San Francisco, USA', award: 'Undergraduate Certificate of Completion in Computer Science', when: 'Awarded 23 August 2025', points: [
     '30 US academic credits, delivered with upGrad: Computer Science I and II, Python machine learning, business intelligence and data mining, statistics and calculus.',
     'Credits recognised towards the Haaga-Helia degree.',
   ]},

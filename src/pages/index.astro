@@ -7,14 +7,15 @@ import { site, facts, roles } from '../content/site';
 const featured = projects.slice(0, 4);
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: site.url,
-  description: 'AI evaluation and engineering data quality; ten years in structural CAD, rebar detailing and BIM.',
+  description: 'Engineering Intelligence and Technical AI Evaluation: ten years in structural CAD, rebar detailing and BIM, now evaluating frontier AI models on engineering and STEM tasks.',
+  jobTitle: 'AI Trainer (Engineering & STEM Evaluation)',
   homeLocation: { '@type': 'Place', name: 'Helsinki, Finland' },
   sameAs: [site.linkedin, site.github],
 };
 ---
-<Base title={site.name} code="A-000 · Home" description="Structural engineer of ten years who now evaluates frontier AI models. AI evaluation, engineering data quality and technical delivery, based in Helsinki." jsonld={jsonld}>
+<Base title={site.name} code="A-000 · Home" description="Engineering Intelligence and Technical AI Evaluation. Ten years in structural CAD, rebar detailing and BIM, now evaluating frontier AI models on engineering and STEM tasks. Based in Helsinki." jsonld={jsonld}>
   <section class="page-head">
-    <p class="mono">AI evaluation · engineering data · technical delivery</p>
+    <p class="mono">Engineering Intelligence &amp; Technical AI Evaluation</p>
     <h1 style="max-width:16ch;margin-top:14px">I check that things are right before they ship.</h1>
     <p class="lede">For ten years that meant structural drawings: rebar, formwork and BIM models checked against codes and calculations before they reached site. Since March 2026 it means AI models: at micro1 I author engineering and STEM evaluation tasks, engineer the rubrics that score them, and verify model answers against drawings, reports and calculations.</p>
     <div class="btns">

@@ -4,6 +4,7 @@ import SectionHead from '../components/SectionHead.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../components/projects';
 import { site, facts, roles } from '../content/site';
+import { platforms } from '../content/platforms';
 const featured = projects.slice(0, 4);
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: site.url,
@@ -30,26 +31,40 @@ const jsonld = {
     {facts.map((f) => <div role="listitem"><span class="mono">{f.k}</span><strong>{f.v}</strong><span>{f.d}</span></div>)}
   </div>
 
+  <section class="block" aria-labelledby="tracks">
+    <SectionHead n="01" title="Three tracks, three platforms" id="tracks" />
+    <div class="plat-grid">
+      {platforms.map((p) => (
+        <a class="card plat" href={`/platforms/${p.slug}/`}>
+          <span class="mono">{p.n}</span>
+          <h3>{p.name}</h3>
+          <p class="track">{p.track}</p>
+          <span class={`status ${p.status === 'Planned' ? 'planned' : 'dev'}`}>{p.status}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
   <section class="block" aria-labelledby="sel">
-    <SectionHead n="01" title="Selected work" id="sel" />
+    <SectionHead n="02" title="Selected work" id="sel" />
     <div class="grid2">{featured.map((p) => <ProjectCard p={p} />)}</div>
     <p style="margin-top:24px"><a href="/work/">All work, including engineering projects →</a></p>
   </section>
 
   <section class="block" aria-labelledby="now">
-    <SectionHead n="02" title="Now" id="now" />
+    <SectionHead n="03" title="Now" id="now" />
     <div class="split">
       <span class="mono">Dec 2026</span>
       <ul class="read">
         <li>Technical AI evaluation at micro1 (independent contractor): task authoring, rubric engineering, multimodal and numerical verification.</li>
         <li>Finishing a BBA in Business Information Technology at Haaga-Helia: 214 of 210 credits done, thesis on AI adoption in BIM in progress.</li>
-        <li>Open to roles in technical AI evaluation and quality, human data and AI training operations, technical program management, and AI for engineering and construction. Finland, Europe or remote.</li>
+        <li>Open to roles in three areas with equal weight: AI evaluation and human data operations; engineering intelligence and AEC technology; technical operations and programme management. Finland, Europe or remote.</li>
       </ul>
     </div>
   </section>
 
   <section class="block" aria-labelledby="exp">
-    <SectionHead n="03" title="Recent experience" id="exp" />
+    <SectionHead n="04" title="Recent experience" id="exp" />
     {roles.slice(0, 4).map((r) => (
       <div class="role">
         <span class="when num">{r.when}</span>
@@ -60,7 +75,7 @@ const jsonld = {
   </section>
 
   <section class="block" aria-labelledby="contact">
-    <SectionHead n="04" title="Contact" id="contact" />
+    <SectionHead n="05" title="Contact" id="contact" />
     <p class="read">The quickest way to reach me is email: <a href={`mailto:${site.email}`}>{site.email}</a>. Phone <a href={site.phoneHref}>{site.phone}</a>. I am based in Helsinki and work remotely across time zones.</p>
   </section>
 </Base>

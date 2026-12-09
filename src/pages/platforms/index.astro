@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { platforms } from '../../content/platforms';
+---
+<Base title="Platforms" code="A-050 · Platforms" description="Three flagship platforms by Datshin Abinanth Raj, one for each career track: Engineering Intelligence AI, Human Data Command Center and Technical Program Command Center. Status shown honestly.">
+  <section class="page-head">
+    <h1>Platforms</h1>
+    <p class="lede">Three platforms, one for each kind of work I do. Each page shows what exists today, what is in development and what is only planned.</p>
+  </section>
+  <section class="block" aria-label="Flagship platforms">
+    <div class="plat-grid">
+      {platforms.map((p) => (
+        <a class="card plat" href={`/platforms/${p.slug}/`}>
+          <span class="mono">{p.n}</span>
+          <h2>{p.name}</h2>
+          <p class="track">{p.track}</p>
+          <p>{p.summary}</p>
+          <span class={`status ${p.status === 'Planned' ? 'planned' : 'dev'}`}>{p.status}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

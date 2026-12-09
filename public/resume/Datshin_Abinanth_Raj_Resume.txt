@@ -14,7 +14,7 @@ Technical: Review of Python and computational outputs; Python for data analysis 
 EXPERIENCE
 
 AI Trainer
-micro1 | Remote · Independent contractor | Mar 2026 - Present
+micro1 | Remote · Independent contractor · Engineering & STEM evaluation | Mar 2026 - Present
 - Author complex engineering and STEM evaluation tasks with realistic scenarios, measurable deliverables, reference files and expected solutions, designed to expose reasoning weaknesses in frontier language models.
 - Engineer scoring rubrics with objective criteria for technical accuracy, completeness and instruction compliance; remove ambiguous, overlapping or contradictory criteria to make grading consistent.
 - Evaluate multimodal, multi-document reasoning across structural, architectural, MEP and geotechnical drawings, PDF reports, specifications and calculations; verify model interpretations against ground truth and flag discrepancies between sources.

@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { platforms } from '../../content/platforms';
+export function getStaticPaths() { return platforms.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+---
+<Base title={p.name} code={`${p.n} · Platform`} description={`${p.name}: ${p.summary} Status: ${p.status}.`}>
+  <section class="page-head">
+    <p class="mono">{p.n} · {p.track}</p>
+    <h1 style="margin-top:14px">{p.name}</h1>
+    <p class="lede">{p.summary}</p>
+    <p style="margin-top:20px"><span class={`status ${p.status === 'Planned' ? 'planned' : 'dev'}`}>{p.status}</span></p>
+  </section>
+  <section class="block" aria-labelledby="why">
+    <SectionHead n="01" title="Why I am building it" id="why" />
+    <p class="read">{p.why}</p>
+  </section>
+  <section class="block" aria-labelledby="parts">
+    <SectionHead n="02" title="What exists and what does not" id="parts" />
+    <table class="meta-table">
+      <tbody>
+        {p.components.map((c) => (
+          <tr><th scope="row">{c.href ? <a href={c.href}>{c.name}</a> : c.name}</th>
+            <td><span class="mono">{c.state}</span><br />{c.text}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="note">Nothing on this page is a finished product. Results from synthetic test data are not real-world accuracy.</p>
+  </section>
+  <section class="block" aria-labelledby="rel">
+    <SectionHead n="03" title="Related work" id="rel" />
+    <ul class="read">{p.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+    <p><a href="/platforms/">← All platforms</a></p>
+  </section>
+</Base>

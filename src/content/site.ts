@@ -10,7 +10,7 @@ export const site = {
   phoneHref: 'tel:+358465752287',
   linkedin: 'https://www.linkedin.com/in/datshin-abinanth-raj-n-h-a09144176/',
   github: 'https://github.com/DatshinAbinanthRaj',
-  revision: '2026-12-08',
+  revision: '2026-12-09',
   resumePdf: '/resume/Datshin_Abinanth_Raj_Resume.pdf',
   resumeTxt: '/resume/Datshin_Abinanth_Raj_Resume.txt',
   targeted: [
@@ -21,6 +21,7 @@ export const site = {
 };
 
 export const nav = [
+  { href: '/platforms/', label: 'Platforms' },
   { href: '/work/', label: 'Work' },
   { href: '/experience/', label: 'Experience' },
   { href: '/about/', label: 'About' },

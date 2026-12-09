@@ -14,9 +14,9 @@ export const platforms: Platform[] = [
     summary: 'Software that checks reinforcement and BIM data the way a senior detailer would, and tests how well AI models read engineering documents.',
     why: 'Ten years of rebar detailing and BIM coordination taught me where drawing and model errors hide. This platform turns those checks into repeatable software.',
     components: [
-      { name: 'RebarIQ', state: 'In development · code not yet public', text: 'AI-assisted QA prototype for reinforcement data in IFC models and bar schedules, with a human review step. Tested on synthetic data only; no real-world accuracy is claimed.' },
-      { name: 'Bar bending schedule validator', state: 'Public · tested', text: 'Rule-based validation of bar bending schedules, part of the human data management lab.', href: '/work/human-data-lab/' },
-      { name: 'Unit-aware numeric answer checker', state: 'Public · tested', text: 'Compares a reported engineering quantity against a reference after unit conversion.', href: '/work/ai-evaluation-toolkit/' },
+      { name: 'RebarIQ', state: 'Working prototype · internal milestone, not public', text: 'AI-assisted QA prototype for reinforcement data in IFC models and bar schedules, with a human review step. Tested on synthetic data only; no real-world accuracy is claimed. A case study will be published after review.' },
+      { name: 'Bar bending schedule validator', state: 'Working prototype · public, tested', text: 'Rule-based validation of bar bending schedules, part of the human data management lab.', href: '/work/human-data-lab/' },
+      { name: 'Unit-aware numeric answer checker', state: 'Working prototype · public, tested', text: 'Compares a reported engineering quantity against a reference after unit conversion.', href: '/work/ai-evaluation-toolkit/' },
     ],
     related: [
       { label: 'Eurocode 2 rebar detailing', href: '/work/german-rebar-detailing/' },
@@ -29,8 +29,8 @@ export const platforms: Platform[] = [
     summary: 'One place to run evaluation data work: annotator agreement, response scoring, review queues and regression gates, with quality reported the way an operations lead needs it.',
     why: 'My daily work as an AI Trainer is authoring and checking evaluation data. The platform joins the small tools I have already built into one workflow.',
     components: [
-      { name: 'AI evaluation toolkit', state: 'Public · tested', text: 'Twelve small tools: evidence spans, annotation agreement, pairwise preferences, review queue, regression gate.', href: '/work/ai-evaluation-toolkit/' },
-      { name: 'Human data management lab', state: 'Public · tested', text: 'Annotation quality control, LLM response scoring and multi-annotator agreement.', href: '/work/human-data-lab/' },
+      { name: 'AI evaluation toolkit', state: 'Working prototype · public, tested', text: 'Twelve small tools: evidence spans, annotation agreement, pairwise preferences, review queue, regression gate.', href: '/work/ai-evaluation-toolkit/' },
+      { name: 'Human data management lab', state: 'Working prototype · public, tested', text: 'Annotation quality control, LLM response scoring and multi-annotator agreement.', href: '/work/human-data-lab/' },
       { name: 'Integrated platform', state: 'Planned · not started', text: 'Shared data model, dashboard and reporting across the tools above.' },
     ],
     related: [{ label: 'EU AI Act fairness audit', href: '/work/fairness-audit/' }],

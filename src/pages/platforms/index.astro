@@ -7,6 +7,13 @@ import { platforms } from '../../content/platforms';
     <h1>Platforms</h1>
     <p class="lede">Three platforms, one for each kind of work I do. Each page shows what exists today, what is in development and what is only planned.</p>
   </section>
+  <section class="block" aria-label="Status labels">
+    <dl class="legend">
+      <div><dt><span class="status proto">Working prototype</span></dt><dd>Runs, has tests, can be demonstrated. Not a finished product.</dd></div>
+      <div><dt><span class="status dev">In development</span></dt><dd>Parts exist and are being built; not yet usable end to end.</dd></div>
+      <div><dt><span class="status planned">Planned</span></dt><dd>Scoped only. No claim that anything is built.</dd></div>
+    </dl>
+  </section>
   <section class="block" aria-label="Flagship platforms">
     <div class="plat-grid">
       {platforms.map((p) => (

@@ -22,7 +22,7 @@ const { p } = Astro.props;
       <tbody>
         {p.components.map((c) => (
           <tr><th scope="row">{c.href ? <a href={c.href}>{c.name}</a> : c.name}</th>
-            <td><span class="mono">{c.state}</span><br />{c.text}</td></tr>
+            <td><span class={`status ${c.state.startsWith('Working') ? 'proto' : c.state.startsWith('Planned') ? 'planned' : 'dev'}`}>{c.state}</span><br />{c.text}</td></tr>
         ))}
       </tbody>
     </table>

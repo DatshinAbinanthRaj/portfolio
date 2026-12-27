@@ -385,11 +385,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hnav { padding: 0 0 0 54px; justify-content: flex-start; }
   .hnav .hlink:not(.two) { display: none; }
 
-  .hero-stage { width: 280px; height: 350px; top: 40px; }
-  .hero-title { top: 38%; font-size: clamp(28px, 8vw, 39px); line-height: .9; letter-spacing: -.05em; padding: 0 8px; }
-  .partners { bottom: 0; }
-  .partners-l { margin-bottom: 0; position: absolute; left: 0; right: 0; bottom: 330px; }
-  .marq { opacity: 0; height: 40px; }
+  .hero-stage { width: 100%; height: 480px; top: 0; }
+  .hero-title { top: 340px; font-size: 39px; line-height: 35px; letter-spacing: -1.95px; padding: 0 8px; }
+  .partners { top: 530px; }
+  .partners-l { margin-bottom: 4px; }
+  .marq { height: 56px; }
   .wm { font-size: 16px; padding: 0 30px; }
   .hero { height: 844px; }
   .about { height: 1528px; }

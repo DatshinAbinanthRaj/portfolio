@@ -10,7 +10,7 @@ const ext = (href) => /^https?:/.test(href) ? ` target="_blank" rel="noopener"` 
 const arrow = `<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1"/></svg>`;
 const btn = (b, cls = "") => `<a class="obtn ${cls}" href="${esc(b.href)}"${ext(b.href)}><span class="obtn-t"><span>${esc(b.label)}</span><span aria-hidden="true">${esc(b.label)}</span></span>${arrow}</a>`;
 const words = (s) => s.split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(" ");
-const sechead = (i, label, cls = "", total = "09") => `<div class="sechead ${cls}"><span class="idx">[ ${i} / ${total} ]</span><span class="lbl">${esc(label)}</span></div>`;
+const sechead = (i, label, cls = "", total = "10") => `<div class="sechead ${cls}"><span class="idx">[ ${i} / ${total} ]</span><span class="lbl">${esc(label)}</span></div>`;
 const ring = `<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="none" stroke="currentColor"/></svg>`;
 
 const head = (title, desc, path = "/", entry = "/src/main.js") => `<!doctype html>
@@ -46,6 +46,7 @@ const head = (title, desc, path = "/", entry = "/src/main.js") => `<!doctype htm
 
 const navLinks = (home) => [
   { href: `mailto:${P.email}`, label: P.email.toUpperCase(), ring: true },
+  { href: home ? "#experience" : "/#experience", label: "EXPERIENCE", ring: true },
   { href: P.cv, label: "DOWNLOAD CV", dl: true },
   { href: P.linkedin, label: "LINKEDIN", ring: true, ext: true },
   { href: P.github, label: "GITHUB", ring: true, ext: true },
@@ -142,6 +143,50 @@ const erasSec = `<section class="eras" aria-label="${esc(E.label)}">
   </div>
 </section>`;
 
+const XP = C.experience;
+const xpList = (h, items) => items && items.length ? `<div class="xp-blk"><h4>${h}</h4><ul>${items.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>` : "";
+const xpRole = (r, i) => `<li class="xp-item${r.current ? " is-current" : ""}" data-phase="${r.phase}">
+      <span class="xp-dot" aria-hidden="true"></span>
+      <div class="xp-row">
+        <span class="xp-when">${esc(r.period.toUpperCase())}${r.current ? ` <b class="xp-now">CURRENT</b>` : ""}</span>
+        <h3 class="xp-co">${esc(r.company)}</h3>
+        <p class="xp-title">${esc(r.title)}</p>
+        <p class="xp-where">${r.where ? esc(r.where.toUpperCase()) : `PROJECTS: ${esc(r.projectsIn.toUpperCase())}`}${r.legal ? ` <span>· ${esc(r.legal.toUpperCase())}</span>` : ""}</p>
+        <p class="xp-sum">${esc(r.summary)}</p>
+        <button type="button" class="xp-tog" aria-expanded="${r.current ? "true" : "false"}" aria-controls="xp-d${i}"><span class="xp-tog-t">${r.current ? "HIDE DETAILS" : "DETAILS"}</span><span class="xp-plus" aria-hidden="true"></span></button>
+      </div>
+      <div class="xp-more${r.current ? " open" : ""}" id="xp-d${i}"${r.current ? "" : " inert"}><div class="xp-more-in">
+        ${xpList("RESPONSIBILITIES", r.duties)}
+        ${xpList("PROJECTS", r.projects)}
+        ${xpList("ACHIEVEMENTS", r.achievements)}
+        ${r.leadership ? `<div class="xp-blk"><h4>LEADERSHIP</h4><p>${esc(r.leadership)}</p></div>` : ""}
+        <ul class="xp-chips" aria-label="Tools and skills">${r.skills.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>
+      </div></div>
+    </li>`;
+const xpSec = `<section class="xp" id="experience">
+  <div class="wrapw">${sechead(XP.index, XP.label.toUpperCase())}</div>
+  <div class="xp-grid">
+    <div class="xp-left"><div class="xp-sticky">
+      <h2 class="xp-h"><span>${esc(XP.titleA)}</span><span class="dim">${esc(XP.titleB)}</span></h2>
+      <p class="b16 grey xp-intro">${esc(XP.intro)}</p>
+      <a class="obtn xp-cv" href="${P.cv}" download><span class="obtn-t"><span>Download CV</span><span aria-hidden="true">Download CV</span></span>${arrow}</a>
+      <p class="xp-soft">${esc(XP.software)}</p>
+    </div></div>
+    <div class="xp-line-wrap">
+      <span class="xp-line" aria-hidden="true"><i></i></span>
+      <p class="xp-phase xp-phase-ai">${esc(XP.phases.ai)}</p>
+      <ol class="xp-list" aria-label="Career timeline, most recent first">
+    ${XP.roles.filter((r) => r.phase === "ai").map(xpRole).join("\n    ")}
+      </ol>
+      <p class="xp-shift"><span>${esc(XP.shift)}</span></p>
+      <p class="xp-phase">${esc(XP.phases.eng)}</p>
+      <ol class="xp-list" start="2" aria-label="Engineering roles">
+    ${XP.roles.map((r, i) => [r, i]).filter(([r]) => r.phase === "eng").map(([r, i]) => xpRole(r, i)).join("\n    ")}
+      </ol>
+    </div>
+  </div>
+</section>`;
+
 const W = C.work;
 const dots = { A: "#ff6b2c", B: "#c4e23a", C: "#3fc6e8" };
 const pnum = (i) => String(i + 1).padStart(2, "0");
@@ -214,6 +259,7 @@ const footBlock = (home) => `<div class="sign">
       <a href="mailto:${P.email}">${esc(P.email.toUpperCase())}</a>
       <a href="${P.linkedin}" target="_blank" rel="noopener">LINKEDIN</a>
       <a href="${P.github}" target="_blank" rel="noopener">GITHUB</a>
+      <a href="${home ? "#experience" : "/#experience"}">EXPERIENCE</a>
       <a href="${P.certifications}">CERTIFICATIONS</a>
       <a href="${P.cv}" download>DOWNLOAD CV</a>
       <a href="/credits">IMAGE CREDITS</a>
@@ -246,6 +292,7 @@ ${expertiseSec}
 ${howSec}
 ${profileSec}
 ${erasSec}
+${xpSec}
 ${workSec}
 ${rulesSec}
 ${storySec}

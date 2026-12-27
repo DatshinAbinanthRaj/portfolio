@@ -641,3 +641,73 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .faq-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: #111; }
 .ch-intro + .ch-intro { margin-top: 14px; }
 @media (min-width: 1026px) { .how-aside { grid-area: 3 / 2 / 4 / 3; align-self: start; margin: 26px 0 0; color: #777; } }
+
+/* ---------- experience timeline */
+.xp { position: relative; background: #000; padding: 40px 0 150px; }
+.xp-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 80px; max-width: 1920px; margin: 120px auto 0; padding: 0 var(--pad, 40px); }
+.xp-sticky { position: sticky; top: 110px; }
+.xp-h { display: flex; flex-direction: column; font-size: 72px; line-height: 70px; letter-spacing: -3px; color: var(--g233); text-wrap: balance; }
+.xp-h .dim { color: #6f6f6f; }
+.xp-intro { max-width: 470px; margin-top: 36px; }
+.xp-cv { margin-top: 36px; }
+.xp-soft { max-width: 470px; margin-top: 30px; font: 400 10px/16px var(--mono); color: #7a7a7a; text-transform: uppercase; }
+.xp-line-wrap { position: relative; padding-left: 52px; }
+.xp-line { position: absolute; left: 7px; top: 8px; bottom: 0; width: 1px; background: rgba(255,255,255,.12); }
+.xp-line i { position: absolute; left: 0; top: 0; width: 1px; height: 100%; background: var(--red); transform-origin: 0 0; transform: scaleY(var(--p, 0)); }
+.xp-phase { font: 400 10px/12px var(--mono); color: var(--red); letter-spacing: .04em; margin-bottom: 26px; }
+.xp-shift { position: relative; margin: 10px 0 56px; }
+.xp-shift span { display: inline-block; font: 400 11px/16px var(--mono); color: #fff; text-transform: uppercase; border: 1px solid rgba(244,72,73,.6); padding: 8px 12px; }
+.xp-list { list-style: none; }
+.xp-item { position: relative; padding-bottom: 46px; }
+.xp-dot { position: absolute; left: -52px; top: 4px; width: 15px; height: 15px; border-radius: 50%; background: #000; border: 1px solid #555; transition: border-color .4s, background .4s; }
+.xp-item:hover .xp-dot, .xp-item.open .xp-dot { border-color: var(--off); }
+.xp-item.is-current .xp-dot { border-color: var(--red); background: var(--red); box-shadow: 0 0 0 0 rgba(244,72,73,.6); animation: xpPulse 2.4s ease-out infinite; }
+@keyframes xpPulse { 0% { box-shadow: 0 0 0 0 rgba(244,72,73,.55); } 80%, 100% { box-shadow: 0 0 0 14px rgba(244,72,73,0); } }
+.xp-when { display: block; font: 400 11px/14px var(--mono); color: #8a8a8a; letter-spacing: .02em; }
+.xp-now { display: inline-block; margin-left: 10px; padding: 2px 6px; background: var(--red); color: #fff; font-weight: 400; font-size: 9px; line-height: 12px; vertical-align: 1px; }
+.xp-co { margin-top: 10px; font-size: 56px; line-height: 56px; letter-spacing: -2.5px; font-weight: 400; color: #8c8c8c; transition: color .4s; }
+.xp-item.is-current .xp-co, .xp-item:hover .xp-co, .xp-item.open .xp-co { color: #fff; }
+.xp-title { margin-top: 10px; font-size: 20px; line-height: 26px; letter-spacing: -.02em; color: #e6e6e6; }
+.xp-where { margin-top: 8px; font: 400 10px/14px var(--mono); color: #8a8a8a; }
+.xp-where span { color: #5f5f5f; }
+.xp-sum { margin-top: 14px; max-width: 620px; font-size: 16px; line-height: 24px; color: #a8a8a8; }
+.xp-tog { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 0; background: none; border: 0; color: var(--off); font: 400 10px/12px var(--mono); cursor: pointer; }
+.xp-tog:focus-visible { outline: 1px solid var(--red); outline-offset: 6px; }
+.xp-plus { position: relative; width: 22px; height: 22px; border: 1px solid rgba(244,241,238,.5); border-radius: 50%; transition: background .3s, border-color .3s; }
+.xp-plus::before, .xp-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 1px; background: currentColor; transform: translate(-50%, -50%); transition: transform .35s var(--ease); }
+.xp-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+.xp-tog[aria-expanded="true"] .xp-plus { background: var(--red); border-color: var(--red); }
+.xp-tog[aria-expanded="true"] .xp-plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+.xp-tog:hover .xp-plus { border-color: var(--off); }
+.xp-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+.xp-more.open { grid-template-rows: 1fr; }
+.xp-more-in { overflow: hidden; min-height: 0; max-width: 680px; }
+.xp-blk { padding-top: 22px; }
+.xp-blk h4 { font: 400 10px/12px var(--mono); color: var(--red); margin-bottom: 10px; }
+.xp-blk ul { list-style: none; }
+.xp-blk li, .xp-blk p { position: relative; font-size: 15px; line-height: 23px; color: #cfcfcf; }
+.xp-blk li { padding-left: 18px; }
+.xp-blk li + li { margin-top: 8px; }
+.xp-blk li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 1px; background: #777; }
+.xp-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 22px 0 4px; list-style: none; }
+.xp-chips li { font: 400 10px/12px var(--mono); color: #d8d8d8; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 6px 10px; text-transform: uppercase; }
+@media (min-width: 1026px) and (max-width: 1439.98px) { .xp-h { font-size: 60px; line-height: 60px; } .xp-co { font-size: 48px; line-height: 50px; } .xp-grid { gap: 56px; } }
+@media (max-width: 1025.98px) {
+  .xp { padding-bottom: 110px; }
+  .xp-grid { grid-template-columns: 1fr; gap: 64px; margin-top: 90px; padding: 0 30px; }
+  .xp-sticky { position: static; }
+  .xp-h { font-size: 52px; line-height: 52px; letter-spacing: -2px; }
+  .xp-co { font-size: 44px; line-height: 46px; letter-spacing: -2px; }
+}
+@media (max-width: 809.98px) {
+  .xp-grid { padding: 0 16px; margin-top: 64px; gap: 52px; }
+  .xp-h { font-size: 38px; line-height: 40px; letter-spacing: -1.5px; }
+  .xp-line-wrap { padding-left: 34px; }
+  .xp-dot { left: -34px; width: 13px; height: 13px; }
+  .xp-line { left: 6px; }
+  .xp-co { font-size: 34px; line-height: 36px; letter-spacing: -1.2px; }
+  .xp-title { font-size: 17px; line-height: 23px; }
+  .xp-sum, .xp-blk li, .xp-blk p { font-size: 15px; }
+  .xp-item { padding-bottom: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .xp-more { transition: none; } .xp-item.is-current .xp-dot { animation: none; } }

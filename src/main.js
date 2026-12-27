@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import { space, terrain } from "./fx.js";
 import { initMenu } from "./nav.js";
 import { initSmoke } from "./smoke.js";
+import { initExperience } from "./experience.js";
 initMenu();
 
 gsap.registerPlugin(ScrollTrigger);
@@ -187,6 +188,7 @@ async function below() {
   initRuleCards();
 
   await pause();
+  initExperience({ gsap, ScrollTrigger, reduced });
   // ---------- story
   initSmoke(document.querySelector(".story-bg canvas.smoke"), { reduced });
   if (!reduced && $(".story")) {

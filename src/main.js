@@ -47,6 +47,8 @@ function hasGPU() {
 }
 const gpu = !reduced && hasGPU();
 const idle = (fn, timeout = 1500) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout }) : setTimeout(fn, 300));
+// yield to the main thread between setup chunks so no single task blocks input
+const pause = () => ("scheduler" in window && scheduler.yield ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
 const afterLoad = (fn) => (document.readyState === "complete" ? idle(fn) : addEventListener("load", () => idle(fn), { once: true }));
 
 const heroVideo = $(".hero-video");
@@ -69,7 +71,7 @@ if (!reduced && $(".hero")) {
   gsap.to(".hero-title", { yPercent: -30, opacity: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 }
 
-function below() {
+async function below() {
   // ---------- section rules draw in
   $$(".sechead").forEach((h) => {
     if (reduced) return;
@@ -77,6 +79,7 @@ function below() {
     gsap.from(h.children, { opacity: 0, y: 8, duration: 1, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 92%", once: true } });
   });
 
+  await pause();
   // ---------- words come into focus as you scroll (about text, expertise list)
   const focusWords = (container, start, end, trigger) => {
     const w = container ? $$(".w", container) : [];
@@ -100,6 +103,7 @@ function below() {
   }
   focusWords($(".exp-list"), "top 85%", "bottom 55%");
 
+  await pause();
   // ---------- backgrounds
   const tc = $(".terrain"), t3 = $(".terrain3d"), dc = $(".drips"), hc = $(".how-canvas");
   if (gpu) {
@@ -111,6 +115,7 @@ function below() {
     if (tc) terrain(tc, reduced);
   }
 
+  await pause();
   // ---------- how I work: heading reveal, item band turns red at the centre
   if (!reduced) {
     gsap.from(".how-badges > *", { opacity: 0, scale: 0.6, duration: 1, stagger: 0.08, ease: "back.out(2)", scrollTrigger: { trigger: ".how-title", start: "top 80%" } });
@@ -119,6 +124,7 @@ function below() {
   }
   $$(".how-item").forEach((it) => ScrollTrigger.create({ trigger: it, start: "top 50%", end: "bottom 50%", toggleClass: { targets: it, className: "on" } }));
 
+  await pause();
   // ---------- profile
   if (!reduced) {
     $$(".prof-left > *").forEach((el, i) => gsap.from(el, { opacity: 0, y: 24, duration: 1.2, ease: "expo.out", delay: i * 0.06, scrollTrigger: { trigger: ".prof-left", start: "top 85%" } }));
@@ -126,6 +132,7 @@ function below() {
     gsap.fromTo(".prof-screen img", { "--s": 1.14 }, { "--s": 1, ease: "none", scrollTrigger: { trigger: ".prof-frame", start: "top bottom", end: "bottom top", scrub: true } });
   }
 
+  await pause();
   // ---------- before / after AI: pinned starfield, glass cards drift past the title, then warp
   const erasEl = $(".eras");
   if (erasEl) {
@@ -147,6 +154,7 @@ function below() {
     tl.to({}, { duration: 0.02 }, 0.98);
   }
 
+  await pause();
   // ---------- selected work tabs (card + painting change together)
   const tabs = $$(".tab"), panes = $$(".pane"), imgs = $$(".app-img-in img");
   const select = (i, focus) => {
@@ -169,11 +177,13 @@ function below() {
     gsap.from(".app > *", { opacity: 0, y: 50, duration: 1.3, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: ".app", start: "top 88%" } });
   }
 
+  await pause();
   // ---------- work rules: marquee + painting cards that follow the cursor
   const rm = $(".rmarq-t");
   if (rm && !reduced) gsap.fromTo(rm, { xPercent: 0 }, { xPercent: -30, ease: "none", scrollTrigger: { trigger: ".rules", start: "top bottom", end: "bottom top", scrub: true } });
   initRuleCards();
 
+  await pause();
   // ---------- story
   if (!reduced && $(".story")) {
     gsap.fromTo(".story-bg img", { "--y": "-8%" }, { "--y": "0%", ease: "none", scrollTrigger: { trigger: ".story-panel", start: "top bottom", end: "bottom top", scrub: true } });
@@ -181,6 +191,7 @@ function below() {
     gsap.from(".story-card", { opacity: 0, y: 80, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: ".story-card", start: "top 92%" } });
   }
 
+  await pause();
   // ---------- faq + footer
   if (!reduced && $(".faq")) {
     gsap.from(".faq-title > span", { opacity: 0, y: 40, duration: 1.4, stagger: 0.12, ease: "expo.out", scrollTrigger: { trigger: ".faq-title", start: "top 85%" } });

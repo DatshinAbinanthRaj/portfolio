@@ -513,8 +513,6 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .pane-link { margin-top: 0; }
 .pane-priv { font: 400 10px/12px var(--mono); color: var(--g117); }
 .st-prelaunch { border-color: #6b5a1f; color: #e8c85a; } .st-showcase, .st-live { border-color: #2f5a3a; color: #8fd6a2; }
-.app-img-in img { filter: none; }
-.app-img-in::after { background: linear-gradient(180deg, rgba(0,0,0,0) 70%, rgba(0,0,0,.35)); }
 @media (min-width: 1026px) and (max-width: 1439.98px) { .app { grid-template-columns: 260px 1fr; } .app-card { padding: 56px 32px 36px; } }
 @media (max-width: 1025.98px) {
   .tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; max-height: none; width: auto; max-width: none; margin: 0; padding: 0 0 6px; scroll-snap-type: x mandatory; }

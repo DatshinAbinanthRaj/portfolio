@@ -18,7 +18,7 @@ export const person = {
 };
 
 export const hero = {
-  lines: ["I build with precision.", "I think beyond drawings."],
+  lines: ["Engineering detail.", "Human judgement."],
   intro:
     "I'm Datshin Abinanth Raj, a Helsinki-based engineering and AI professional with over a decade in structural CAD, engineering documentation and quality assurance, now working where engineering meets artificial intelligence.",
 };

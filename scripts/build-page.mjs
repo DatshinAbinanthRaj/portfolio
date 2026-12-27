@@ -29,8 +29,8 @@ const head = (title, desc, path = "/") => `<!doctype html>
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${P.site}/og.png">
-<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/geist-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fragment-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -54,7 +54,7 @@ const header = `<header class="hdr">
 </header>`;
 
 const heroSec = `<section class="hero" id="top">
-  <div class="hero-stage" aria-hidden="true"><picture class="hero-poster"><source media="(max-width: 809px)" srcset="/media/hero-poster-m.webp"><img src="/media/hero-poster.webp" alt="" width="475" height="692" fetchpriority="high"></picture><canvas class="hero-canvas"></canvas></div>
+  <div class="hero-stage" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline preload="auto" poster="/media/hero-poster.webp" width="640" height="800"><source src="/media/hero.webm" type="video/webm"><source src="/media/hero.mp4" type="video/mp4"></video></div>
   <h1 class="hero-title"><span class="sr">${esc(P.name)}: </span>${C.hero.lines.map((l) => `<span class="hl"><span class="hl-i">${esc(l)}</span></span>`).join("")}</h1>
   <p class="sr">${esc(C.hero.intro)}</p>
   <div class="partners">
@@ -146,11 +146,11 @@ const workSec = `<section class="work" id="work">
 const R = C.rules;
 const ruleArt = art.filter((a) => a.id.startsWith("rule-"));
 const rulesSec = `<section class="rules">
-  <div class="wrapw">${sechead(R.index, R.label.toUpperCase())}</div>
   <div class="rmarq" aria-hidden="true"><div class="rmarq-t">${Array.from({ length: 8 }, () => `<span>${R.marquee}</span><i></i>`).join("")}</div></div>
   <h2 class="sr">${esc(R.label)}</h2>
   <p class="rules-intro">${esc(R.intro)}</p>
   <div class="hair"></div>
+  <div class="wrapw rules-head">${sechead(R.index, R.label.toUpperCase())}</div>
   <div class="rules-glow" aria-hidden="true"></div>
   <div class="rules-panel"><ol class="rules-list">${R.list.map((r, i) => {
     const a = ruleArt[i];

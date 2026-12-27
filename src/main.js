@@ -49,8 +49,12 @@ const gpu = !reduced && hasGPU();
 const idle = (fn, timeout = 1500) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout }) : setTimeout(fn, 300));
 const afterLoad = (fn) => (document.readyState === "complete" ? idle(fn) : addEventListener("load", () => idle(fn), { once: true }));
 
-const heroCanvas = $(".hero-canvas");
-if (heroCanvas && gpu) afterLoad(() => import("./hero3d.js").then(({ initHero }) => { if (initHero(heroCanvas, { mobile, reduced })) root.classList.add("live3d"); }));
+const heroVideo = $(".hero-video");
+if (heroVideo) {
+  if (reduced) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
+  // pause the loop while the hero is off screen
+  new IntersectionObserver(([e]) => { if (reduced) return; e.isIntersecting ? heroVideo.play().catch(() => {}) : heroVideo.pause(); }).observe(heroVideo);
+}
 
 // ---------- hero intro
 if (!reduced && $(".hero")) {
@@ -227,11 +231,19 @@ function initRuleCards() {
   const hide = () => { rows.forEach((r) => r.classList.remove("on")); retire(current); current = null; activeRow = null; };
 
   if (finePointer) {
+    let last = null;
     list.addEventListener("pointermove", (e) => {
+      last = { x: e.clientX, y: e.clientY };
       const li = e.target.closest("li");
       if (li) show(li, e.clientX + 18, e.clientY - 120);
     });
-    list.addEventListener("pointerleave", hide);
+    list.addEventListener("pointerleave", () => { last = null; hide(); });
+    // scrolling under a still pointer: follow whichever row is now beneath it
+    addEventListener("scroll", () => {
+      if (!last || !current) return;
+      const el = document.elementFromPoint(last.x, last.y), li = el && el.closest(".rules-list li");
+      li ? show(li, last.x + 18, last.y - 120) : hide();
+    }, { passive: true });
   } else {
     rows.forEach((li) => li.addEventListener("click", () => {
       const r = li.getBoundingClientRect();

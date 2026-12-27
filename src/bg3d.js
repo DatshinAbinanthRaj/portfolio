@@ -1,6 +1,6 @@
 // Section backgrounds rendered with three.js (loaded only on devices with a hardware GPU).
 import * as THREE from "three";
-import { makeRenderer, glossyKit, loopWhenVisible } from "./hero3d.js";
+import { makeRenderer, glossyKit, loopWhenVisible } from "./gl.js";
 
 // ---------- wireframe terrain behind the expertise list
 export function initTerrain(canvas, { still }) {

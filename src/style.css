@@ -96,14 +96,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- about (pure black, measured: tag 531px below hero, section 2094px) */
 /* measured on the reference: tag 535px below the hero, pins 325px from the top for 900px of scroll */
-.about { position: relative; background: #000; height: 2044px; }
+.about { position: relative; background: #151515; height: 2044px; } /* reference: #151515 layer behind About + Expertise */
 .about-pin { padding-top: 535px; height: 1765px; }
 .about-in { position: sticky; top: 325px; width: 600px; margin: 0 auto; transform: translateX(-7px); }
 .about-in .tag { margin-bottom: 18px; }
 .about-t { font-size: 25px; line-height: 37.5px; color: #fff; margin-bottom: 30px; }
 
 /* ---------- expertise */
-.expertise { position: relative; background: #000; padding-bottom: 200px; overflow: clip; }
+.expertise { position: relative; background: linear-gradient(180deg, #151515 0%, #121212 45%, #000 100%); padding-bottom: 200px; overflow: clip; }
 .terrain, .terrain3d { position: absolute; right: 0; bottom: 0; width: 72%; height: 82%; pointer-events: none; }
 .terrain3d { opacity: 0; transition: opacity 1.5s; }
 .live-terrain .terrain3d { opacity: 1; }
@@ -254,14 +254,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .faq { background: #000; }
 .faq-panel { position: relative; background: var(--red); border-radius: 80px 80px 0 0; padding: 32px 0 76px; color: #000; }
 .faq-grid { display: grid; grid-template-columns: 467px 1fr; margin-top: 176px; }
-.faq-title { display: flex; flex-direction: column; font-size: 64px; line-height: 64px; letter-spacing: -2px; color: #000; padding-right: 40px; }
+.faq-title { display: flex; flex-direction: column; gap: 30px; max-width: 335px; font-size: 64px; line-height: 64px; letter-spacing: -2px; color: #000; }
 .faq-items { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; }
 .faq-item { padding: 0 40px 116px 0; }
 .faq-n { display: inline-block; background: #111; color: var(--red); font: 400 10px/15px var(--mono); padding: 4px 8px; margin-bottom: 16px; }
 .faq-item h3 { font-size: 28px; line-height: 33.6px; letter-spacing: -1.5px; font-weight: 500; margin-bottom: 10px; }
 .faq-item p { font-size: 16px; line-height: 24px; max-width: 400px; }
 .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 7px; background: #000; }
-.sign a { display: flex; align-items: center; justify-content: center; height: 94px; font-size: 78px; line-height: 78px; letter-spacing: -5px; font-weight: 400; transition: background .4s, color .4s; }
+.sign a { display: flex; align-items: center; justify-content: center; height: 94px; font-size: 78px; line-height: 78px; letter-spacing: -5px; font-family: var(--bold); font-weight: 600; transition: background .4s, color .4s; }
 .sign-q { border: 1px solid rgba(255,255,255,.55); color: var(--off); }
 .sign-q:hover { background: var(--off); color: #000; }
 .sign-a { background: #fff; color: #000; gap: 14px; }
@@ -313,7 +313,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .exp-left { position: relative; top: 0; }
   .exp-left .h40 { margin-bottom: 16px; }
   .exp-left .b16 { max-width: none; margin-bottom: 36px; }
-  .exp-list { padding: 58px 0 0 0; }
+  .exp-left .h40 { max-width: 820px; }
+  .exp-list { padding: 10px 0 0 0; }
   .exp-list li { font-size: 40px; line-height: 48px; white-space: normal; }
   .terrain, .terrain3d { width: 80%; height: 60%; }
   .how-title { display: flex; flex-direction: column; align-items: center; width: auto; margin: 130px auto 112px; }
@@ -366,7 +367,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .story-card { width: 560px; }
   .faq-panel { border-radius: 40px 40px 0 0; padding-bottom: 0; }
   .faq-grid { grid-template-columns: 1fr; width: 403px; max-width: 100%; margin: 216px auto 0; padding: 0; gap: 40px; }
-  .faq-title { align-items: center; text-align: center; font-size: 40px; line-height: 40px; letter-spacing: -2px; padding: 0; }
+  .faq-title { align-items: center; text-align: center; gap: 0; max-width: none; font-size: 40px; line-height: 40px; letter-spacing: -2px; padding: 0; }
   .faq-items { grid-template-columns: 1fr; margin-top: 0; }
   .faq-item { padding: 0 0 36px; }
   .sign a { height: 74px; font-size: 26px; line-height: 26px; letter-spacing: -1.2px; text-align: center; padding: 0 8px; }
@@ -391,7 +392,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .about { height: 1528px; }
   .about-pin { padding-top: 66px; height: 1298px; }
   .about-in { top: 260px; width: auto; padding: 0 16px; }
-  .exp-list { padding-top: 34px; }
+  .exp-left .h40 { max-width: none; }
+  .exp-list { padding-top: 10px; }
   .exp-list li { font-size: 40px; line-height: 48px; }
   .terrain, .terrain3d { width: 100%; height: 45%; }
   .how-title { margin: 130px auto 94px; max-width: calc(100% - 32px); }

@@ -40,8 +40,8 @@ export function terrain(c, reduced) {
       for (let k = 0; k < COLS; k++) {
         const x = (k / (COLS - 1) - 0.5) * 26;
         const z = 3 + r * 0.55;
-        const n = noise(k * 0.16 + t * 0.05, r * 0.2) * 1.0 + noise(k * 0.45, r * 0.5 + t * 0.03) * 0.35;
-        const y = -2.3 + Math.pow(n, 2.1) * 4.2;
+        const n = (noise(k * 0.12 + t * 0.04, r * 0.16) * 0.8 + noise(k * 0.3, r * 0.34 + t * 0.03) * 0.3 + noise(k * 0.7, r * 0.8) * 0.08) / 1.18;
+        const y = -2.2 + Math.pow(n, 1.5) * 3.4 * (0.45 + 0.55 * (k / COLS));
         const s = fov / z;
         row.push([cx + x * s * 0.42, horizon + h * 0.55 - y * s * 0.36 - (z - 3) * 6, Math.max(0, 1 - r / ROWS)]);
       }

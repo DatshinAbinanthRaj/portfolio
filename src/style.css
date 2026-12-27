@@ -74,7 +74,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hire-t { height: 12px; }
 
 /* hero */
-.hero { position: relative; height: 100vh; min-height: 760px; overflow: hidden; background: #000; }
+.hero { position: relative; height: calc(100vh + 40px); min-height: 800px; overflow: hidden; background: #000; }
 .hero-stage { position: absolute; left: 50%; top: 0; width: 475px; height: 692px; transform: translateX(-50%); }
 .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s; }
 .hero-poster img { width: 100%; height: 100%; object-fit: contain; transition: opacity 1s; }
@@ -84,7 +84,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hl { display: block; overflow: hidden; padding: 0 .06em .12em; margin-bottom: -.12em; }
 .hl-i { display: inline-block; background: linear-gradient(90deg, #f2f2f2 0%, #e6e6e6 40%, #8e8e8e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .partners { position: absolute; left: 0; right: 0; bottom: 0; }
-.partners-l { text-align: center; font: 400 10px/12px var(--mono); color: var(--g61); margin-bottom: 26px; }
+.partners-l { text-align: center; font: 400 10px/12px var(--mono); color: var(--g61); margin-bottom: 18px; }
 .marq { overflow: hidden; height: 72px; display: flex; align-items: center; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marq-t { display: flex; width: max-content; animation: marq 46s linear infinite; }
 .marq ul { display: flex; align-items: center; flex: none; }

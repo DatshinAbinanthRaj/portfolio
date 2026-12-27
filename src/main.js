@@ -71,7 +71,7 @@ function below() {
 // ---------- section rules draw in
 $$(".sechead").forEach((h) => {
   if (reduced) return;
-  gsap.fromTo(h, { "--line": 0 }, { "--line": 1, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 90%" } });
+  gsap.fromTo(h, { "--line": 0 }, { "--line": 1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 92%", once: true } });
   gsap.from(h.children, { opacity: 0, y: 8, duration: 1, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 90%" } });
 });
 

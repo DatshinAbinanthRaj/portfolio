@@ -90,14 +90,13 @@ export function initHow(canvas, { still, mobile }) {
 
   const resize = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
   resize(); new ResizeObserver(resize).observe(canvas);
-  const top = () => Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
+  const top = (z) => Math.tan((camera.fov * Math.PI) / 360) * (camera.position.z - z);
 
   loopWhenVisible(canvas, (t) => {
-    const yTop = top() + 0.6;
     info.forEach((d, k) => {
       const grow = 0.55 + 0.45 * Math.sin(t * d.sp + d.ph * 6.28);
       const L = d.len * grow;
-      m.compose(new THREE.Vector3(d.x, yTop, d.z), q.identity(), s.set(d.w, L, d.w));
+      m.compose(new THREE.Vector3(d.x, top(d.z) + 0.8 + d.w * 0.3, d.z), q.identity(), s.set(d.w, L, d.w));
       drips.setMatrixAt(k, m);
     });
     s.set(1, 1, 1);

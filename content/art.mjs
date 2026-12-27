@@ -9,7 +9,7 @@ export const art = [
   { id: "sprint-2", title: "Saint Jerome Writing-Caravaggio (1605-6).jpg", size: [1600, 760], crop: [0, 0.1, 1, 0.9], position: "centre", caption: "Saint Jerome Writing // Caravaggio, 1606" },
   { id: "sprint-3", title: "Jean-Leon Gerome Pollice Verso.jpg", size: [1600, 760], crop: [0, 0.12, 1, 0.82], position: "centre", caption: "Pollice Verso // Jean-Léon Gérôme, 1872" },
   { id: "sprint-4", title: "Caravaggio (Michelangelo Merisi) - The Cardsharps - Google Art Project.jpg", size: [1600, 760], crop: [0, 0.04, 1, 0.74], position: "centre", caption: "The Cardsharps // Caravaggio, 1594" },
-  { id: "story", title: "Ivan Constantinovich Aivazovsky - Battle of Çesme at Night.JPG", size: [1920, 1200], crop: [0, 0.18, 1, 0.9], position: "centre", tone: [0.92, 1.05], caption: "Battle of Chesma at Night // Ivan Aivazovsky, 1848" },
+  { id: "story", title: "Ivan Constantinovich Aivazovsky - Battle of Çesme at Night.JPG", size: [1920, 1200], crop: [0, 0.18, 1, 0.9], position: "centre", tone: [0.7, 0.72], caption: "Battle of Chesma at Night // Ivan Aivazovsky, 1848" },
   { id: "avatar", title: "Rembrandt van Rijn - Self-Portrait - Google Art Project.jpg", size: [160, 160], crop: [0.3, 0.1, 0.74, 0.46], position: "centre", grey: true, caption: "Self-Portrait // Rembrandt, 1659" },
   // 17 work-rule hover cards (same order as rules.list)
   { id: "rule-01", title: "Johannes Vermeer - The Geographer - Google Art Project.jpg", ...card, caption: "The Geographer // Vermeer, 1669" },

@@ -2,7 +2,7 @@ import "./style.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { drips, space, terrain } from "./fx.js";
+import { space, terrain } from "./fx.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -101,11 +101,10 @@ function below() {
   if (gpu) {
     import("./bg3d.js").then(({ initTerrain, initHow }) => {
       try { initTerrain(t3, { still: reduced }); $(".expertise").classList.add("live-terrain"); } catch (e) { terrain(tc, reduced); }
-      try { initHow(hc, { still: reduced, mobile }); $(".how").classList.add("live-how"); } catch (e) { drips(dc, reduced); }
+      try { initHow(hc, { still: reduced, mobile }); $(".how").classList.add("live-how"); } catch (e) { /* poster stays */ }
     });
   } else {
     if (tc) terrain(tc, reduced);
-    if (dc) drips(dc, reduced);
   }
 
   // ---------- how I work: heading reveal, item band turns red at the centre

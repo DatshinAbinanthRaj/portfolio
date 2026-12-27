@@ -124,33 +124,73 @@ def pose_liquid(t):
     for p in LIQ_ME.polygons: p.use_smooth = True
     if not LIQ_ME.materials: LIQ_ME.materials.append(M_LIQ)
 
-# ---------- small drifting bees (dark, glossy, tiny) ----------
-def bee(name):
-    body = bpy.data.meshes.new(name)
-    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.05)
-    bm.to_mesh(body); bm.free()
-    ob = bpy.data.objects.new(name, body); sc.collection.objects.link(ob)
-    ob.scale = (1.0, 1.0, 1.7); ob.data.materials.append(M_LIQ)
-    for p in body.polygons: p.use_smooth = True
+# ---------- three bees: glossy striped bodies, pale translucent wings ----------
+def stripe_mat():
+    m = bpy.data.materials.new("stripes"); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.18; b.inputs["Coat Weight"].default_value = 1.0
+    b.inputs["Coat Roughness"].default_value = 0.05
+    tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.wave_type = "BANDS"; wv.bands_direction = "Z"; wv.inputs["Scale"].default_value = 2.2
+    wv.inputs["Distortion"].default_value = 0.0
+    rp = nt.nodes.new("ShaderNodeValToRGB")
+    rp.color_ramp.interpolation = "CONSTANT"
+    rp.color_ramp.elements[0].position = 0.0; rp.color_ramp.elements[0].color = (0.004, 0.004, 0.004, 1)
+    rp.color_ramp.elements[1].position = 0.55; rp.color_ramp.elements[1].color = (0.30, 0.30, 0.29, 1)
+    nt.links.new(tc.outputs["Object"], wv.inputs["Vector"]); nt.links.new(wv.outputs["Fac"], rp.inputs["Fac"])
+    nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+def wing_mat():
+    m = bpy.data.materials.new("wing"); m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.85, 0.85, 0.85, 1)
+    b.inputs["Roughness"].default_value = 0.15
+    b.inputs["Transmission Weight"].default_value = 0.6
+    b.inputs["Emission Color"].default_value = (1, 1, 1, 1); b.inputs["Emission Strength"].default_value = 0.35
+    b.inputs["Alpha"].default_value = 0.55
+    return m
+
+M_STRIPE = stripe_mat(); M_WING = wing_mat()
+
+def ellipsoid(name, r, scale, mat, parent=None, loc=(0, 0, 0)):
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=r); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob)
+    ob.scale = scale; me.materials.append(mat)
+    if parent: ob.parent = parent; ob.location = loc
+    return ob
+
+def bee(name, size):
+    root = bpy.data.objects.new(name, None); sc.collection.objects.link(root); root.scale = (size,) * 3
+    ellipsoid(name + "t", 0.055, (1, 1, 1), M_LIQ, root, (0, 0, 0))                # thorax
+    ellipsoid(name + "a", 0.065, (0.95, 0.95, 1.55), M_STRIPE, root, (0, 0, -0.12))  # striped abdomen
+    ellipsoid(name + "h", 0.04, (1, 1, 1), M_LIQ, root, (0, 0, 0.075))             # head
     wings = []
     for s in (-1, 1):
-        wm = bpy.data.meshes.new(name + "w")
-        bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=12, radius=0.055); bm.to_mesh(wm); bm.free()
+        wm = bpy.data.meshes.new(name + "w"); bm = bmesh.new()
+        bmesh.ops.create_circle(bm, cap_ends=True, segments=20, radius=0.07); bm.to_mesh(wm); bm.free()
         w = bpy.data.objects.new(name + "w", wm); sc.collection.objects.link(w)
-        w.parent = ob; w.scale = (1.0, 0.45, 1.0); w.location = (s * 0.05, 0, 0.025)
-        wm.materials.append(M_COMB); wings.append((w, s))
-    return ob, wings
+        w.parent = root; w.location = (s * 0.075, 0, 0.015); w.scale = (1.0, 0.42, 1.0)
+        wm.materials.append(M_WING); wings.append((w, s))
+    return root, wings
 
-BEES = [bee("bee1"), bee("bee2")]
+BEES = [bee("bee1", 1.65), bee("bee2", 1.4), bee("bee3", 1.2)]
 
 def pose_bees(t):
-    paths = [((-1.3, -0.4, 1.7), (0.9, 0.35, 0.25), 0.0), ((1.25, -0.5, 0.9), (0.55, 0.25, 0.3), 0.45)]
-    for (ob, wings), (c, a, ph) in zip(BEES, paths):
-        th = TAU * (t + ph)
-        ob.location = (c[0] + a[0] * math.sin(th), c[1] + a[1] * math.cos(th), c[2] + a[2] * math.sin(2 * th))
-        ob.rotation_euler = (math.radians(70), 0, th + math.pi / 2)
-        for w, s in wings:  # fast flap, integer multiple of the loop
-            w.rotation_euler = (0, s * math.radians(35 + 30 * math.sin(TAU * 30 * t)), 0)
+    # (centre, amplitude, phase, direction): loose figure-of-eight loops in the upper half, clear of the headline
+    paths = [((-1.0, -1.2, 0.55), (0.35, 0.25, 0.18), 0.00, 1),
+             ((1.35, -1.0, 0.70), (0.25, 0.25, 0.15), 0.33, -1),
+             ((0.10, -1.6, 0.05), (0.50, 0.20, 0.12), 0.66, 1)]
+    for (ob, wings), (c, a, ph, d) in zip(BEES, paths):
+        th = TAU * (t + ph) * d
+        x, y, z = c[0] + a[0] * math.sin(th), c[1] + a[1] * math.cos(th), c[2] + a[2] * math.sin(2 * th)
+        dx, dz = a[0] * math.cos(th) * d, 2 * a[2] * math.cos(2 * th) * d       # heading from the path tangent
+        ob.location = (x, y, z)
+        ob.rotation_euler = (math.radians(68) + 0.35 * math.atan2(dz, 1.0), 0, math.atan2(dx, 0.4) * 0.9)
+        for w, s in wings:  # flap 40 times per loop (8 Hz), stays periodic
+            w.rotation_euler = (0, s * math.radians(20 + 40 * math.sin(TAU * 40 * t)), 0)
 
 # ---------- lights: black world, softboxes ----------
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
@@ -208,6 +248,7 @@ sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - High Con
 sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGB"
 sc.render.film_transparent = False
 sc.view_settings.exposure = 1.1
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.4
 
 for f in range(F0, F1 + 1):
     t = (f % FRAMES) / FRAMES

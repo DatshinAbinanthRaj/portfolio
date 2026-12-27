@@ -176,9 +176,9 @@ export const faq = {
   titleA: "You've got questions.",
   titleB: "I've got answers.",
   items: [
-    { q: "What roles am I open to?", a: "Full-time roles in Finland in AI evaluation, human data operations, AI operations or engineering technology. On-site in Helsinki, hybrid or remote." },
+    { q: "What roles am I open to?", a: "Full-time roles in AI evaluation, human data operations, AI operations or engineering technology. I'm based in Helsinki and open to opportunities anywhere in Finland: on-site, hybrid, remote or with relocation." },
     { q: "Where am I based?", a: "Helsinki, Finland, since January 2026. I work in English, speak Tamil natively and I'm learning Finnish." },
-    { q: "What's my education?", a: "BBA in Business Information Technology at Haaga-Helia (in progress, spring 2027), Computer Science coursework at Golden Gate University (30 US credits) and a Diploma in Civil Engineering (2015)." },
+    { q: "What's my education?", a: "BBA in Business Information Technology at Haaga-Helia (in progress, spring 2027), an Undergraduate Certificate of Completion in Computer Science from Golden Gate University (30 US academic credits) and a Diploma in Civil Engineering (2015)." },
     { q: "Can I see the code?", a: "Yes. My public projects, with their tests, are on GitHub. StructReview AI and anything under client agreements stay private." },
   ],
 };

@@ -25,7 +25,7 @@ L = lambda t, u: f'<link href="{u}" color="#000000"><u>{t}</u></link>'
 story = [
     Paragraph("Datshin Abinanth Raj", H),
     Paragraph("AI Evaluation · Engineering Technology · BIM &amp; Digital Transformation", sub),
-    Paragraph("Helsinki, Finland · " + L("abinanth28@gmail.com", "mailto:abinanth28@gmail.com") + " · "
+    Paragraph("Helsinki, Finland (open to roles across Finland) · " + L("abinanth28@gmail.com", "mailto:abinanth28@gmail.com") + " · "
               + L("LinkedIn", "https://www.linkedin.com/in/datshin-abinanth-raj-n-h-a09144176/") + " · "
               + L("GitHub", "https://github.com/DatshinAbinanthRaj") + " · " + L("datshinabinanth.com", "https://www.datshinabinanth.com"), sub),
     HRFlowable(width="100%", thickness=0.6, color=colors.black, spaceBefore=8, spaceAfter=2),
@@ -71,7 +71,7 @@ B(["<b>StructReview AI</b> (prototype in testing, private): reconciles rebar cal
 S("Education")
 R("Haaga-Helia University of Applied Sciences, Helsinki · BBA, Business Information Technology", "2026 – present")
 P("In progress; graduation expected spring 2027. Thesis: AI adoption in BIM workflows in Finland.")
-R("Golden Gate University, USA · Computer Science coursework (30 US credits)", "2024 – 2025")
+R("Golden Gate University, USA · Undergraduate Certificate of Completion in Computer Science (30 US academic credits)", "2024 – 2025")
 R("Murugappa Polytechnic College, India · Diploma in Civil Engineering (first class with distinction)", "2015")
 S("Certificates and languages")
 P("Elements of AI (2 ECTS, University of Helsinki) · Introduction to Agents (Mercor) · AI Agent Fundamentals (KAMK) · Build with Codex (OpenAI × GeeksforGeeks) · LinkedIn Learning, Microsoft, Atlassian and Aha! certificates.")

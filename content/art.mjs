@@ -1,4 +1,4 @@
-// Public-domain paintings from Wikimedia Commons used on the site.
+// Public-domain paintings and photographs from Wikimedia Commons used on the site.
 // id -> public/art/<id>.webp. crop = relative box [x0, y0, x1, y1] taken before resizing.
 const card = { size: [400, 560], fetchWidth: 960, position: "attention", quality: 78 };
 
@@ -11,22 +11,23 @@ export const art = [
   { id: "sprint-4", title: "Caravaggio (Michelangelo Merisi) - The Cardsharps - Google Art Project.jpg", size: [1600, 760], crop: [0, 0.04, 1, 0.74], position: "centre", caption: "The Cardsharps // Caravaggio, 1594" },
   { id: "story", title: "Ivan Constantinovich Aivazovsky - Battle of Çesme at Night.JPG", size: [1920, 1200], crop: [0, 0.18, 1, 0.9], position: "centre", tone: [0.7, 0.72], caption: "Battle of Chesma at Night // Ivan Aivazovsky, 1848" },
   { id: "avatar", title: "Rembrandt van Rijn - Self-Portrait - Google Art Project.jpg", size: [160, 160], crop: [0.3, 0.1, 0.74, 0.46], position: "centre", grey: true, caption: "Self-Portrait // Rembrandt, 1659" },
-  // 17 work-rule hover cards (same order as rules.list)
-  { id: "rule-01", title: "Johannes Vermeer - The Geographer - Google Art Project.jpg", ...card, caption: "The Geographer // Vermeer, 1669" },
-  { id: "rule-02", title: "Rembrandt - The Anatomy Lesson of Dr Nicolaes Tulp.jpg", ...card, caption: "The Anatomy Lesson // Rembrandt, 1632" },
-  { id: "rule-03", title: "Joseph Wright of Derby - Philosopher giving a lecture on the orrery - Google Art Project.jpg", ...card, caption: "A Philosopher Lecturing on the Orrery // Wright of Derby, 1766" },
-  { id: "rule-04", title: "Jan Vermeer - The Art of Painting - Google Art Project.jpg", ...card, caption: "The Art of Painting // Vermeer, 1668" },
-  { id: "rule-05", title: "Massysm Quentin — The Moneylender and his Wife — 1514.jpg", ...card, caption: "The Moneylender and his Wife // Quentin Matsys, 1514" },
-  { id: "rule-06", title: "Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg", ...card, caption: "The Ambassadors // Hans Holbein, 1533" },
-  { id: "rule-07", title: "Adolph Menzel - Eisenwalzwerk - Google Art Project.jpg", ...card, caption: "The Iron Rolling Mill // Adolph Menzel, 1875" },
-  { id: "rule-08", title: "The Nightwatch by Rembrandt - Rijksmuseum.jpg", ...card, caption: "The Night Watch // Rembrandt, 1642" },
-  { id: "rule-09", title: "Rembrandt - De Staalmeesters- het college van staalmeesters (waardijns) van het Amsterdamse lakenbereidersgilde - Google Art Project.jpg", ...card, caption: "The Syndics of the Drapers' Guild // Rembrandt, 1662" },
-  { id: "rule-10", title: "Joseph Wright of Derby The Alchemist.jpg", ...card, caption: "The Alchemist // Wright of Derby, 1771" },
-  { id: "rule-11", title: "Johannes Vermeer - The Astronomer - 1668.jpg", ...card, caption: "The Astronomer // Vermeer, 1668" },
-  { id: "rule-12", title: "Georges de La Tour - The Cheat with the Ace of Clubs - Google Art Project.jpg", ...card, caption: "The Cheat with the Ace of Clubs // Georges de La Tour, 1630s" },
-  { id: "rule-13", title: "Gustave Caillebotte-Floor-scrapers (1876).jpg", ...card, caption: "The Floor Scrapers // Gustave Caillebotte, 1875" },
-  { id: "rule-14", title: "Jean-François Millet - Gleaners - Google Art Project 2.jpg", ...card, caption: "The Gleaners // Jean-François Millet, 1857" },
-  { id: "rule-15", title: "The Potato Eaters - Vincent Van Gogh.jpg", ...card, caption: "The Potato Eaters // Vincent van Gogh, 1885" },
-  { id: "rule-16", title: "Rembrandt van Rijn - Self-Portrait - Google Art Project.jpg", ...card, caption: "Self-Portrait // Rembrandt, 1659" },
-  { id: "rule-17", title: "Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg", ...card, caption: "Las Meninas // Diego Velázquez, 1656" },
+  // 17 work-rule hover cards: public-domain documentary photographs (US Farm Security Administration /
+  // Office of War Information collection, Library of Congress, via Wikimedia Commons). Same order as rules.list.
+  { id: "rule-01", title: "Laboratory worker at the research laboratory at the C & NW RR 1a34613v.jpg", ...card, caption: "Research laboratory // Jack Delano, FSA/OWI" },
+  { id: "rule-02", title: "The metallurgical laboratory of Republic Steel entirely manned by women. 8d18005v.jpg", ...card, caption: "Metallurgical laboratory // Marjory Collins, FSA/OWI" },
+  { id: "rule-03", title: "Inspector on the final assembly line of Bell Airacobras 8d18340v.jpg", ...card, caption: "Final-line inspector // Marjory Collins, FSA/OWI" },
+  { id: "rule-04", title: "Drafting class at the Armstrong Technical High School8d20247v.jpg", ...card, caption: "Drafting class // Marjory Collins, FSA/OWI" },
+  { id: "rule-05", title: "Gauge inspectors at the Animal Trap Company. 8d23621v.jpg", ...card, caption: "Gauge inspectors // Marjory Collins, FSA/OWI" },
+  { id: "rule-06", title: "Testing small diameter, high-speed twist drills 8b07335v.jpg", ...card, caption: "Testing twist drills // Ann Rosener, FSA/OWI" },
+  { id: "rule-07", title: "Women aircraft workers. 8b02918v.jpg", ...card, caption: "Aircraft workers // David Bransby, FSA/OWI" },
+  { id: "rule-08", title: "Hundreds of gears pass through the expert hands 8e11113v.jpg", ...card, caption: "Gear inspection // Ann Rosener, FSA/OWI" },
+  { id: "rule-09", title: "A secretary in the United States Office of Emergency Management8d14063v.jpg", ...card, caption: "Office records // Marjory Collins, FSA/OWI" },
+  { id: "rule-10", title: "Transfusion donor bottles, Baxter Lab., Glenview, Ill.1a34971v.jpg", ...card, caption: "Laboratory testing // Howard R. Hollem, FSA/OWI" },
+  { id: "rule-11", title: "African American woman during World War II reconditioning used spark plugs for reuse in testing airplane motors 8e11107v (cropped).jpg", ...card, caption: "Reconditioning spark plugs // Ann Rosener, FSA/OWI" },
+  { id: "rule-12", title: "She used to be a librarian, now she inspects aircraft parts 8e11109v.jpg", ...card, caption: "Parts inspector // Ann Rosener, FSA/OWI" },
+  { id: "rule-13", title: "An upgrading class for employees. 8d18373v.jpg", ...card, caption: "Upgrading class // Marjory Collins, FSA/OWI" },
+  { id: "rule-14", title: "Woman machinist, Douglas Aircraft Company 1a35355v.jpg", ...card, caption: "Machinist // Alfred T. Palmer, FSA/OWI" },
+  { id: "rule-15", title: "Students in the hallway of the Library of Congress8d23160v.jpg", ...card, caption: "Library of Congress // Marjory Collins, FSA/OWI" },
+  { id: "rule-16", title: "Students in the patio of the Pan-American Union8d23162v.jpg", ...card, caption: "Students // Marjory Collins, FSA/OWI" },
+  { id: "rule-17", title: "It there's the slightest flaw in any of these airplane motor parts 8b07356v.jpg", ...card, caption: "Motor-parts inspection // Ann Rosener, FSA/OWI" },
 ];

@@ -26,7 +26,7 @@ export const hero = {
 
 // "Partners in crime" row: organisations I have worked for (employment, not clients or endorsements).
 // Professional experience. Source: Datshin's CV of 23 Dec 2026 (dates, locations, duties) and the
-// site CV (job titles). Nothing here may be added without a CV line behind it.
+// same CV for job titles (owner chose the 23 Dec wording). Nothing here may be added without a CV line behind it.
 export const experience = {
   index: "06",
   label: "Experience",
@@ -37,7 +37,7 @@ export const experience = {
   phases: { ai: "AI EVALUATION · 2026 –", eng: "STRUCTURAL ENGINEERING & CAD · 2015 – 2026" },
   shift: "2026 · From checking drawings to checking models",
   roles: [
-    { phase: "ai", current: true, company: "micro1", title: "AI Trainer, Engineering Workflows (remote contractor)", period: "2026 – Present", where: "Remote",
+    { phase: "ai", current: true, company: "micro1", title: "AI Trainer", period: "2026 – Present", where: "Remote",
       summary: "Author and review engineering reasoning tasks, scoring rubrics and reference answers for AI training pipelines, and analyse model failures. Client work is confidential.",
       duties: [
         "Author engineering and STEM evaluation tasks with realistic scenarios, measurable deliverables, reference files and expected solutions, designed to expose reasoning weaknesses in large language models.",
@@ -47,7 +47,7 @@ export const experience = {
         "Review Python and computational outputs of engineering calculations, diagnose automated quality-validation failures and revise tasks from evaluator feedback.",
       ],
       skills: ["Task authoring", "Rubric design", "Multimodal evaluation", "Numerical verification", "Reasoning-error detection", "Python output review"] },
-    { phase: "eng", company: "Tata Projects", title: "Assistant Manager, Civil & Structural", period: "2025 – 2026", where: "Gujarat, India",
+    { phase: "eng", company: "Tata Projects", title: "Assistant Manager – Engineering", period: "2025 – 2026", where: "Gujarat, India",
       summary: "Civil and structural BIM coordination on a semiconductor fab project.",
       duties: [
         "Coordinated civil and structural BIM deliverables for a semiconductor fab project in Dholera, Gujarat.",
@@ -56,21 +56,21 @@ export const experience = {
       ],
       projects: ["Semiconductor fab, Dholera, Gujarat"],
       skills: ["BIM deliverable coordination", "Drawing and model review", "Clash resolution", "Package progress tracking"] },
-    { phase: "eng", company: "Assystem India", title: "Senior CAD Designer, BIM (Ports & Onshore)", period: "2024 – 2025", where: "Chennai, India",
+    { phase: "eng", company: "Assystem India", title: "Senior CAD Designer – BIM, Ports & Onshore", period: "2024 – 2025", where: "Chennai, India",
       summary: "Structural CAD and BIM drawings for port and onshore infrastructure.",
       duties: ["Produced and checked 2D/3D structural CAD and BIM drawings for port and onshore infrastructure projects in India, the Maldives and France, working with multi-discipline teams."],
       projects: ["Port and onshore infrastructure: India, the Maldives, France"],
       skills: ["AutoCAD", "Revit", "2D/3D structural CAD", "BIM drawings"] },
-    { phase: "eng", company: "Hadrian Solutions", title: "Team Leader, Structural Detailing", period: "2023 – 2024", where: "Chennai, India",
-      summary: "Led a team of eight detailers delivering rebar and shop drawings for German structural projects.",
+    { phase: "eng", company: "Hadrian Solutions", title: "CAD Team Lead – Structural Detailing", period: "2023 – 2024", where: "Chennai, India",
+      summary: "Led a team of eight CAD technicians delivering rebar and shop drawings for German structural projects.",
       duties: [
         "Responsible for task allocation, deadlines, QA/QC and the final check before drawings went to clients.",
         "Trained the team, and six to seven drafters in a second office, on SOFiCAD and detailing standards.",
       ],
       achievements: ["Produced pilot drawings in SOFiCAD that helped win a new Swiss client and follow-on work."],
-      leadership: "Team of eight detailers; QA/QC and delivery schedules; training in two offices.",
+      leadership: "Team of eight CAD technicians; QA/QC and delivery schedules; training in two offices.",
       skills: ["SOFiCAD", "Rebar and shop drawings", "QA/QC", "Task allocation", "Training"] },
-    { phase: "eng", company: "Estatika GmbH", title: "Structural CAD Draftsman", period: "2021 – 2023", where: "Remote, Germany",
+    { phase: "eng", company: "Estatika GmbH", title: "Rebar & Formwork Detailer", period: "2021 – 2023", where: "Remote, Germany",
       summary: "Reinforcement and formwork drawings for German concrete projects.",
       duties: [
         "Produced reinforcement and formwork drawings for German residential and industrial concrete projects to DIN 1045 / Eurocode 2, with bar bending schedules and steel lists from engineers' calculations.",
@@ -78,19 +78,19 @@ export const experience = {
       ],
       projects: ["German residential and industrial concrete projects"],
       skills: ["DIN 1045", "Eurocode 2", "Bar bending schedules", "Peer cross-checking"] },
-    { phase: "eng", company: "ENOIA", legal: "Enoia Babcock Borsig", title: "Senior Draftsperson", period: "2020 – 2021", projectsIn: "UK and Dubai projects",
+    { phase: "eng", company: "ENOIA", legal: "Enoia Babcock Borsig", title: "Senior CAD Draftsman / Checker", period: "2020 – 2021", projectsIn: "UK and Dubai projects",
       summary: "Checking rebar and structural drawings for UK and Dubai projects.",
       duties: ["Checked rebar and structural drawings for UK and Dubai projects.", "Built Excel rebar calculation sheets to BS 8666."],
       skills: ["BS 8666", "Excel", "Drawing checking"] },
-    { phase: "eng", company: "Tata Projects", title: "Senior Engineer, Rebar Detailing", period: "2019 – 2020", projectsIn: "EPC infrastructure and industrial projects",
+    { phase: "eng", company: "Tata Projects", title: "Senior Engineer – Rebar Detailing", period: "2019 – 2020", projectsIn: "EPC infrastructure and industrial projects",
       summary: "Rebar drawings and schedules for EPC infrastructure and industrial projects.",
       duties: ["Rebar drawings and schedules to IS 456 / IS 2502 for EPC infrastructure and industrial projects."],
       skills: ["IS 456", "IS 2502", "Rebar schedules"] },
-    { phase: "eng", company: "CAD-Eploy", legal: "CAD-Eploy Engineering", title: "Associate CAD Technician", period: "2018 – 2019", projectsIn: "US and Canadian buildings",
+    { phase: "eng", company: "CAD-Eploy", legal: "CAD-Eploy Engineering", title: "Associate Rebar Detailer", period: "2018 – 2019", projectsIn: "US and Canadian buildings",
       summary: "Reinforcement detailing for US and Canadian buildings.",
       duties: ["Reinforcement detailing and schedules for US and Canadian buildings to ACI / CRSI standards."],
       skills: ["ACI", "CRSI", "Reinforcement detailing"] },
-    { phase: "eng", company: "C-Tech", legal: "C-Tech RC Design", title: "Junior Structural Draftsman", period: "2015 – 2018", projectsIn: "Dubai and UK building projects",
+    { phase: "eng", company: "C-Tech", legal: "C-Tech RC Design", title: "CAD Technician / Rebar Detailer", period: "2015 – 2018", projectsIn: "Dubai and UK building projects",
       summary: "Where it started: structural and reinforcement drawings.",
       duties: ["Structural and reinforcement drawings for Dubai and UK building projects."],
       skills: ["Structural drawings", "Reinforcement drawings"] },

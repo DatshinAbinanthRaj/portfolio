@@ -216,7 +216,7 @@ function initRuleCards() {
     const f = document.createElement("figure");
     f.className = "rcard";
     const mono = `<span class="rc-mono">${li.dataset.i}</span>`;
-    f.innerHTML = `${li.dataset.img ? `<img src="${li.dataset.img}" alt="" width="168" height="210" decoding="async">` : mono}<figcaption><b>${li.dataset.p}</b>${li.dataset.r}<em>// INSPIRED BY</em></figcaption>`;
+    f.innerHTML = `${li.dataset.img ? `<img src="${li.dataset.img}" alt="" width="168" height="210" decoding="async" style="object-position:${li.dataset.pos || "50% 22%"}">` : mono}<figcaption><b>${li.dataset.p}</b>${li.dataset.r}<em>// INSPIRED BY</em></figcaption>`;
     const im = f.querySelector("img");
     if (im) im.addEventListener("error", () => im.replaceWith(Object.assign(document.createElement("span"), { className: "rc-mono", textContent: li.dataset.i })), { once: true });
     f.dataset.r = (Math.random() * 12 - 6).toFixed(1);

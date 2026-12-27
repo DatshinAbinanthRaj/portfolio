@@ -173,6 +173,8 @@ const workSec = `<section class="work" id="work">
 </section>`;
 
 const R = C.rules;
+let peopleAll = [];
+try { peopleAll = JSON.parse(readFileSync("content/people-credits.json", "utf8")); } catch {}
 const initials = (n) => (n === "Thalapathy Vijay" ? "V" : n.split(/\s+/).map((w) => w[0]).slice(0, 2).join(""));
 const rulesSec = `<section class="rules">
   <div class="rmarq" aria-hidden="true"><div class="rmarq-t">${Array.from({ length: 8 }, () => `<span>${R.marquee}</span><i></i>`).join("")}</div></div>
@@ -184,7 +186,8 @@ const rulesSec = `<section class="rules">
   <div class="rules-panel"><ol class="rules-list">${R.list.map((r, i) => {
     const n = String(i + 1).padStart(2, "0");
     const img = existsSync(`public/people/rule-${n}.webp`) ? `/people/rule-${n}.webp` : "";
-    return `<li tabindex="0" aria-describedby="rp-${n}"${img ? ` data-img="${img}"` : ""} data-p="${esc(r.p.toUpperCase())}" data-r="${esc(r.r.toUpperCase())}" data-i="${esc(initials(r.p))}"><span>${String(i + 1).padStart(3, "0")}.</span><span>${esc(r.t)}</span><span class="sr" id="rp-${n}">Inspired by ${esc(r.p)}, ${esc(r.r)}.</span></li>`;
+    const pc = peopleAll.find((c) => c.file === `rule-${n}.webp`);
+    return `<li tabindex="0" aria-describedby="rp-${n}"${img ? ` data-img="${img}" data-pos="${esc((pc && pc.focus) || "50% 22%")}"` : ""} data-p="${esc(r.p.toUpperCase())}" data-r="${esc(r.r.toUpperCase())}" data-i="${esc(initials(r.p))}"><span>${String(i + 1).padStart(3, "0")}.</span><span>${esc(r.t)}</span><span class="sr" id="rp-${n}">Inspired by ${esc(r.p)}, ${esc(r.r)}.</span></li>`;
   }).join("")}</ol></div>
   <div class="rcards" aria-hidden="true"></div>
 </section>`;

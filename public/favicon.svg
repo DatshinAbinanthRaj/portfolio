@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#0E0E10"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#7C5CFF" stroke-width="2" stroke-opacity="0.4"/>
-  <text x="32" y="42" fill="#CABEFF" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700" text-anchor="middle" letter-spacing="-1">DA</text>
-  <circle cx="50" cy="18" r="4" fill="#4EDEA3"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#000"/><text x="27" y="49" font-family="Helvetica Neue,Arial,sans-serif" font-size="52" font-weight="500" fill="#fff" text-anchor="middle" letter-spacing="-2">d</text><rect x="44" y="40" width="9" height="9" rx="1.5" fill="#f44849"/></svg>

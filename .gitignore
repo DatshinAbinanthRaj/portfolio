@@ -1,22 +1,5 @@
-# Build output
-dist/
-.astro/
-
-# Dependencies
-node_modules/
-package-lock.json
-
-# Environment & Temp
-.env
-.env.*
-!.env.example
-.DS_Store
-Thumbs.db
-*.log
-*.zip
-
-# Editor
-.vscode/
-.idea/
-*.sublime-project
-*.sublime-workspace
+node_modules
+dist
+index.html
+404.html
+public/sitemap.xml

@@ -52,23 +52,12 @@ export const howIWork = {
   label: "How I work",
   titleA: "Ten years of drawings",
   titleB: "taught me this.",
-  aside: "(As simple as 1… 2… 3…)",
+  aside: "(My process is as easy as 1… 2… 3…)",
+  avatar: "/art/avatar.webp",
   items: [
-    {
-      n: "01",
-      title: "One Source",
-      text: "Every drawing, schedule and model has to agree. I trace each value back to where it came from, whether it sits in a rebar schedule or in an AI model's answer.",
-    },
-    {
-      n: "02",
-      title: "Two Checks",
-      text: "Nothing leaves my desk unchecked. On site drawings that meant a second review. In AI evaluation it means a clear rubric, the quoted evidence and a reason for every score.",
-    },
-    {
-      n: "03",
-      title: "Three Questions",
-      text: "Is it right? Can we prove it? Who decides? Tools can flag and sort, but a qualified person makes the call. I build my AI tools around that rule.",
-    },
+    { n: "01", title: "One Source", text: "Every drawing, schedule and model has to agree. I trace each value back to where it came from, whether it sits in a rebar schedule or in an AI model's answer." },
+    { n: "02", title: "Two Checks", text: "Nothing leaves my desk unchecked. On drawings that meant a second review. In AI evaluation it means a clear rubric, the quoted evidence and a reason for every score." },
+    { n: "03", title: "Three Questions", text: "Is it right? Can we prove it? Who decides? Tools can flag and sort, but a qualified person makes the call. I build my AI tools around that rule." },
   ],
 };
 
@@ -83,7 +72,8 @@ export const profile = {
     "In January 2026 I moved to Helsinki. I study Business Information Technology at Haaga-Helia and work as an AI trainer at micro1.",
   ],
   button: { label: "Say hello", href: "mailto:abinanth28@gmail.com" },
-  image: "/media/portrait.webp",
+  image: "/art/frame.webp",
+  imageAlt: "David with the Head of Goliath, Caravaggio, 1610 (public domain)",
 };
 
 export const eras = {
@@ -123,55 +113,17 @@ export const work = {
   index: "06",
   label: "Selected work",
   title: "Selected Work",
-  sub: "Prototypes, demos, research and the professional work behind them. Each one is labelled for what it is.",
+  sub: "Four pieces of work, each labelled for what it is: a prototype, a working demo, research or professional experience.",
   panel: "Datshin",
   projects: [
-    {
-      name: "StructReview AI",
-      status: "prototype",
-      text: "Reads rebar callouts on RC drawing PDFs and reconciles them with bar bending schedules. Rules decide every finding, with its evidence. A reviewer accepts or rejects each one. Tested on synthetic cases only; private repository.",
-      img: "/media/structreview-ai-1.webp",
-    },
-    {
-      name: "RebarQA",
-      status: "demo",
-      text: "Rule-based bar bending schedule validation with a human review queue, QA sampling and decision history. 105 automated tests pass. Demonstration rule profile, not a code-compliance check.",
-      img: "/media/rebar-qa-1.webp",
-      href: "https://github.com/DatshinAbinanthRaj/AI-Projects-by-Datshin",
-    },
-    {
-      name: "AI Evaluation Toolkit",
-      status: "demo",
-      text: "Twelve small Python tools for checking model output: evidence spans, numeric answers with units, rater agreement, agent traces and regression gates. All twelve pass their tests.",
-      img: "/media/ai-evaluation-toolkit-1.webp",
-      href: "https://github.com/DatshinAbinanthRaj/ai-evaluation-portfolio",
-    },
-    {
-      name: "Human Data Intelligence",
-      status: "demo",
-      text: "Annotation quality dashboard, weekly human-data operations KPIs and a multi-annotator agreement analyser, on simulated data. 72 automated tests pass.",
-      img: "/media/human-data-intelligence-1.webp",
-      href: "https://github.com/DatshinAbinanthRaj/AI-Projects-by-Datshin",
-    },
-    {
-      name: "AI in BIM, Finland",
-      status: "research",
-      text: "My bachelor's thesis: a qualitative interview study, framed by the TOE framework, on AI adoption in BIM workflows in Finnish AEC firms. Interviews planned for spring 2027.",
-      img: "/media/ai-adoption-in-bim-1.webp",
-    },
-    {
-      name: "Fairness Audit",
-      status: "completed",
-      text: "Haaga-Helia team project of five: a per-group fairness audit of an income model used as a hiring proxy, with two mitigations and their accuracy trade-offs, mapped to the EU AI Act.",
-      img: "/media/eu-ai-act-fairness-audit-1.webp",
-      href: "https://github.com/DatshinAbinanthRaj/eu-ai-act-fairness-audit",
-    },
-    {
-      name: "Engineering Years",
-      status: "experience",
-      text: "2015 to 2025: structural CAD, BIM and reinforcement detailing for C-Tech, CAD-Eploy, Tata Projects, Enoia, Estatika, Hadrian Solutions and Assystem. No client drawings are shown.",
-      img: "/media/engineering-design-and-documentation-1.webp",
-    },
+    { name: "StructReview AI", status: "prototype", img: "/art/sprint-1.webp", alt: "The Calling of Saint Matthew, Caravaggio",
+      text: "Reads rebar callouts on RC drawing PDFs and reconciles them with bar bending schedules. Rules decide every finding, with its evidence, and a reviewer accepts or rejects each one. Tested on synthetic cases only; private repository." },
+    { name: "RebarQA and Evaluation Tools", status: "demo", img: "/art/sprint-2.webp", alt: "Saint Jerome Writing, Caravaggio", href: "https://github.com/DatshinAbinanthRaj/AI-Projects-by-Datshin",
+      text: "Rule-based bar bending schedule validation with a human review queue, plus twelve small tested tools for checking model output and an annotation quality dashboard. All on synthetic or simulated data, with automated tests." },
+    { name: "AI in BIM, Finland", status: "research", img: "/art/sprint-3.webp", alt: "Pollice Verso, Jean-Léon Gérôme",
+      text: "My bachelor's thesis at Haaga-Helia: a qualitative interview study, framed by the TOE framework, on why some Finnish AEC firms bring AI into everyday BIM work while others stay at pilot stage. Interviews planned for spring 2027." },
+    { name: "Engineering Years", status: "experience", img: "/art/sprint-4.webp", alt: "The Cardsharps, Caravaggio",
+      text: "2015 to 2025: structural CAD, BIM and reinforcement detailing for C-Tech, CAD-Eploy, Tata Projects, Enoia, Estatika, Hadrian Solutions and Assystem, including leading a detailing team of eight. No client drawings are shown." },
   ],
 };
 
@@ -180,7 +132,7 @@ export const rules = {
   label: "Work rules",
   marquee: "WORK RULES",
   intro:
-    "Every drawing office has a list pinned somewhere near the plotter: check the revision, check the scale, check it again. These are the rules I've kept from ten years of engineering documentation and my first year of AI evaluation.",
+    "Every drawing office has a list pinned somewhere near the plotter: check the revision, check the scale, check it again. These are the rules I keep, from ten years of engineering documentation and my work in AI evaluation. Hover over each one to see the painting I pair with it.",
   list: [
     "CHECK THE SOURCE.",
     "SHOW YOUR EVIDENCE.",
@@ -191,24 +143,31 @@ export const rules = {
     "AUTOMATE THE BORING PART, NOT THE JUDGEMENT.",
     "KEEP A HUMAN IN THE LOOP.",
     "WRITE IT DOWN SO THE NEXT PERSON CAN CHECK IT.",
-    "TRAIN THE TEAM, NOT JUST THE TOOL.",
+    "TEST BEFORE YOU TRUST.",
+    "MEASURE TWICE. SUBMIT ONCE.",
     "NEVER CLAIM WHAT YOU CAN'T SHOW.",
+    "TRAIN THE TEAM, NOT JUST THE TOOL.",
+    "SMALL DETAILS ADD UP.",
+    "SHARE WHAT YOU KNOW.",
     "STAY CURIOUS. LEARN THE LANGUAGE.",
+    "LOOK AT IT FROM EVERY ANGLE.",
   ],
 };
 
 export const story = {
   index: "08",
-  label: "Story",
-  title: "From Chennai to Helsinki.",
+  label: "Good work begins with better questions",
+  title: "Good work begins with better questions.",
+  titleLines: ["Good work begins", "with better questions."],
   paras: [
-    "In 2015 I finished my Diploma in Civil Engineering at Murugappa Polytechnic College in Tamil Nadu and started drawing reinforced concrete for a living.",
-    "Over the next ten years I worked for C-Tech, CAD-Eploy, Tata Projects, Enoia, Estatika, Hadrian Solutions and Assystem, from rebar detailing and bar bending schedules to BIM coordination for ports, onshore plants and a semiconductor fab.",
-    "Along the way I completed 30 US credits of Computer Science coursework at Golden Gate University and became more and more interested in the software that engineers use, and in what AI could change about it.",
-    "In January 2026 I moved to Helsinki. I'm finishing a Bachelor of Business Administration in Business Information Technology at Haaga-Helia, with graduation expected in spring 2027, and writing my thesis on AI adoption in BIM workflows in Finland.",
-    "Since March 2026 I've worked at micro1 as an AI trainer on engineering workflows, and I'm looking for a full-time role in Finland in AI evaluation, human data operations or engineering technology.",
+    "On a reinforced concrete project, every bar on the drawing has to appear in the bar bending schedule with the same mark, diameter, shape and length.",
+    "The drawing is made by one person, the schedule often by another, and the site only sees what reaches it. One mismatch can mean a bar cut, bent and delivered wrong before anyone notices.",
+    "For more than ten years my job was to stop that from happening: read the drawing, read the schedule, and check that both tell the same story.",
+    "Today I bring the same discipline to AI. A model's answer is the drawing; the evidence behind it is the schedule. My work is to check that they agree, flag where they don't, and leave a clear record for the person who decides.",
+    "It always comes down to the same few ingredients: the source, the evidence, a clear rubric and…",
   ],
   button: { label: "Datshin", href: "#contact" },
+  image: "/art/story.webp",
 };
 
 export const faq = {

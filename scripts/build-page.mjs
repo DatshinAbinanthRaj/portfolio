@@ -1,6 +1,7 @@
 // Generates index.html, 404.html and public/sitemap.xml from content/site.mjs
 import { writeFileSync, mkdirSync } from "node:fs";
 import * as C from "../content/site.mjs";
+import { art } from "../content/art.mjs";
 
 const { person: P } = C;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -28,7 +29,7 @@ const head = (title, desc, path = "/") => `<!doctype html>
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${P.site}/og.png">
-<link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -65,20 +66,16 @@ const heroSec = `<section class="hero" id="top">
 </section>`;
 
 const aboutSec = `<section class="about">
-  <div class="about-glow" aria-hidden="true"></div>
-  <div class="about-panel">
-    <div class="about-in">
-      <span class="tag">${esc(C.about.tag.toUpperCase())}</span>
-      <p class="about-t blurwords"><span class="w strong">${esc(C.about.lead)}</span> ${words(C.about.text)}</p>
-      <p class="about-intro">${esc(C.hero.intro)}</p>
-      ${btn(C.about.button)}
-    </div>
-  </div>
+  <div class="about-pin"><div class="about-in">
+    <span class="tag">${esc(C.about.tag.toUpperCase())}</span>
+    <p class="about-t blurwords"><span class="w">${esc(C.about.lead)}</span> ${words(C.about.text)}</p>
+    ${btn(C.about.button)}
+  </div></div>
 </section>`;
 
 const X = C.expertise;
 const expertiseSec = `<section class="expertise" id="expertise">
-  <canvas class="terrain" aria-hidden="true"></canvas>
+  <canvas class="terrain" aria-hidden="true"></canvas><canvas class="terrain3d" aria-hidden="true"></canvas>
   <div class="wrap">
     ${sechead(X.index, X.label.toUpperCase())}
     <div class="exp-grid">
@@ -87,19 +84,22 @@ const expertiseSec = `<section class="expertise" id="expertise">
         <p class="b16">${esc(X.body)}</p>
         ${btn(X.button)}
       </div>
-      <ul class="exp-list">${X.list.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+      <ul class="exp-list blurwords">${X.list.map((s) => `<li>${words(s)}</li>`).join("")}</ul>
     </div>
   </div>
 </section>`;
 
 const H = C.howIWork;
 const howSec = `<section class="how">
-  <canvas class="drips" aria-hidden="true"></canvas>
-  <div class="wrapw">${sechead(H.index, H.label.toUpperCase())}</div>
+  <div class="how-bg" aria-hidden="true"><canvas class="how-canvas"></canvas><canvas class="drips"></canvas></div>
+  <div class="wrapw how-head">${sechead(H.index, H.label.toUpperCase())}</div>
   <div class="how-title">
-    <h2 class="h88"><span class="how-row1"><span class="tag">${esc(H.label.toUpperCase())}</span><img class="avatar" src="/media/portrait-sm.webp" alt="" width="56" height="56"><span class="rv">${esc(H.titleA)}</span></span><span class="how-row2"><span class="rv">${esc(H.titleB)}</span><span class="how-aside">${esc(H.aside.toUpperCase())}<span class="down">↓</span></span></span></h2>
+    <div class="how-badges"><span class="tag">${esc(H.label.toUpperCase())}</span><img class="avatar" src="${H.avatar}" alt="" width="80" height="80"></div>
+    <h2 class="how-h2"><span class="rv">${esc(H.titleA)}</span> <span class="rv">${esc(H.titleB)}</span></h2>
+    <p class="how-aside">${esc(H.aside.toUpperCase())}<span class="down" aria-hidden="true">↓</span></p>
   </div>
-  <ol class="how-list">${H.items.map((it) => `<li class="how-item"><div class="how-card"><span class="how-n">${it.n}</span><h3 class="h88 how-h">${esc(it.title)}</h3><p class="mono12">${esc(it.text.toUpperCase())}</p></div></li>`).join("")}</ol>
+  <ol class="how-list">${H.items.map((it) => `<li class="how-item"><div class="how-in"><span class="how-n">${it.n}</span><h3 class="how-h">${esc(it.title)}</h3><p class="how-p">${esc(it.text.toUpperCase())}</p></div></li>`).join("")}</ol>
+  <div class="how-glow" aria-hidden="true"></div>
 </section>`;
 
 const PR = C.profile;
@@ -111,7 +111,7 @@ const profileSec = `<section class="profile">
       ${PR.paras.map((p) => `<p class="b16 grey">${esc(p)}</p>`).join("")}
       ${btn(PR.button)}
     </div>
-    <div class="prof-frame"><div class="prof-screen"><img src="${PR.image}" alt="Portrait of ${esc(P.name)}" width="400" height="500" loading="lazy"></div></div>
+    <div class="prof-frame"><div class="prof-screen"><img src="${PR.image}" alt="${esc(PR.imageAlt)}" width="1200" height="1400" loading="lazy"></div></div>
   </div>
 </section>`;
 
@@ -131,42 +131,43 @@ const W = C.work;
 const workSec = `<section class="work" id="work">
   <div class="wrapw">${sechead(W.index, W.label.toUpperCase())}</div>
   <div class="work-head"><h2 class="h64">${esc(W.title)}</h2><p class="b16 grey">${esc(W.sub)}</p><div class="hair"></div></div>
-  <div class="wrap">
-    <div class="app">
-      <aside class="app-side">
-        <div class="app-top"><span>${esc(W.panel)}</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor"/><circle cx="11" cy="5" r="3.2" fill="currentColor"/><circle cx="5" cy="11" r="3.2" fill="currentColor"/><circle cx="11" cy="11" r="3.2" fill="currentColor"/></svg></div>
-        <div class="tabs" role="tablist" aria-label="Projects">${W.projects.map((p, i) => `<button role="tab" id="tab-${i}" aria-controls="pane-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" class="tab" style="--dot:hsl(${20 + i * 32} 70% 55%)"><i></i>${String(i + 1).padStart(2, "0")}: ${esc(p.name)}</button>`).join("")}</div>
-      </aside>
-      <div class="app-main">${W.projects.map((p, i) => `<div class="pane" role="tabpanel" id="pane-${i}" aria-labelledby="tab-${i}" ${i ? "hidden" : ""}>
-        <div class="pane-card"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div class="pane-in"><div class="pane-top"><h3>${String(i + 1).padStart(2, "0")}. ${esc(p.name)}</h3><span class="status st-${p.status}">${esc(C.statusLabel[p.status].toUpperCase())}</span></div>
-          <p class="mono12">${esc(p.text.toUpperCase())}</p>${p.href ? `<a class="pane-link" href="${p.href}" target="_blank" rel="noopener">VIEW ON GITHUB ${arrow}</a>` : ""}</div>
-        </div>
-        <figure class="pane-img"><img src="${p.img}" alt="${esc(p.name)}: project image" width="1600" height="1200" loading="lazy"></figure>
-      </div>`).join("")}</div>
+  <div class="app">
+    <div class="app-img" aria-hidden="true"><div class="app-img-in">${W.projects.map((p, i) => `<img src="${p.img}" alt="" width="1600" height="760" loading="lazy" class="${i ? "" : "on"}">`).join("")}</div></div>
+    <aside class="app-side">
+      <div class="app-top"><span>${esc(W.panel)}</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="4.5" r="3" fill="currentColor"/><circle cx="11.5" cy="4.5" r="3" fill="currentColor"/><circle cx="4.5" cy="11.5" r="3" fill="currentColor"/><circle cx="11.5" cy="11.5" r="3" fill="currentColor"/></svg></div>
+      <div class="tabs" role="tablist" aria-label="Selected work">${W.projects.map((p, i) => `<button role="tab" id="tab-${i}" aria-controls="pane-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" class="tab" style="--dot:${["#ff6b2c", "#ffd21f", "#c4e23a", "#3fc6e8"][i]}"><i></i>${String(i + 1).padStart(2, "0")}: ${esc(p.name)}</button>`).join("")}</div>
+    </aside>
+    <div class="app-card"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      ${W.projects.map((p, i) => `<div class="pane" role="tabpanel" id="pane-${i}" aria-labelledby="tab-${i}" ${i ? "hidden" : ""}><div class="pane-in"><div class="pane-top"><h3>${String(i + 1).padStart(2, "0")}. ${esc(p.name)}</h3><span class="status st-${p.status}">${esc(C.statusLabel[p.status].toUpperCase())}</span></div><p class="mono12">${esc(p.text.toUpperCase())}</p>${p.href ? `<a class="pane-link" href="${p.href}" target="_blank" rel="noopener">VIEW ON GITHUB ${arrow}</a>` : ""}</div></div>`).join("")}
     </div>
   </div>
 </section>`;
 
 const R = C.rules;
+const ruleArt = art.filter((a) => a.id.startsWith("rule-"));
 const rulesSec = `<section class="rules">
+  <div class="wrapw">${sechead(R.index, R.label.toUpperCase())}</div>
   <div class="rmarq" aria-hidden="true"><div class="rmarq-t">${Array.from({ length: 8 }, () => `<span>${R.marquee}</span><i></i>`).join("")}</div></div>
   <h2 class="sr">${esc(R.label)}</h2>
-  <p class="rules-intro b16">${esc(R.intro)}</p>
+  <p class="rules-intro">${esc(R.intro)}</p>
   <div class="hair"></div>
-  <div class="wrapw">${sechead(R.index, R.label.toUpperCase())}</div>
   <div class="rules-glow" aria-hidden="true"></div>
-  <div class="rules-panel"><ol class="rules-list">${R.list.map((r, i) => `<li><span>${String(i + 1).padStart(3, "0")}.</span><span>${esc(r)}</span></li>`).join("")}</ol></div>
+  <div class="rules-panel"><ol class="rules-list">${R.list.map((r, i) => {
+    const a = ruleArt[i];
+    const [t, by] = a.caption.split(" // ");
+    return `<li tabindex="0" data-img="/art/${a.id}.webp" data-t="${esc(t.toUpperCase())}" data-by="${esc(by.toUpperCase())}"><span>${String(i + 1).padStart(3, "0")}.</span><span>${esc(r)}</span></li>`;
+  }).join("")}</ol></div>
+  <div class="rcards" aria-hidden="true"></div>
 </section>`;
 
 const S = C.story;
 const storySec = `<section class="story">
   <div class="story-glow" aria-hidden="true"></div>
   <div class="story-panel">
-    <div class="story-bg" aria-hidden="true"><img src="/media/story-bg.webp" alt="" width="1920" height="1280" loading="lazy"></div>
-    <div class="wrapw">${sechead(S.index, S.label.toUpperCase(), "noline")}</div>
-    <h2 class="h64 story-title">${esc(S.title)}</h2>
-    <div class="story-card">${S.paras.map((p) => `<p>${esc(p)}</p>`).join("")}<a class="sbtn" href="${S.button.href}">${esc(S.button.label.toUpperCase())}</a></div>
+    <div class="story-bg" aria-hidden="true"><img src="${S.image}" alt="" width="1920" height="1200" loading="lazy"></div>
+    <div class="wrapw">${sechead(S.index, "STORY")}</div>
+    <h2 class="story-title">${S.titleLines.map((l) => `<span>${esc(l)}</span>`).join(" ")}</h2>
+    <div class="story-card"><span class="story-light" aria-hidden="true"></span>${S.paras.map((p) => `<p>${esc(p)}</p>`).join("")}<a class="sbtn" href="${S.button.href}">${esc(S.button.label.toUpperCase())}</a></div>
   </div>
 </section>`;
 
@@ -191,6 +192,7 @@ const faqSec = `<section class="faq" id="contact">
       <a href="${P.linkedin}" target="_blank" rel="noopener">LINKEDIN</a>
       <a href="${P.github}" target="_blank" rel="noopener">GITHUB</a>
       <a href="${P.cv}" download>DOWNLOAD CV</a>
+      <span>PAINTINGS: PUBLIC DOMAIN, VIA WIKIMEDIA COMMONS</span>
       <a href="#top" class="totop">BACK TO TOP ↑</a>
     </div>
     <div class="giant" aria-hidden="true"><span>${esc(C.footer.wordmark)}</span></div>

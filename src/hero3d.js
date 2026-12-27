@@ -1,135 +1,91 @@
-// Hero object: a glossy black liquid stream dripping onto a geodesic node lattice.
-// Original three.js scene, rendered with a procedural studio environment.
+// Hero object: a viscous glossy-black liquid stream (marching-cubes metaballs) dripping onto a
+// geodesic node lattice. Original three.js scene with a procedural studio environment.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { MarchingCubes } from "three/examples/jsm/objects/MarchingCubes.js";
 
-export function initHero(canvas, { mobile, reduced }) {
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  } catch (e) {
-    canvas.remove();
-    return null;
-  }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
-  // Software renderers (no GPU) get a single still frame instead of an animation loop.
-  let soft = false;
-  try {
-    const gl = renderer.getContext();
-    const ext = gl.getExtension("WEBGL_debug_renderer_info");
-    const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "";
-    soft = /swiftshader|llvmpipe|software|basic render/i.test(name);
-  } catch (e) {}
-  const still = reduced || soft;
+export function glossyKit(renderer) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const env = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+  const glossy = new THREE.MeshPhysicalMaterial({ color: 0x020202, roughness: 0.05, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.5, ior: 1.5, envMap: env });
+  return { env, glossy };
+}
+
+export function makeRenderer(canvas, dpr) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, dpr));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
+  return renderer;
+}
 
-  const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
-
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  camera.position.set(0, 0, 11);
-
-  const glossy = new THREE.MeshPhysicalMaterial({
-    color: 0x030303, roughness: 0.06, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.04,
-    envMapIntensity: 1.35, specularIntensity: 1, ior: 1.5,
-  });
-
-  const root = new THREE.Group();
-  scene.add(root);
-
-  // ---- liquid stream (lathe profile, wobbled in the vertex shader)
-  const pts = [];
-  const N = 90;
-  for (let i = 0; i <= N; i++) {
-    const t = i / N; // 0 bottom tip -> 1 top
-    const y = -1.15 + t * 6.2;
-    let r;
-    if (t < 0.02) r = Math.sin((t / 0.02) * Math.PI * 0.5) * 0.55;
-    else if (t < 0.17) { const u = (t - 0.02) / 0.15; r = 0.55 + 0.42 * Math.sin(u * Math.PI * 0.62); }
-    else if (t < 0.36) { const u = (t - 0.17) / 0.19; r = 0.97 - 0.72 * (1 - Math.cos(u * Math.PI)) * 0.5; }
-    else { const u = (t - 0.36) / 0.64; r = 0.25 - 0.06 * u + 0.025 * Math.sin(u * 9); }
-    pts.push(new THREE.Vector2(Math.max(r, 0.001), y));
+export function loopWhenVisible(canvas, frame, { still = false, fps = 0 } = {}) {
+  let visible = true, raf = 0, last = 0;
+  const t0 = performance.now();
+  const minDt = fps ? 1000 / fps : 0;
+  function loop(now = performance.now()) {
+    raf = 0;
+    if (!visible || document.hidden) return;
+    if (now - last >= minDt) { last = now; frame((now - t0) / 1000); }
+    if (!still) raf = requestAnimationFrame(loop);
   }
-  const streamGeo = new THREE.LatheGeometry(pts, mobile ? 48 : 80);
-  const uniforms = { uTime: { value: 0 } };
-  const streamMat = glossy.clone();
-  streamMat.onBeforeCompile = (sh) => {
-    sh.uniforms.uTime = uniforms.uTime;
-    sh.vertexShader = "uniform float uTime;\n" + sh.vertexShader.replace(
-      "#include <begin_vertex>",
-      `#include <begin_vertex>
-       float h = clamp((position.y + 1.15) / 6.2, 0.0, 1.0);
-       float bulb = 1.0 - smoothstep(0.0, 0.38, h);
-       float sw = sin(uTime * 0.9 + position.y * 0.9) * 0.08 * (1.0 - h);
-       transformed.x += sw;
-       float pulse = 1.0 + 0.05 * sin(uTime * 1.6) * bulb;
-       transformed.xz *= pulse;
-       transformed.y -= 0.12 * (0.5 + 0.5 * sin(uTime * 0.8)) * bulb;
-       transformed.x += sin(position.y * 3.0 + uTime * 2.0) * 0.012;`
-    );
-  };
-  const stream = new THREE.Mesh(streamGeo, streamMat);
-  stream.position.set(-0.25, 0.6, 0);
-  stream.rotation.z = 0.06;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) loop(); }, { rootMargin: "100px" }).observe(canvas);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && visible && !raf && !still) loop(); });
+  loop();
+}
 
-  // ---- geodesic node lattice
-  const lattice = new THREE.Group();
-  const ico = new THREE.IcosahedronGeometry(1.25, mobile ? 1 : 2);
+function lattice(glossy, detail) {
+  const g = new THREE.Group();
+  const ico = new THREE.IcosahedronGeometry(1.25, detail);
   const pos = ico.attributes.position;
-  const verts = [];
   const key = (v) => v.toArray().map((n) => n.toFixed(3)).join(",");
-  const vmap = new Map();
-  for (let i = 0; i < pos.count; i++) {
-    const v = new THREE.Vector3().fromBufferAttribute(pos, i);
-    const k = key(v);
-    if (!vmap.has(k)) { vmap.set(k, verts.length); verts.push(v); }
-  }
+  const vmap = new Map(), verts = [];
+  for (let i = 0; i < pos.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(pos, i); const k = key(v); if (!vmap.has(k)) { vmap.set(k, verts.length); verts.push(v); } }
   const edges = new Set();
   for (let i = 0; i < pos.count; i += 3) {
     const ids = [0, 1, 2].map((j) => vmap.get(key(new THREE.Vector3().fromBufferAttribute(pos, i + j))));
     for (const [a, b] of [[ids[0], ids[1]], [ids[1], ids[2]], [ids[2], ids[0]]]) edges.add(a < b ? `${a}-${b}` : `${b}-${a}`);
   }
-  const strutGeo = new THREE.CylinderGeometry(0.035, 0.035, 1, 8, 1, true);
-  const struts = new THREE.InstancedMesh(strutGeo, glossy, edges.size);
+  const struts = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 8, 1, true), glossy, edges.size);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), s = new THREE.Vector3();
-  let ei = 0;
+  let i = 0;
   for (const e of edges) {
     const [a, b] = e.split("-").map(Number);
-    const A = verts[a], B = verts[b];
-    const mid = A.clone().add(B).multiplyScalar(0.5);
-    const dir = B.clone().sub(A);
-    const len = dir.length();
-    q.setFromUnitVectors(up, dir.normalize());
-    s.set(1, len, 1);
-    m.compose(mid, q, s);
-    struts.setMatrixAt(ei++, m);
+    const A = verts[a], B = verts[b], mid = A.clone().add(B).multiplyScalar(0.5), dir = B.clone().sub(A), len = dir.length();
+    q.setFromUnitVectors(up, dir.normalize()); m.compose(mid, q, s.set(1, len, 1)); struts.setMatrixAt(i++, m);
   }
-  const nodeGeo = new THREE.SphereGeometry(mobile ? 0.09 : 0.075, 12, 8);
-  const nodes = new THREE.InstancedMesh(nodeGeo, glossy, verts.length);
-  verts.forEach((v, i) => { m.compose(v, q.identity(), s.set(1, 1, 1)); nodes.setMatrixAt(i, m); });
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.08, 2), new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.35, metalness: 0, envMapIntensity: 0.25 }));
-  lattice.add(struts, nodes, core);
-  lattice.scale.set(1.04, 0.86, 0.95);
+  const nodes = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 12, 8), glossy, verts.length);
+  verts.forEach((v, k) => { m.compose(v, q.identity(), s.set(1, 1, 1)); nodes.setMatrixAt(k, m); });
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1, 2), new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.4, envMapIntensity: 0.2, envMap: glossy.envMap }));
+  g.add(struts, nodes, core);
+  return g;
+}
 
-  // ---- small floating nodes
-  const floaters = [];
-  for (let i = 0; i < 3; i++) {
-    const f = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), glossy);
-    f.userData = { r: 1.8 + i * 0.35, sp: 0.25 + i * 0.07, ph: i * 2.1, yb: -0.4 + i * 1.1 };
-    floaters.push(f);
-    root.add(f);
-  }
+export function initHero(canvas, { mobile, reduced, soft }) {
+  let renderer;
+  try { renderer = makeRenderer(canvas, mobile ? 1.5 : 2); } catch (e) { return null; }
+  const scene = new THREE.Scene();
+  const { env, glossy } = glossyKit(renderer);
+  scene.environment = env;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  camera.position.set(0, 0, 11);
+  const root = new THREE.Group();
+  scene.add(root);
 
+  const lat = lattice(glossy, mobile ? 1 : 2);
+  let blob = null;
   if (mobile) {
-    lattice.position.set(0, 0, 0);
-    lattice.scale.multiplyScalar(1.3);
+    lat.scale.setScalar(1.25);
     camera.position.z = 9;
-    root.add(lattice);
+    root.add(lat);
   } else {
-    lattice.position.set(0.3, -1.0, -0.6);
-    root.add(stream, lattice);
+    blob = new MarchingCubes(56, glossy, false, false, 60000);
+    blob.isolation = 70;
+    blob.scale.set(2.6, 4.4, 2.6);
+    blob.position.set(-0.2, 0.55, 0);
+    lat.position.set(0.95, -0.55, -0.5);
+    lat.scale.set(1.0, 0.86, 0.92);
+    root.add(blob, lat);
   }
 
   const resize = () => {
@@ -140,35 +96,39 @@ export function initHero(canvas, { mobile, reduced }) {
     camera.updateProjectionMatrix();
   };
   resize();
-  const ro = new ResizeObserver(resize);
-  ro.observe(canvas);
+  new ResizeObserver(resize).observe(canvas);
 
-  let visible = true, raf = 0, t0 = performance.now(), mx = 0, my = 0, last = 0;
-  const minDt = mobile ? 1000 / 30 : 0;
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && visible && !raf && !still) loop(); });
-  const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf && !still) loop(); });
-  io.observe(canvas);
+  let mx = 0, my = 0;
   addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 
+  const drops = Array.from({ length: 5 }, (_, i) => ({ ph: i / 5 }));
+  function liquid(t) {
+    blob.reset();
+    const sway = (y) => Math.sin(t * 0.7 + y * 3.2) * 0.012 * (1 - y);
+    for (let k = 0; k <= 22; k++) {
+      const y = 1.02 - k * 0.026;
+      const thick = 0.07 + Math.pow(k / 22, 2.2) * 0.08;
+      blob.addBall(0.5 + sway(y), y, 0.5, thick, 12);
+    }
+    const swell = 0.5 + 0.5 * Math.sin(t * 0.55);
+    blob.addBall(0.5 + sway(0.4), 0.37 - swell * 0.03, 0.5, 0.95 + swell * 0.18, 12);
+    blob.addBall(0.47 + sway(0.33), 0.31 - swell * 0.05, 0.52, 0.35 + swell * 0.15, 12);
+    blob.addBall(0.53, 0.42, 0.47, 0.25, 12);
+    for (const d of drops) {
+      const p = (t * 0.12 + d.ph) % 1;
+      blob.addBall(0.5 + sway(1 - p), 1.02 - p * 0.6, 0.5, 0.05 + p * 0.06, 12);
+    }
+    blob.update();
+  }
+
   function frame(t) {
-    uniforms.uTime.value = t;
-    lattice.rotation.y = t * 0.18;
-    lattice.rotation.x = -0.25 + Math.sin(t * 0.3) * 0.06;
-    floaters.forEach((f, i) => {
-      const d = f.userData;
-      f.position.set(Math.cos(t * d.sp + d.ph) * d.r, d.yb + Math.sin(t * 0.7 + d.ph) * 0.25, Math.sin(t * d.sp + d.ph) * 0.8);
-      f.rotation.set(t * 0.8, t * 1.1 + i, 0);
-    });
-    root.rotation.y += (mx * 0.25 - root.rotation.y) * 0.04;
-    root.rotation.x += (my * 0.12 - root.rotation.x) * 0.04;
+    if (blob) liquid(t);
+    lat.rotation.y = t * 0.16;
+    lat.rotation.x = -0.25 + Math.sin(t * 0.3) * 0.05;
+    root.rotation.y += (mx * 0.2 - root.rotation.y) * 0.04;
+    root.rotation.x += (my * 0.1 - root.rotation.x) * 0.04;
     renderer.render(scene, camera);
   }
-  function loop(now = performance.now()) {
-    raf = 0;
-    if (!visible || document.hidden) return;
-    if (now - last >= minDt) { last = now; frame((now - t0) / 1000); }
-    if (!still) raf = requestAnimationFrame(loop);
-  }
-  loop();
+  loopWhenVisible(canvas, frame, { still: reduced || soft, fps: mobile ? 30 : 0 });
   return { root };
 }

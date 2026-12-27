@@ -76,7 +76,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .live3d .hero-canvas { opacity: 1; }
 .live3d .hero-poster img { opacity: 0; }
 .hero-title { position: absolute; left: 0; right: 0; top: calc(50% + 8px); text-align: center; font-size: 120px; line-height: 110px; letter-spacing: -6px; }
-.hl { display: block; overflow: hidden; padding: 0 .06em .14em; margin-bottom: -.14em; }
+.hl { display: block; overflow: hidden; padding: 0 .06em .22em; margin-bottom: -.22em; }
 .hl-i { display: inline-block; background: linear-gradient(90deg, #f3f3f3 0%, #e4e4e4 45%, #8b8b8b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .partners { position: absolute; left: 0; right: 0; bottom: 0; }
 .partners-l { text-align: center; font: 400 10px/12px var(--mono); color: var(--g61); margin-bottom: 18px; }
@@ -346,7 +346,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hnav .hlink:not(.two) { display: none; }
   .hero { height: 100svh; min-height: 640px; }
   .hero-stage { width: 280px; height: 260px; top: 96px; }
-  .hero-title { top: 38%; font-size: 39px; line-height: 35px; letter-spacing: -1.95px; padding: 0 12px; }
+  .hero-title { top: 38%; font-size: clamp(28px, 8vw, 39px); line-height: .9; letter-spacing: -.05em; padding: 0 8px; }
   .partners-l { margin-bottom: 0; position: absolute; left: 0; right: 0; bottom: 330px; }
   .marq { opacity: 0; height: 40px; }
   .wm { font-size: 16px; padding: 0 30px; }

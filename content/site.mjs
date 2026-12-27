@@ -132,7 +132,7 @@ export const rules = {
   label: "Work rules",
   marquee: "WORK RULES",
   intro:
-    "Every drawing office has a list pinned somewhere near the plotter: check the revision, check the scale, check it again. These are the rules I keep, from ten years of engineering documentation and my work in AI evaluation. Hover over each one to see the painting I pair with it.",
+    "Every drawing office has a list pinned somewhere near the plotter: check the revision, check the scale, check it again. These are the rules I keep, from ten years of engineering documentation and my work in AI evaluation. Hover over or tap each one to see the painting I pair with it.",
   list: [
     "CHECK THE SOURCE.",
     "SHOW YOUR EVIDENCE.",

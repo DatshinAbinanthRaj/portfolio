@@ -5,7 +5,7 @@ export const art = [
   // section images
   { id: "frame", title: "David with the Head of Goliath-Caravaggio (1610).jpg", size: [1200, 1480], crop: [0, 0, 1, 1], position: "centre", tone: [1.16, 0.96], caption: "David with the Head of Goliath // Caravaggio, 1610" },
   { id: "story", title: "Ivan Constantinovich Aivazovsky - Battle of Çesme at Night.JPG", size: [1920, 1200], crop: [0, 0.18, 1, 0.9], position: "centre", tone: [0.7, 0.72], caption: "Battle of Chesma at Night // Ivan Aivazovsky, 1848" },
-  // 10 project visuals (same order as work.projects)
+  // 10 project visuals, same order as work.projects (rendered by the refresh-art workflow)
   { id: "work-01", title: "Caravaggio (Michelangelo Merisi) - The Cardsharps - Google Art Project.jpg", size: [1200, 922], fetchWidth: 2400, crop: [0, 0.04, 1, 0.74], position: "centre", caption: "The Cardsharps // Caravaggio, 1594" },
   { id: "work-02", title: '"The School of Athens" by Raffaello Sanzio da Urbino.jpg', size: [1200, 922], fetchWidth: 2400, crop: [0.05, 0.12, 0.95, 0.78], position: "centre", caption: "The School of Athens // Raphael, 1511" },
   { id: "work-03", title: "Rembrandt - The Anatomy Lesson of Dr Nicolaes Tulp.jpg", size: [1200, 922], fetchWidth: 2400, crop: [0, 0.05, 1, 0.9], position: "centre", caption: "The Anatomy Lesson of Dr Nicolaes Tulp // Rembrandt, 1632" },

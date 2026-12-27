@@ -1,5 +1,2 @@
-Paintings used on datshinabinanth.com (public domain, via Wikimedia Commons):
-- frame.webp: David with the Head of Goliath, Caravaggio, 1610
-- story.webp: Battle of Chesma at Night, Ivan Aivazovsky, 1848
-Project visuals in /work are screenshots or terminal output of Datshin's own projects, or original title graphics.
-Certificate copies in /certs are Datshin's own certificates with signatures and private QR codes blurred.
+frame.webp: David with the Head of Goliath // Caravaggio, 1610 — Wikimedia Commons, File:David with the Head of Goliath-Caravaggio (1610).jpg (public domain)
+story.webp: Battle of Chesma at Night // Ivan Aivazovsky, 1848 — Wikimedia Commons, File:Ivan Constantinovich Aivazovsky - Battle of Çesme at Night.JPG (public domain)

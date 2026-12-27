@@ -32,9 +32,23 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
 
 // ---------- hero 3D (loaded after first paint)
 const heroCanvas = $(".hero-canvas");
-if (heroCanvas) {
-  const start = () => import("./hero3d.js").then(({ initHero }) => initHero(heroCanvas, { mobile, reduced }));
-  ("requestIdleCallback" in window) ? requestIdleCallback(start, { timeout: 800 }) : setTimeout(start, 300);
+function hasGPU() {
+  if (/[?&]force3d/.test(location.search)) return true;
+  try {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return false;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "";
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !/swiftshader|llvmpipe|software|basic render/i.test(name);
+  } catch (e) { return false; }
+}
+// Without a hardware GPU (or with reduced motion) the pre-rendered poster stays; otherwise the live scene replaces it.
+if (heroCanvas && !reduced && hasGPU()) {
+  const start = () => import("./hero3d.js").then(({ initHero }) => { const r = initHero(heroCanvas, { mobile, reduced }); if (r) document.documentElement.classList.add("live3d"); });
+  const idle = () => (("requestIdleCallback" in window) ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 400));
+  document.readyState === "complete" ? idle() : addEventListener("load", idle, { once: true });
 }
 
 // ---------- hero intro
@@ -53,6 +67,7 @@ if (!reduced && $(".hero")) {
   gsap.to(".hero-title", { yPercent: -30, opacity: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 }
 
+function below() {
 // ---------- section rules draw in
 $$(".sechead").forEach((h) => {
   if (reduced) return;
@@ -172,4 +187,8 @@ if (!reduced && $(".faq")) {
   gsap.fromTo(".giant span", { "--gy": "40%" }, { "--gy": "6%", ease: "none", scrollTrigger: { trigger: ".foot", start: "top bottom", end: "bottom bottom", scrub: true } });
 }
 
+ScrollTrigger.refresh();
+}
+const idleRun = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 700 }) : setTimeout(fn, 200));
+idleRun(below);
 addEventListener("load", () => ScrollTrigger.refresh());

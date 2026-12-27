@@ -11,7 +11,16 @@ export function initHero(canvas, { mobile, reduced }) {
     canvas.remove();
     return null;
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+  // Software renderers (no GPU) get a single still frame instead of an animation loop.
+  let soft = false;
+  try {
+    const gl = renderer.getContext();
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "";
+    soft = /swiftshader|llvmpipe|software|basic render/i.test(name);
+  } catch (e) {}
+  const still = reduced || soft;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
 
@@ -43,7 +52,7 @@ export function initHero(canvas, { mobile, reduced }) {
     else { const u = (t - 0.36) / 0.64; r = 0.25 - 0.06 * u + 0.025 * Math.sin(u * 9); }
     pts.push(new THREE.Vector2(Math.max(r, 0.001), y));
   }
-  const streamGeo = new THREE.LatheGeometry(pts, 96);
+  const streamGeo = new THREE.LatheGeometry(pts, mobile ? 48 : 80);
   const uniforms = { uTime: { value: 0 } };
   const streamMat = glossy.clone();
   streamMat.onBeforeCompile = (sh) => {
@@ -67,7 +76,7 @@ export function initHero(canvas, { mobile, reduced }) {
 
   // ---- geodesic node lattice
   const lattice = new THREE.Group();
-  const ico = new THREE.IcosahedronGeometry(1.25, 2);
+  const ico = new THREE.IcosahedronGeometry(1.25, mobile ? 1 : 2);
   const pos = ico.attributes.position;
   const verts = [];
   const key = (v) => v.toArray().map((n) => n.toFixed(3)).join(",");
@@ -97,12 +106,12 @@ export function initHero(canvas, { mobile, reduced }) {
     m.compose(mid, q, s);
     struts.setMatrixAt(ei++, m);
   }
-  const nodeGeo = new THREE.SphereGeometry(0.075, 16, 12);
+  const nodeGeo = new THREE.SphereGeometry(mobile ? 0.09 : 0.075, 12, 8);
   const nodes = new THREE.InstancedMesh(nodeGeo, glossy, verts.length);
   verts.forEach((v, i) => { m.compose(v, q.identity(), s.set(1, 1, 1)); nodes.setMatrixAt(i, m); });
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.08, 3), new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.35, metalness: 0, envMapIntensity: 0.25 }));
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.08, 2), new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.35, metalness: 0, envMapIntensity: 0.25 }));
   lattice.add(struts, nodes, core);
-  lattice.scale.set(1.12, 0.92, 1.0);
+  lattice.scale.set(1.04, 0.86, 0.95);
 
   // ---- small floating nodes
   const floaters = [];
@@ -119,7 +128,7 @@ export function initHero(canvas, { mobile, reduced }) {
     camera.position.z = 9;
     root.add(lattice);
   } else {
-    lattice.position.set(0.55, -0.95, -0.4);
+    lattice.position.set(0.3, -1.0, -0.6);
     root.add(stream, lattice);
   }
 
@@ -134,8 +143,10 @@ export function initHero(canvas, { mobile, reduced }) {
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
 
-  let visible = true, raf = 0, t0 = performance.now(), mx = 0, my = 0;
-  const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) loop(); });
+  let visible = true, raf = 0, t0 = performance.now(), mx = 0, my = 0, last = 0;
+  const minDt = mobile ? 1000 / 30 : 0;
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && visible && !raf && !still) loop(); });
+  const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf && !still) loop(); });
   io.observe(canvas);
   addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 
@@ -152,11 +163,11 @@ export function initHero(canvas, { mobile, reduced }) {
     root.rotation.x += (my * 0.12 - root.rotation.x) * 0.04;
     renderer.render(scene, camera);
   }
-  function loop() {
+  function loop(now = performance.now()) {
     raf = 0;
-    if (!visible) return;
-    frame((performance.now() - t0) / 1000);
-    if (!reduced) raf = requestAnimationFrame(loop);
+    if (!visible || document.hidden) return;
+    if (now - last >= minDt) { last = now; frame((now - t0) / 1000); }
+    if (!still) raf = requestAnimationFrame(loop);
   }
   loop();
   return { root };

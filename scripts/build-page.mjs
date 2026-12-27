@@ -28,6 +28,8 @@ const head = (title, desc, path = "/") => `<!doctype html>
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${P.site}/og.png">
+<link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -41,7 +43,7 @@ const head = (title, desc, path = "/") => `<!doctype html>
 </head>`;
 
 const header = `<header class="hdr">
-  <a class="logo" href="#top" aria-label="${esc(P.name)}, back to top"><span>${P.brand}—</span><span>©${P.year}</span></a>
+  <a class="logo" href="#top"><span>${P.brand}—</span><span>©${P.year}</span></a>
   <nav class="hnav" aria-label="Contact">
     <a href="mailto:${P.email}" class="hlink">${ring}<span>${esc(P.email.toUpperCase())}</span></a>
     <a href="${P.cv}" class="hlink two" download><span>DOWNLOAD<br>CV</span></a>
@@ -51,7 +53,7 @@ const header = `<header class="hdr">
 </header>`;
 
 const heroSec = `<section class="hero" id="top">
-  <div class="hero-stage" aria-hidden="true"><canvas class="hero-canvas"></canvas></div>
+  <div class="hero-stage" aria-hidden="true"><picture class="hero-poster"><source media="(max-width: 809px)" srcset="/media/hero-poster-m.webp"><img src="/media/hero-poster.webp" alt="" width="475" height="692" fetchpriority="high"></picture><canvas class="hero-canvas"></canvas></div>
   <h1 class="hero-title"><span class="sr">${esc(P.name)}: </span>${C.hero.lines.map((l) => `<span class="hl"><span class="hl-i">${esc(l)}</span></span>`).join("")}</h1>
   <p class="sr">${esc(C.hero.intro)}</p>
   <div class="partners">

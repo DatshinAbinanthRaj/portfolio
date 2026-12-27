@@ -174,12 +174,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .ecard p { font: 400 14px/18.9px var(--mono); color: #cfcfcf; }
 
 /* ---------- selected work */
-.work { background: #000; padding-bottom: 189px; }
+.work { background: #000; padding-bottom: 173px; }
 .work-head { text-align: center; padding-top: 57px; }
 .work-head .h64 { margin-bottom: 36px; }
 .work-head .b16 { max-width: 500px; margin: 0 auto; }
 .hair { height: 1px; width: 620px; max-width: 80%; margin: 38px auto 0; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.18), rgba(255,255,255,0)); }
-.app { max-width: 1614px; margin: 109px auto 0; padding: 0 var(--pad); display: grid; grid-template-columns: 264px 1fr; grid-template-areas: "side card" "side img"; column-gap: 7px; }
+.app { max-width: 1614px; margin: 109px var(--pad) 0; padding: 7px; border: 1px solid #1f1f1f; border-radius: 10px; display: grid; grid-template-columns: 264px 1fr; grid-template-areas: "side card" "side img"; column-gap: 7px; }
 .app-side, .app-card, .app-img { border: 1px solid #222; border-radius: 8px; }
 .app-side { grid-area: side; background: #0e0e0e; padding: 38px 22px; }
 .app-top { display: flex; justify-content: space-between; align-items: center; font-size: 20px; letter-spacing: -.02em; color: var(--off); margin-bottom: 30px; padding: 0 2px; }
@@ -208,7 +208,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .app-img { grid-area: img; position: relative; background: #000; padding: 34px 0 40px; border-top: 0; border-radius: 0 0 8px 8px; }
 .app-img::before { content: ""; position: absolute; left: 50%; top: 10px; width: 760px; max-width: 100%; height: calc(100% - 20px); transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 50%, rgba(140,22,8,.45), rgba(0,0,0,0) 72%); pointer-events: none; }
 .app-img-in { position: relative; width: 600px; max-width: calc(100% - 40px); margin: 0 auto; aspect-ratio: 600 / 461; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,190,150,.28); box-shadow: 0 0 40px rgba(170,30,10,.35); background: #050505; }
-.app-img-in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .7s var(--ease), transform 1.2s var(--ease); }
+.app-img-in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.78) saturate(.8); opacity: 0; transform: scale(1.04); transition: opacity .7s var(--ease), transform 1.2s var(--ease); }
 .app-img-in img.on { opacity: 1; transform: none; }
 .app-img-in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.55)); }
 
@@ -237,13 +237,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- story */
 .story { position: relative; background: #000; padding-top: 28px; }
 .story-glow { height: 120px; margin-bottom: -40px; background: radial-gradient(60% 100% at 50% 100%, rgba(110,16,6,.3), rgba(0,0,0,0) 70%); }
-.story-panel { position: relative; border-radius: 80px 80px 0 0; overflow: hidden; padding: 30px 0 466px; background: #050505; }
+.story-panel { position: relative; border-radius: 80px 80px 0 0; overflow: hidden; padding: 30px 0 368px; background: #050505; }
 .story-bg { position: absolute; inset: 0; }
 .story-bg img { width: 100%; height: 118%; object-fit: cover; object-position: 50% 40%; transform: translateY(var(--y, 0)); filter: saturate(.95) brightness(.9) contrast(1.06); }
 .story-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.1) 30%, rgba(0,0,0,.25) 70%, #000 100%); }
 .story-panel > .wrapw { position: relative; }
 .story-title { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; margin: 36px auto 0; font-size: 64px; line-height: 64px; letter-spacing: -1px; color: var(--g233); }
-.story-card { position: relative; width: 560px; max-width: calc(100% - 32px); margin: -22px auto 0; padding: 22px 16px 26px; border-radius: 40px; overflow: hidden; background: rgba(255,255,255,.04); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+.story-card { position: relative; width: 560px; max-width: calc(100% - 32px); margin: 30px auto 0; padding: 40px 30px 30px; border-radius: 40px; overflow: hidden; background: rgba(255,255,255,.04); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
 .story-light { position: absolute; width: 340px; height: 340px; left: 30%; top: 12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,150,.38), rgba(255,170,90,.12) 55%, rgba(255,150,80,0)); filter: blur(10px); pointer-events: none; animation: light 16s ease-in-out infinite alternate; }
 @keyframes light { 0% { transform: translate(-40%, -10%); } 50% { transform: translate(20%, 60%); } 100% { transform: translate(-10%, 140%); } }
 .story-card p { position: relative; font-size: 16px; line-height: 24px; color: #fff; margin-bottom: 21px; }
@@ -292,7 +292,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .exp-left .b16 { max-width: 400px; }
   .exp-list { padding: 879px 0 949px calc(69.55vw - 440px); }
   .exp-list li { font-size: 48px; line-height: 62.4px; }
-  .sign a { font-size: 50px; line-height: 50px; }
+  .sign a { height: 115px; font-size: 50px; line-height: 50px; }
+  .faq-panel { padding-bottom: 55px; }
 }
 
 /* ================= tablet 810-1025.98 ================= */
@@ -334,11 +335,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .prof-left .b16 { margin-bottom: 20px; }
   .prof-frame { justify-self: stretch; margin: 0; width: 100%; height: auto; aspect-ratio: 865 / 620; padding: 32px; }
   .prof-screen img { object-position: 50% 8%; }
-  .work { padding-bottom: 120px; }
+  .work { padding-bottom: 106px; }
   .work-head { padding-top: 89px; }
   .h64 { font-size: 42px; line-height: 42px; letter-spacing: -2px; }
   .work-head .b16 { max-width: none; padding: 0 16px; }
-  .app { grid-template-columns: 1fr; grid-template-areas: "img" "side" "card"; margin-top: 35px; }
+  .app { grid-template-columns: 1fr; grid-template-areas: "img" "side" "card"; margin: 35px 0 0; padding: 0 var(--pad); border: 0; border-radius: 0; row-gap: 7px; }
   .app-img-in { aspect-ratio: 845 / 220; }
   .app-side { padding: 22px 0; }
   .app-side .app-top { display: none; }
@@ -362,7 +363,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .rules-list li { font-size: 20px; line-height: 24px; letter-spacing: -1px; }
   .rules-list li > span:first-child { width: 56px; }
   .rcard img { width: 91px; height: 128px; }
-  .story-panel { border-radius: 40px 40px 0 0; padding-bottom: 373px; }
+  .story-panel { border-radius: 40px 40px 0 0; padding-bottom: 275px; }
   .story-title { font-size: 42px; line-height: 42px; margin: 30px auto 0; }
   .story-card { width: 560px; }
   .faq-panel { border-radius: 40px 40px 0 0; padding-bottom: 0; }
@@ -412,7 +413,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .era-title { font-size: 65px; line-height: 52px; letter-spacing: -.74px; }
   .ecard { width: min(320px, calc(100vw - 48px)); height: auto; min-height: 290px; padding: 22px 24px; }
   .ecard p { margin-top: 40px; font-size: 12px; line-height: 15.5px; }
-  .work { padding-bottom: 108px; }
+  .work { padding-bottom: 94px; }
   .app { padding: 0 16px; margin-top: 78px; }
   .tabs { width: auto; max-width: none; margin: 0 14px; }
   .app-img-in { aspect-ratio: 16 / 9; }
@@ -421,7 +422,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .pane-top h3 { font-size: 26px; line-height: 30px; }
   .rcard figcaption { width: 90px; }
   .rules-glow { height: 214px; }
-  .story-panel { padding-bottom: 435px; }
+  .story-panel { padding-bottom: 365px; }
   .story-title { font-size: 42px; line-height: 42px; padding: 0 16px; }
   .story-card { max-width: calc(100% - 32px); border-radius: 26px; }
   .faq-grid { width: auto; margin: 88px 24px 0; gap: 80px; }

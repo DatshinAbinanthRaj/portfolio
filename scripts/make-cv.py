@@ -63,7 +63,7 @@ R("Tata Projects · Senior Engineer, Rebar Detailing", "2019 – 2020")
 R("CAD-Eploy Engineering · Associate CAD Technician", "2018 – 2019")
 R("C-Tech RC Design · Junior Structural Draftsman", "2015 – 2018")
 S("Selected projects")
-B(["<b>StructReview AI</b> (prototype in testing, private): reconciles rebar callouts on RC drawing PDFs with bar bending schedules using deterministic rules and evidence for human review.",
+B(["<b>PulseTrace</b> (public): rPPG-based deepfake screening aid with a human-review band; 42 automated tests, tested on synthetic clips only.",
    "<b>RebarQA</b> (public): rule-based bar bending schedule validation with a human review queue and decision history.",
    "<b>AI Evaluation Toolkit</b> (public): twelve tested Python tools for evidence, numeric, agreement and regression checks.",
    "<b>Human Data Intelligence</b> (public): annotation quality dashboard, operations KPIs and agreement analysis on simulated data.",

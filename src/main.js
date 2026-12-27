@@ -3,6 +3,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { space, terrain } from "./fx.js";
+import { initMenu } from "./nav.js";
+initMenu();
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -138,8 +140,8 @@ async function below() {
   if (erasEl) {
     const sp = space($(".space"), reduced);
     const vh = () => innerHeight, vw = () => innerWidth;
-    const layoutB = mobile ? [[0.5, -2], [0.5, 2], [0.5, -3]] : [[0.36, -1.5], [0.5, -4], [0.62, -9]];
-    const layoutA = mobile ? [[0.5, 2], [0.5, -2], [0.5, 2]] : [[0.4, -1], [0.7, 1.5], [0.3, 2]];
+    const layoutB = mobile ? [[0.5, -2], [0.5, 2], [0.5, -3], [0.5, 1.5]] : [[0.3, -1.5], [0.5, -4], [0.68, -7], [0.42, 3]];
+    const layoutA = mobile ? [[0.5, 2], [0.5, -2], [0.5, 2], [0.5, -1.5]] : [[0.38, -1], [0.7, 1.5], [0.3, 2], [0.6, -2.5]];
     const cardsB = $$(".cards-b .ecard"), cardsA = $$(".cards-a .ecard");
     const place = (cards, layout) => cards.forEach((c, i) => gsap.set(c, { left: () => vw() * layout[i][0] - c.offsetWidth / 2, top: 0, rotation: layout[i][1], y: () => vh() * 1.1 }));
     place(cardsB, layoutB); place(cardsA, layoutA);
@@ -206,19 +208,20 @@ function initRuleCards() {
   if (!list || !layer) return;
   const rows = $$("li", list);
   let loaded = false;
-  const preload = () => { if (loaded) return; loaded = true; rows.forEach((li) => { const im = new Image(); im.decoding = "async"; im.src = li.dataset.img; }); };
+  const preload = () => { if (loaded) return; loaded = true; rows.forEach((li) => { if (!li.dataset.img) return; const im = new Image(); im.decoding = "async"; im.src = li.dataset.img; }); };
   new IntersectionObserver(([e]) => e.isIntersecting && preload(), { rootMargin: "1200px 0px" }).observe(list);
 
   let current = null, target = { x: 0, y: 0 }, pos = { x: 0, y: 0 }, raf = 0, activeRow = null, hideTimer = 0;
   const make = (li) => {
     const f = document.createElement("figure");
     f.className = "rcard";
-    f.innerHTML = `<img src="${li.dataset.img}" alt="" width="104" height="146" decoding="async"><figcaption><b>${li.dataset.t}</b>// ${li.dataset.by}</figcaption>`;
-    f.dataset.r = (Math.random() * 22 - 11).toFixed(1);
+    const pic = li.dataset.img ? `<img src="${li.dataset.img}" alt="" width="168" height="210" decoding="async">` : `<span class="rc-mono">${li.dataset.i}</span>`;
+    f.innerHTML = `${pic}<figcaption><b>${li.dataset.p}</b>${li.dataset.r}<em>// INSPIRED BY</em></figcaption>`;
+    f.dataset.r = (Math.random() * 12 - 6).toFixed(1);
     layer.appendChild(f);
     return f;
   };
-  const place = (f, x, y) => { f.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${f.dataset.r}deg)`; };
+  const place = (f, x, y) => { const tilt = Math.max(-9, Math.min(9, (target.x - pos.x) * 0.12)); f.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${(+f.dataset.r + tilt).toFixed(2)}deg)`; };
   const retire = (f) => { if (!f) return; gsap.to(f, { opacity: 0, scale: 0.85, duration: 0.45, ease: "power2.out", onComplete: () => f.remove() }); };
   const tick = () => {
     raf = 0;
@@ -246,24 +249,28 @@ function initRuleCards() {
     list.addEventListener("pointermove", (e) => {
       last = { x: e.clientX, y: e.clientY };
       const li = e.target.closest("li");
-      if (li) show(li, e.clientX + 18, e.clientY - 120);
+      if (li) show(li, e.clientX + 22, e.clientY - 150);
     });
     list.addEventListener("pointerleave", () => { last = null; hide(); });
     // scrolling under a still pointer: follow whichever row is now beneath it
     addEventListener("scroll", () => {
       if (!last || !current) return;
       const el = document.elementFromPoint(last.x, last.y), li = el && el.closest(".rules-list li");
-      li ? show(li, last.x + 18, last.y - 120) : hide();
+      li ? show(li, last.x + 22, last.y - 150) : hide();
     }, { passive: true });
   } else {
     rows.forEach((li) => li.addEventListener("click", () => {
       const r = li.getBoundingClientRect();
-      show(li, Math.min(innerWidth - 240, r.left + r.width * 0.45), r.top - 150, true);
-      clearTimeout(hideTimer); hideTimer = setTimeout(hide, 2600);
+      if (activeRow === li && current) { hide(); return; }
+      show(li, Math.min(innerWidth - 180, Math.max(10, r.left + r.width * 0.45)), Math.max(10, r.top - 250), true);
+      clearTimeout(hideTimer); hideTimer = setTimeout(hide, 4000);
     }));
     addEventListener("scroll", () => current && hide(), { passive: true });
   }
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && current) hide(); });
+  if (!finePointer) document.addEventListener("click", (e) => { if (current && !e.target.closest(".rules-list li")) hide(); });
   rows.forEach((li) => {
+    li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const r = li.getBoundingClientRect(); show(li, Math.min(innerWidth - 240, r.left + Math.min(r.width, 900) * 0.6), r.top - 120, true); } });
     li.addEventListener("focus", () => { if (li.matches(":focus-visible")) { const r = li.getBoundingClientRect(); show(li, Math.min(innerWidth - 240, r.left + Math.min(r.width, 900) * 0.6), r.top - 120, true); } });
     li.addEventListener("blur", () => setTimeout(() => { if (!list.contains(document.activeElement)) hide(); }, 0));
   });

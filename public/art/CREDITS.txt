@@ -1,24 +1,5 @@
-frame.webp: David with the Head of Goliath // Caravaggio, 1610 — Wikimedia Commons, File:David with the Head of Goliath-Caravaggio (1610).jpg (public domain)
-sprint-1.webp: The Calling of Saint Matthew // Caravaggio, 1600 — Wikimedia Commons, File:Caravaggio, Michelangelo Merisi da - The Calling of Saint Matthew - 1599-1600 (hi res).jpg (public domain)
-sprint-2.webp: Saint Jerome Writing // Caravaggio, 1606 — Wikimedia Commons, File:Saint Jerome Writing-Caravaggio (1605-6).jpg (public domain)
-sprint-3.webp: Pollice Verso // Jean-Léon Gérôme, 1872 — Wikimedia Commons, File:Jean-Leon Gerome Pollice Verso.jpg (public domain)
-sprint-4.webp: The Cardsharps // Caravaggio, 1594 — Wikimedia Commons, File:Caravaggio (Michelangelo Merisi) - The Cardsharps - Google Art Project.jpg (public domain)
-story.webp: Battle of Chesma at Night // Ivan Aivazovsky, 1848 — Wikimedia Commons, File:Ivan Constantinovich Aivazovsky - Battle of Çesme at Night.JPG (public domain)
-avatar.webp: Self-Portrait // Rembrandt, 1659 — Wikimedia Commons, File:Rembrandt van Rijn - Self-Portrait - Google Art Project.jpg (public domain)
-rule-01.webp: Research laboratory // Jack Delano, FSA/OWI — Wikimedia Commons, File:Laboratory worker at the research laboratory at the C & NW RR 1a34613v.jpg (public domain)
-rule-02.webp: Metallurgical laboratory // Marjory Collins, FSA/OWI — Wikimedia Commons, File:The metallurgical laboratory of Republic Steel entirely manned by women. 8d18005v.jpg (public domain)
-rule-03.webp: Final-line inspector // Marjory Collins, FSA/OWI — Wikimedia Commons, File:Inspector on the final assembly line of Bell Airacobras 8d18340v.jpg (public domain)
-rule-04.webp: Drafting class // Marjory Collins, FSA/OWI — Wikimedia Commons, File:Drafting class at the Armstrong Technical High School8d20247v.jpg (public domain)
-rule-05.webp: Gauge inspectors // Marjory Collins, FSA/OWI — Wikimedia Commons, File:Gauge inspectors at the Animal Trap Company. 8d23621v.jpg (public domain)
-rule-06.webp: Testing twist drills // Ann Rosener, FSA/OWI — Wikimedia Commons, File:Testing small diameter, high-speed twist drills 8b07335v.jpg (public domain)
-rule-07.webp: Aircraft workers // David Bransby, FSA/OWI — Wikimedia Commons, File:Women aircraft workers. 8b02918v.jpg (public domain)
-rule-08.webp: Gear inspection // Ann Rosener, FSA/OWI — Wikimedia Commons, File:Hundreds of gears pass through the expert hands 8e11113v.jpg (public domain)
-rule-09.webp: Office records // Marjory Collins, FSA/OWI — Wikimedia Commons, File:A secretary in the United States Office of Emergency Management8d14063v.jpg (public domain)
-rule-10.webp: Laboratory testing // Howard R. Hollem, FSA/OWI — Wikimedia Commons, File:Transfusion donor bottles, Baxter Lab., Glenview, Ill.1a34971v.jpg (public domain)
-rule-11.webp: Reconditioning spark plugs // Ann Rosener, FSA/OWI — Wikimedia Commons, File:African American woman during World War II reconditioning used spark plugs for reuse in testing airplane motors 8e11107v (cropped).jpg (public domain)
-rule-12.webp: Parts inspector // Ann Rosener, FSA/OWI — Wikimedia Commons, File:She used to be a librarian, now she inspects aircraft parts 8e11109v.jpg (public domain)
-rule-13.webp: Upgrading class // Marjory Collins, FSA/OWI — Wikimedia Commons, File:An upgrading class for employees. 8d18373v.jpg (public domain)
-rule-14.webp: Machinist // Alfred T. Palmer, FSA/OWI — Wikimedia Commons, File:Woman machinist, Douglas Aircraft Company 1a35355v.jpg (public domain)
-rule-15.webp: Library of Congress // Marjory Collins, FSA/OWI — Wikimedia Commons, File:Students in the hallway of the Library of Congress8d23160v.jpg (public domain)
-rule-16.webp: Students // Marjory Collins, FSA/OWI — Wikimedia Commons, File:Students in the patio of the Pan-American Union8d23162v.jpg (public domain)
-rule-17.webp: Motor-parts inspection // Ann Rosener, FSA/OWI — Wikimedia Commons, File:It there's the slightest flaw in any of these airplane motor parts 8b07356v.jpg (public domain)
+Paintings used on datshinabinanth.com (public domain, via Wikimedia Commons):
+- frame.webp: David with the Head of Goliath, Caravaggio, 1610
+- story.webp: Battle of Chesma at Night, Ivan Aivazovsky, 1848
+Project visuals in /work are screenshots or terminal output of Datshin's own projects, or original title graphics.
+Certificate copies in /certs are Datshin's own certificates with signatures and private QR codes blurred.

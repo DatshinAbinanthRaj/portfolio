@@ -192,10 +192,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tab:hover { color: #9a9a9a; }
 .app-card { grid-area: card; position: relative; background: #000; padding: 79px 60px 40px; border-bottom: 0; border-radius: 8px 8px 0 0; }
 .corner { position: absolute; width: 12px; height: 12px; border: 0 solid var(--red); }
-.corner.tl { left: calc(50% - 386px); top: 72px; border-left-width: 1px; border-top-width: 1px; }
-.corner.tr { right: calc(50% - 386px); top: 72px; border-right-width: 1px; border-top-width: 1px; }
-.corner.bl { left: calc(50% - 386px); bottom: 26px; border-left-width: 1px; border-bottom-width: 1px; }
-.corner.br { right: calc(50% - 386px); bottom: 26px; border-right-width: 1px; border-bottom-width: 1px; }
+.corner.tl { left: max(14px, calc(50% - 386px)); top: 72px; border-left-width: 1px; border-top-width: 1px; }
+.corner.tr { right: max(14px, calc(50% - 386px)); top: 72px; border-right-width: 1px; border-top-width: 1px; }
+.corner.bl { left: max(14px, calc(50% - 386px)); bottom: 26px; border-left-width: 1px; border-bottom-width: 1px; }
+.corner.br { right: max(14px, calc(50% - 386px)); bottom: 26px; border-right-width: 1px; border-bottom-width: 1px; }
 .pane-in { background: #141414; border: 1px solid #222; border-radius: 10.36px; padding: 32px; max-width: 735px; margin: 0 auto; }
 .pane-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
 .pane-top h3 { font-size: 32px; line-height: 38.4px; letter-spacing: -.03em; color: var(--g233); }
@@ -290,7 +290,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .about-pin { height: 1819px; }
   .exp-grid { grid-template-columns: 400px 1fr; margin-top: 196px; }
   .exp-left .b16 { max-width: 400px; }
-  .exp-list { padding: 879px 0 949px calc(69.55vw - 440px); }
+  .exp-list { padding: 879px 0 949px min(calc(69.55vw - 440px), calc(100vw - 853px)); }
+  .profile { padding-bottom: 188px; }
+  .prof-frame { margin-right: calc(70px - var(--pad)); width: min(706px, calc(100vw - 619px)); height: auto; aspect-ratio: 706 / 818; }
   .exp-list li { font-size: 48px; line-height: 62.4px; }
   .sign a { height: 115px; font-size: 50px; line-height: 50px; }
   .faq-panel { padding-bottom: 55px; }

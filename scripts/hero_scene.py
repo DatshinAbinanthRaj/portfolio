@@ -176,13 +176,13 @@ def bee(name, size):
         wm.materials.append(M_WING); wings.append((w, s))
     return root, wings
 
-BEES = [bee("bee1", 1.65), bee("bee2", 1.4), bee("bee3", 1.2)]
+BEES = [bee("bee1", 1.25), bee("bee2", 1.05), bee("bee3", 0.95)]
 
 def pose_bees(t):
     # (centre, amplitude, phase, direction): loose figure-of-eight loops in the upper half, clear of the headline
-    paths = [((-1.0, -1.2, 0.55), (0.35, 0.25, 0.18), 0.00, 1),
-             ((1.35, -1.0, 0.70), (0.25, 0.25, 0.15), 0.33, -1),
-             ((0.10, -1.6, 0.05), (0.50, 0.20, 0.12), 0.66, 1)]
+    paths = [((-0.62, -1.0, 0.28), (0.22, 0.20, 0.12), 0.00, 1),
+             ((0.95, -0.9, 0.25), (0.22, 0.20, 0.15), 0.33, -1),
+             ((0.10, -1.4, -0.25), (0.45, 0.20, 0.10), 0.66, 1)]
     for (ob, wings), (c, a, ph, d) in zip(BEES, paths):
         th = TAU * (t + ph) * d
         x, y, z = c[0] + a[0] * math.sin(th), c[1] + a[1] * math.cos(th), c[2] + a[2] * math.sin(2 * th)

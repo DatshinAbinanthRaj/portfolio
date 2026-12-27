@@ -251,14 +251,14 @@ function initRuleCards() {
     list.addEventListener("pointermove", (e) => {
       last = { x: e.clientX, y: e.clientY };
       const li = e.target.closest("li");
-      if (li) show(li, e.clientX + 20, e.clientY - 160);
+      if (li) show(li, e.clientX + 24, e.clientY - 176);
     });
     list.addEventListener("pointerleave", () => { last = null; hide(); });
     // scrolling under a still pointer: follow whichever row is now beneath it
     addEventListener("scroll", () => {
       if (!last || !current) return;
       const el = document.elementFromPoint(last.x, last.y), li = el && el.closest(".rules-list li");
-      li ? show(li, last.x + 20, last.y - 160) : hide();
+      li ? show(li, last.x + 24, last.y - 176) : hide();
     }, { passive: true });
   } else {
     rows.forEach((li) => li.addEventListener("click", () => {

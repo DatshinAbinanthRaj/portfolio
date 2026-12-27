@@ -29,8 +29,9 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Shiv_Nadar,_Founder,_HCL_and_Chairman,_HCL_Technologies,_with_Sir_Richard_Stagg,_British_High_Commissioner_to_India_12_October_2009.jpg",
-  "modifications": "Converted to WebP by the supplier; on this site cropped to the card with object-fit and shown in black and white with a CSS filter.",
-  "focus": "50% 22%"
+  "modifications": "Converted to WebP by the supplier; on this site cropped and enlarged to fit the card and shown in black and white with CSS.",
+  "focus": "55% 25%",
+  "zoom": 1.15
  },
  {
   "rule": "005",
@@ -84,8 +85,9 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Tim_Cook_(2017,_cropped).jpg",
-  "modifications": "Converted to WebP by the supplier; on this site cropped to the card with object-fit and shown in black and white with a CSS filter.",
-  "focus": "50% 22%"
+  "modifications": "Converted to WebP by the supplier; on this site cropped and enlarged to fit the card and shown in black and white with CSS.",
+  "focus": "58% 22%",
+  "zoom": 1.7
  },
  {
   "rule": "010",
@@ -106,8 +108,9 @@
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
   "source": "https://commons.wikimedia.org/wiki/File:SachinTendulkar.jpg",
-  "modifications": "Converted to WebP by the supplier; on this site cropped to the card with object-fit and shown in black and white with a CSS filter.",
-  "focus": "50% 22%"
+  "modifications": "Converted to WebP by the supplier; on this site cropped and enlarged to fit the card and shown in black and white with CSS.",
+  "focus": "50% 18%",
+  "zoom": 1.5
  },
  {
   "rule": "012",
@@ -117,8 +120,9 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Adityaram-producer.jpg",
-  "modifications": "Converted to WebP by the supplier; on this site cropped to the card with object-fit and shown in black and white with a CSS filter.",
-  "focus": "50% 22%"
+  "modifications": "Converted to WebP by the supplier; on this site cropped and enlarged to fit the card and shown in black and white with CSS.",
+  "focus": "56% 30%",
+  "zoom": 1.5
  },
  {
   "rule": "013",
@@ -172,7 +176,8 @@
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Sachin_Tendulkar_at_Anushka-Virat_Mumbai_reception.jpg",
-  "modifications": "Converted to WebP by the supplier; on this site cropped to the card with object-fit and shown in black and white with a CSS filter.",
-  "focus": "50% 22%"
+  "modifications": "Converted to WebP by the supplier; on this site cropped and enlarged to fit the card and shown in black and white with CSS.",
+  "focus": "50% 20%",
+  "zoom": 1.4
  }
 ]

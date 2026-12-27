@@ -609,3 +609,6 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 @media (max-width: 809px) { .cred-list li { grid-template-columns: 1fr; } }
 .cc-meta, .cc-note, .ccount, .ch-fine, .sg-note, .tab-legend, .pane-meta, .pane-priv { color: #9a9a9a; }
 @media (max-width: 809px) { .foot-row a { padding: 6px 0; } }
+.rc-ph { display: block; width: 168px; height: 210px; border-radius: 6px; overflow: hidden; background: #111; }
+.rc-ph img { display: block; width: 100%; height: 100%; border-radius: 0; }
+@media (max-width: 1025.98px) { .rc-ph { width: 138px; height: 168px; } }

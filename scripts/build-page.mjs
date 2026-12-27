@@ -187,7 +187,7 @@ const rulesSec = `<section class="rules">
     const n = String(i + 1).padStart(2, "0");
     const img = existsSync(`public/people/rule-${n}.webp`) ? `/people/rule-${n}.webp` : "";
     const pc = peopleAll.find((c) => c.file === `rule-${n}.webp`);
-    return `<li tabindex="0" aria-describedby="rp-${n}"${img ? ` data-img="${img}" data-pos="${esc((pc && pc.focus) || "50% 22%")}"` : ""} data-p="${esc(r.p.toUpperCase())}" data-r="${esc(r.r.toUpperCase())}" data-i="${esc(initials(r.p))}"><span>${String(i + 1).padStart(3, "0")}.</span><span>${esc(r.t)}</span><span class="sr" id="rp-${n}">Inspired by ${esc(r.p)}, ${esc(r.r)}.</span></li>`;
+    return `<li tabindex="0" aria-describedby="rp-${n}"${img ? ` data-img="${img}" data-pos="${esc((pc && pc.focus) || "50% 22%")}" data-zoom="${(pc && pc.zoom) || 1}"` : ""} data-p="${esc(r.p.toUpperCase())}" data-r="${esc(r.r.toUpperCase())}" data-i="${esc(initials(r.p))}"><span>${String(i + 1).padStart(3, "0")}.</span><span>${esc(r.t)}</span><span class="sr" id="rp-${n}">Inspired by ${esc(r.p)}, ${esc(r.r)}.</span></li>`;
   }).join("")}</ol></div>
   <div class="rcards" aria-hidden="true"></div>
 </section>`;

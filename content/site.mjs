@@ -32,18 +32,21 @@ export const workedWith = {
 
 export const about = {
   tag: "About",
-  lead: "Datshin",
+  lead: "I",
   text:
-    "has spent more than a decade with structural drawings, reinforcement details and engineering documentation. Today I bring that same attention to detail to AI evaluation, quality assurance and engineering technology.",
+    "bring over a decade of BIM/CAD Engineering experience into the world of artificial intelligence. Today, I work at the intersection of engineering, AI evaluation and digital technology, combining technical precision with human judgment to build more reliable, practical and intelligent systems.",
   button: { label: "See my work", href: "#work" },
 };
 
 export const expertise = {
   index: "02",
   label: "Expertise",
-  title: "I check, detail and build where engineering meets AI.",
-  body:
-    "AI response evaluation, reasoning review and human feedback. Structural drafting, reinforcement detailing and bar bending schedules to BS 8666, DIN and Eurocode practice. BIM workflows and model coordination. Drawing verification and structured QA. Leading a detailing team of eight and training drafters. And a growing set of small, tested tools that put AI to work on engineering problems.",
+  titleLines: ["Engineering precision.", "AI intelligence."],
+  body: [
+    "I work at the intersection of structural engineering, artificial intelligence and digital technology.",
+    "My expertise spans AI evaluation, reasoning assessment, human feedback, structural drafting, reinforcement detailing, BIM coordination and engineering quality assurance.",
+    "With over a decade of engineering experience, team leadership and hands-on AI evaluation, I focus on building practical solutions to complex, real-world problems.",
+  ],
   button: { label: "View LinkedIn", href: "https://www.linkedin.com/in/datshin-abinanth-raj-n-h-a09144176/" },
   list: ["AI Evaluation", "Human Data", "Structural CAD", "Rebar Detailing", "BIM", "Quality Assurance", "Team Leadership", "Engineering AI"],
 };
@@ -51,15 +54,15 @@ export const expertise = {
 export const howIWork = {
   index: "03",
   label: "How I work",
-  titleA: "Years of engineering.",
-  titleB: "A different way of thinking.",
+  titleA: "A decade of engineering.",
+  titleB: "A mindset built for what's next.",
   aside: "(My process is as easy as 1… 2… 3…)",
   avatar: "/media/avatar-datshin.webp",
   avatarAlt: "Datshin Abinanth Raj, black-and-white portrait",
   items: [
-    { n: "01.", title: "Understand the problem.", text: "Before reviewing a drawing or evaluating an AI response, I establish what the task requires, which evidence matters and what a correct outcome should look like." },
-    { n: "02.", title: "Challenge the assumptions.", text: "I check calculations, reasoning, consistency and supporting evidence. When something appears correct, I look for the conditions under which it could fail." },
-    { n: "03.", title: "Make quality repeatable.", text: "I turn individual findings into clearer standards, better evaluation criteria and practical workflows that help teams make consistent decisions." },
+    { n: "01.", title: "Understand the problem.", text: "Every great solution starts with understanding the problem. Whether reviewing an engineering drawing or evaluating an AI response, I establish the requirements, examine the evidence and define what success looks like before taking action." },
+    { n: "02.", title: "Challenge assumptions.", text: "I look beyond the obvious answer. I challenge assumptions, verify calculations, examine reasoning and test edge cases to identify weaknesses before they become real-world problems." },
+    { n: "03.", title: "Make quality repeatable.", text: "Quality should never depend on chance. I turn individual findings into clear standards, structured evaluation criteria and practical workflows that help teams deliver consistent, reliable results." },
   ],
 };
 
@@ -67,11 +70,11 @@ export const profile = {
   index: "04",
   label: "Profile",
   titleA: "Engineer by training.",
-  titleB: "Evaluator by choice.",
+  titleB: "Builder by mindset.",
   paras: [
     "For more than a decade, my work revolved around details most people would never notice. A misplaced dimension, a missing reinforcement bar or a drawing that didn't agree with the schedule.",
-    "Today, I bring that same instinct to artificial intelligence. I evaluate how models reason, where they fail and what makes their answers trustworthy.",
-    "Based in Helsinki, I'm exploring the intersection of engineering, human judgement and intelligent systems. I'm particularly interested in building tools that make complex work easier to review, verify and improve.",
+    "Today, I bring that same precision to artificial intelligence, evaluating model reasoning, identifying weaknesses and improving the reliability of intelligent systems.",
+    "Based in Helsinki, I work at the intersection of engineering, human judgment and AI. My ambition is to turn complex challenges into practical, reliable technology that creates meaningful real-world impact.",
   ],
   button: { label: "Say hello", href: "mailto:abinanth28@gmail.com" },
   image: "/art/frame.webp",
@@ -235,13 +238,13 @@ export const story = {
   title: "Good work begins with better questions.",
   titleLines: ["Good work begins", "with better questions."],
   paras: [
-    "On a reinforced concrete project, every bar on the drawing has to appear in the bar bending schedule with the same mark, diameter, shape and length.",
-    "The drawing is made by one person, the schedule often by another, and the site only sees what reaches it. One mismatch can mean a bar cut, bent and delivered wrong before anyone notices.",
-    "For more than ten years my job was to stop that from happening: read the drawing, read the schedule, and check that both tell the same story.",
-    "Today I bring the same discipline to AI. A model's answer is the drawing; the evidence behind it is the schedule. My work is to check that they agree, flag where they don't, and leave a clear record for the person who decides.",
-    "It always comes down to the same few ingredients: the source, the evidence, a clear rubric and…",
+    "In structural engineering, even a small discrepancy can have significant consequences. A misplaced dimension, an incorrect reinforcement detail or a drawing that doesn't match its bar bending schedule can turn into an expensive mistake.",
+    "For over a decade, I learned to identify these problems before they reached the construction site. Precision wasn't optional. It was a responsibility.",
+    "Today, I bring that same discipline to artificial intelligence. I examine how models reason, verify their responses against supporting evidence and identify failures before they become real-world problems.",
+    "The technology may have changed, but my approach remains the same:",
   ],
-  button: { label: "Datshin", href: "#contact" },
+  closing: "Question assumptions. Verify the evidence. Never compromise on quality.",
+  signature: "Datshin",
   image: "/art/story.webp",
 };
 
@@ -250,11 +253,12 @@ export const faq = {
   label: "FAQ",
   titleA: "You've got questions.",
   titleB: "I've got answers.",
+  // `html` answers are trusted site copy (links to GitHub and the Certifications page).
   items: [
-    { q: "What roles am I open to?", a: "Full-time roles in AI evaluation, human data operations, AI operations or engineering technology. I'm based in Helsinki and open to opportunities anywhere in Finland: on-site, hybrid, remote or with relocation." },
-    { q: "Where am I based?", a: "Helsinki, Finland, since January 2026. I work in English, speak Tamil natively and I'm learning Finnish." },
-    { q: "What's my education?", a: "BBA in Business Information Technology at Haaga-Helia (in progress, spring 2027), an Undergraduate Certificate of Completion in Computer Science from Golden Gate University (30 US academic credits) and a Diploma in Civil Engineering (2015)." },
-    { q: "Can I see the code?", a: "Yes. My public projects, with their tests, are on GitHub. Venture code and anything under client agreements stay private." },
+    { q: "What opportunities am I open to?", a: "I'm interested in opportunities across AI evaluation, AI operations, human data operations, quality assurance, BIM, structural CAD and engineering technology. I'm open to on-site, hybrid and remote roles, including relocation anywhere in Finland." },
+    { q: "Where am I based?", a: "I'm based in Helsinki, Finland, and open to international opportunities. I work professionally in English, speak Tamil natively and am actively developing my Finnish language skills." },
+    { q: "What's my educational background?", html: '<ul class="faq-list"><li><a href="/certifications">BBA with an IT Specialisation</a>, Haaga-Helia University of Applied Sciences (expected spring 2027).</li><li><a href="/certifications">Undergraduate Certificate of Completion in Computer Science</a>, Golden Gate University, USA (2025, 30 US academic credits).</li><li><a href="/certifications">Diploma in Civil Engineering</a> (2015).</li></ul>' },
+    { q: "Can I explore your projects?", html: 'Absolutely. My public projects, technical implementations and available documentation can be explored on <a href="https://github.com/DatshinAbinanthRaj" target="_blank" rel="noopener">GitHub</a> and through this portfolio. Proprietary and client-confidential work remains private.' },
   ],
 };
 

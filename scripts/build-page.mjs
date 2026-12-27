@@ -95,8 +95,8 @@ const expertiseSec = `<section class="expertise" id="expertise">
     ${sechead(X.index, X.label.toUpperCase())}
     <div class="exp-grid">
       <div class="exp-left">
-        <h2 class="h40">${esc(X.title)}</h2>
-        <p class="b16">${esc(X.body)}</p>
+        <h2 class="h40">${X.titleLines.map((l) => `<span class="exp-l">${esc(l)}</span>`).join(" ")}</h2>
+        <div class="exp-body">${X.body.map((p) => `<p class="b16">${esc(p)}</p>`).join("")}</div>
         ${btn(X.button)}
       </div>
       <ul class="exp-list blurwords">${X.list.map((s) => `<li>${words(s)}</li>`).join("")}</ul>
@@ -196,10 +196,10 @@ const S = C.story;
 const storySec = `<section class="story">
   <div class="story-glow" aria-hidden="true"></div>
   <div class="story-panel">
-    <div class="story-bg" aria-hidden="true"><img src="${S.image}" alt="" width="1920" height="1200" loading="lazy"></div>
+    <div class="story-bg" aria-hidden="true"><img class="smoke-still" src="/media/smoke-still.webp" alt="" width="1600" height="1000" loading="lazy"><canvas class="smoke"></canvas><span class="smoke-veil"></span></div>
     <div class="wrapw">${sechead(S.index, "STORY")}</div>
     <h2 class="story-title">${S.titleLines.map((l) => `<span>${esc(l)}</span>`).join(" ")}</h2>
-    <div class="story-card"><span class="story-light" aria-hidden="true"></span>${S.paras.map((p) => `<p>${esc(p)}</p>`).join("")}<a class="sbtn" href="${S.button.href}">${esc(S.button.label.toUpperCase())}</a></div>
+    <div class="story-card"><span class="story-light" aria-hidden="true"></span>${S.paras.map((p) => `<p>${esc(p)}</p>`).join("")}<p class="story-close">${esc(S.closing)}</p><p class="story-sig"><span aria-hidden="true">—</span> ${esc(S.signature)}</p></div>
   </div>
 </section>`;
 
@@ -228,7 +228,7 @@ const faqSec = `<section class="faq" id="contact">
     <div class="wrapw">${sechead(F.index, F.label.toUpperCase(), "dark")}</div>
     <div class="wrap faq-grid">
       <h2 class="h64 faq-title"><span>${esc(F.titleA)}</span><span>${esc(F.titleB)}</span></h2>
-      <div class="faq-items">${F.items.map((it, i) => `<div class="faq-item"><span class="faq-n">${String(i + 1).padStart(3, "0")}</span><h3>${esc(it.q)}</h3><p>${esc(it.a)}</p></div>`).join("")}</div>
+      <div class="faq-items">${F.items.map((it, i) => `<div class="faq-item"><span class="faq-n">${String(i + 1).padStart(3, "0")}</span><h3>${esc(it.q)}</h3>${it.html ? (it.html.startsWith("<ul") ? it.html : `<p>${it.html}</p>`) : `<p>${esc(it.a)}</p>`}</div>`).join("")}</div>
     </div>
   </div>
   ${footBlock(true)}
@@ -287,7 +287,8 @@ ${header(false)}
   <section class="ch">
     <div class="wrapw">${sechead("01", "CERTIFICATIONS & BADGES", "", "02")}</div>
     <h1 class="ch-title"><span>Always learning.</span><span class="dim">Always building.</span></h1>
-    <p class="ch-intro">Engineering gave me a foundation in precision. Technology keeps giving me new questions to explore. These are some of the credentials and learning experiences behind my work.</p>
+    <p class="ch-intro">Engineering taught me precision. Artificial intelligence inspires me to keep exploring what's possible.</p>
+    <p class="ch-intro">My academic qualifications, certifications and continuous learning reflect my commitment to growth across engineering, AI, digital technology and professional development.</p>
     <p class="ch-fine">Course certificates are listed as such; none is a proctored professional exam. Copies are shown with signatures and private QR codes blurred. VERIFY opens the link printed on the certificate.</p>
   </section>
   <section class="cgrid-wrap" aria-labelledby="cred-h">
@@ -328,7 +329,7 @@ ${header(false)}
     <div class="wrapw">${sechead("01", "IMAGE CREDITS", "", "01")}</div>
     <h1 class="ch-title"><span>Image credits.</span></h1>
     <p class="ch-intro">Paintings are public domain, via Wikimedia Commons. They are cropped, resized and converted to WebP. Certificate copies are my own, with signatures and private QR codes blurred.</p>
-    <ul class="cred-list">${art.map((a) => { const [t, by] = a.caption.split(" // "); return `<li><b>${esc(t)}</b><span>${esc(by)}</span><span>Public domain</span><a href="${commons(a.title)}" target="_blank" rel="noopener">SOURCE ${arrow}</a></li>`; }).join("")}</ul>
+    <ul class="cred-list">${art.filter((a) => a.id !== "story").map((a) => { const [t, by] = a.caption.split(" // "); return `<li><b>${esc(t)}</b><span>${esc(by)}</span><span>Public domain</span><a href="${commons(a.title)}" target="_blank" rel="noopener">SOURCE ${arrow}</a></li>`; }).join("")}</ul>
     ${people.length ? `<h2 class="h48 cstack-h">Role-model photographs</h2><p class="ch-fine">${esc(C.rules.note)} Photos are shown in black and white and cropped; adaptations are shared under the same licence where it requires that.</p>
     <ul class="cred-list">${people.map((c) => `<li><b>${esc(c.rule)} · ${esc(c.person)}</b><span>${esc(c.credit)}</span><a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a><a href="${esc(c.source)}" target="_blank" rel="noopener">SOURCE ${arrow}</a>${c.modifications ? `<span>${esc(c.modifications)}</span>` : ""}</li>`).join("")}</ul>` : ""}
   </section>

@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { space, terrain } from "./fx.js";
 import { initMenu } from "./nav.js";
+import { initSmoke } from "./smoke.js";
 initMenu();
 
 gsap.registerPlugin(ScrollTrigger);
@@ -187,8 +188,8 @@ async function below() {
 
   await pause();
   // ---------- story
+  initSmoke(document.querySelector(".story-bg canvas.smoke"), { reduced });
   if (!reduced && $(".story")) {
-    gsap.fromTo(".story-bg img", { "--y": "-8%" }, { "--y": "0%", ease: "none", scrollTrigger: { trigger: ".story-panel", start: "top bottom", end: "bottom top", scrub: true } });
     gsap.from(".story-title > span", { opacity: 0, y: 40, duration: 1.4, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: ".story-title", start: "top 85%" } });
     gsap.from(".story-card", { opacity: 0, y: 80, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: ".story-card", start: "top 92%" } });
   }

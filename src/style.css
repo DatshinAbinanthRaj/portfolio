@@ -333,7 +333,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .prof-grid { grid-template-columns: 1fr; margin-top: 40px; gap: 46px; padding: 0 14px; }
   .prof-left .b16 { margin-bottom: 20px; }
   .prof-frame { justify-self: stretch; margin: 0; width: 100%; height: auto; aspect-ratio: 865 / 620; padding: 32px; }
-  .prof-screen img { object-position: 50% 42%; }
+  .prof-screen img { object-position: 50% 64%; }
   .work { padding-bottom: 106px; }
   .work-head { padding-top: 89px; }
   .h64 { font-size: 42px; line-height: 42px; letter-spacing: -2px; }
@@ -446,6 +446,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .menu-btn[aria-expanded="true"] i:first-of-type { transform: translateY(3px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] i:last-of-type { transform: translateY(-3px) rotate(-45deg); }
 .mmenu { position: fixed; inset: 0; z-index: 40; background: rgba(8,8,8,.97); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); display: flex; flex-direction: column; justify-content: center; padding: 96px 24px 32px; opacity: 0; transition: opacity .4s var(--ease); }
+.mmenu[hidden] { display: none; }
 .mmenu.open { opacity: 1; }
 .mmenu nav { display: grid; }
 .mm-l { display: flex; align-items: baseline; gap: 18px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.12); font: 600 clamp(28px, 7vw, 48px)/1.05 var(--bold); letter-spacing: -.02em; color: var(--off); transform: translateY(14px); opacity: 0; transition: transform .6s var(--ease), opacity .6s var(--ease), color .3s; }
@@ -539,8 +540,8 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 
 /* footer: the whole wordmark stays visible at every width */
 .foot { height: auto !important; }
-.giant { line-height: 1; padding: 18px 0 0; overflow: hidden; }
-.giant span { font-size: 31.5vw; line-height: .78; letter-spacing: -.06em; text-align: center; margin: 0; transform: translateY(var(--gy, 4%)); padding-bottom: .02em; }
+.giant { line-height: 1; padding: 18px 0 max(14px, 1.6vw); overflow: hidden; }
+.giant span { font-size: 31.5vw; line-height: .76; letter-spacing: -.06em; text-align: center; margin: 0; padding: .02em 0 .045em; transform: translateY(var(--gy, 0%)); }
 
 /* certifications page */
 .certs-page .hdr { position: absolute; }
@@ -602,3 +603,4 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .tab-c { font: 400 9px/12px var(--mono); color: #555; }
 .tab[aria-selected="true"] .tab-c { color: var(--dot); }
 @media (max-width: 1025.98px) { .tab-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; } .tab-name { flex: none; } }
+@media (max-width: 809px) { .prof-screen img { object-position: 50% 62%; } }

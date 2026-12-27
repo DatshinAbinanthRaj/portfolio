@@ -198,7 +198,7 @@ async function below() {
   if (!reduced && $(".faq")) {
     gsap.from(".faq-title > span", { opacity: 0, y: 40, duration: 1.4, stagger: 0.12, ease: "expo.out", scrollTrigger: { trigger: ".faq-title", start: "top 85%" } });
     gsap.from(".faq-item", { opacity: 0, y: 30, duration: 1.2, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".faq-items", start: "top 85%" } });
-    gsap.fromTo(".giant span", { "--gy": "40%" }, { "--gy": "6%", ease: "none", scrollTrigger: { trigger: ".foot", start: "top bottom", end: "bottom bottom", scrub: true } });
+    gsap.fromTo(".giant span", { "--gy": "30%" }, { "--gy": "0%", ease: "none", scrollTrigger: { trigger: ".foot", start: "top bottom", end: "bottom bottom", scrub: true } });
   }
   ScrollTrigger.refresh();
 }

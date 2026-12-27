@@ -10,7 +10,7 @@ const ext = (href) => /^https?:/.test(href) ? ` target="_blank" rel="noopener"` 
 const arrow = `<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1"/></svg>`;
 const btn = (b, cls = "") => `<a class="obtn ${cls}" href="${esc(b.href)}"${ext(b.href)}><span class="obtn-t"><span>${esc(b.label)}</span><span aria-hidden="true">${esc(b.label)}</span></span>${arrow}</a>`;
 const words = (s) => s.split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(" ");
-const sechead = (i, label, cls = "") => `<div class="sechead ${cls}"><span class="idx">[ ${i} / 09 ]</span><span class="lbl">${esc(label)}</span></div>`;
+const sechead = (i, label, cls = "", total = "09") => `<div class="sechead ${cls}"><span class="idx">[ ${i} / ${total} ]</span><span class="lbl">${esc(label)}</span></div>`;
 const ring = `<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="none" stroke="currentColor"/></svg>`;
 
 const head = (title, desc, path = "/", entry = "/src/main.js") => `<!doctype html>
@@ -282,7 +282,7 @@ const certPage = `${head(`Certifications & Badges | ${P.name}`, "Certificates, b
 ${header(false)}
 <main id="main">
   <section class="ch">
-    <div class="wrapw">${sechead("01", "CERTIFICATIONS & BADGES")}</div>
+    <div class="wrapw">${sechead("01", "CERTIFICATIONS & BADGES", "", "02")}</div>
     <h1 class="ch-title"><span>Always learning.</span><span class="dim">Always building.</span></h1>
     <p class="ch-intro">Engineering gave me a foundation in precision. Technology keeps giving me new questions to explore. These are some of the credentials and learning experiences behind my work.</p>
     <p class="ch-fine">Course certificates are listed as such; none is a proctored professional exam. Copies are shown with signatures and private QR codes blurred. VERIFY opens the link printed on the certificate.</p>
@@ -293,7 +293,7 @@ ${header(false)}
     <div class="cgrid">${Kc.map(certCard).join("")}</div>
   </section>
   <section class="cstack" aria-labelledby="stack-h">
-    <div class="wrapw">${sechead("02", "TOOLS I WORK WITH")}</div>
+    <div class="wrapw">${sechead("02", "TOOLS I WORK WITH", "", "02")}</div>
     <h2 class="h48 cstack-h" id="stack-h">Tools I've used in real work.</h2>
     <p class="b16 grey cstack-p">Grouped by where I use them. No skill bars: ask me about any of them.</p>
     <div class="cstack-g">${K.stack.map((g) => `<div class="sg"><h3>${esc(g.group.toUpperCase())}</h3><ul class="chips">${g.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${g.note ? `<p class="sg-note">${esc(g.note)}</p>` : ""}</div>`).join("")}</div>

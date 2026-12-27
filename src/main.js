@@ -216,14 +216,14 @@ function initRuleCards() {
     const f = document.createElement("figure");
     f.className = "rcard";
     const mono = `<span class="rc-mono">${li.dataset.i}</span>`;
-    f.innerHTML = `${li.dataset.img ? `<span class="rc-ph"><img src="${li.dataset.img}" alt="" width="168" height="210" decoding="async" style="object-position:${li.dataset.pos || "50% 22%"};transform-origin:${li.dataset.pos || "50% 22%"};transform:scale(${li.dataset.zoom || 1})"></span>` : mono}<figcaption><b>${li.dataset.p}</b>${li.dataset.r}<em>// INSPIRED BY</em></figcaption>`;
+    f.innerHTML = `${li.dataset.img ? `<span class="rc-ph"><img src="${li.dataset.img}" alt="" width="104" height="146" decoding="async" style="object-position:${li.dataset.pos || "50% 22%"};transform-origin:${li.dataset.pos || "50% 22%"};transform:scale(${li.dataset.zoom || 1})"></span>` : mono}<figcaption><b>${li.dataset.p}</b>${li.dataset.r}<em>// INSPIRED BY</em></figcaption>`;
     const im = f.querySelector("img");
     if (im) im.addEventListener("error", () => im.parentNode.replaceWith(Object.assign(document.createElement("span"), { className: "rc-mono", textContent: li.dataset.i })), { once: true });
-    f.dataset.r = (Math.random() * 12 - 6).toFixed(1);
+    f.dataset.r = (-8 + Math.random() * 3 - 1.5).toFixed(1);
     layer.appendChild(f);
     return f;
   };
-  const place = (f, x, y) => { x = Math.max(8, Math.min(x, innerWidth - (f.offsetWidth || 190) - 8)); y = Math.max(8, Math.min(y, innerHeight - (f.offsetHeight || 280) - 8)); const tilt = Math.max(-9, Math.min(9, (target.x - pos.x) * 0.12)); f.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${(+f.dataset.r + tilt).toFixed(2)}deg)`; };
+  const place = (f, x, y) => { x = Math.max(8, Math.min(x, innerWidth - (f.offsetWidth || 240) - 18)); y = Math.max(8, Math.min(y, innerHeight - (f.offsetHeight || 160) - 8)); const tilt = Math.max(-9, Math.min(9, (target.x - pos.x) * 0.12)); f.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${(+f.dataset.r + tilt).toFixed(2)}deg)`; };
   const retire = (f) => { if (!f) return; if (reduced) { f.remove(); return; } gsap.to(f, { opacity: 0, scale: 0.85, duration: 0.45, ease: "power2.out", onComplete: () => f.remove() }); };
   const tick = () => {
     raf = 0;
@@ -251,14 +251,14 @@ function initRuleCards() {
     list.addEventListener("pointermove", (e) => {
       last = { x: e.clientX, y: e.clientY };
       const li = e.target.closest("li");
-      if (li) show(li, e.clientX + 22, e.clientY - 150);
+      if (li) show(li, e.clientX + 20, e.clientY - 160);
     });
     list.addEventListener("pointerleave", () => { last = null; hide(); });
     // scrolling under a still pointer: follow whichever row is now beneath it
     addEventListener("scroll", () => {
       if (!last || !current) return;
       const el = document.elementFromPoint(last.x, last.y), li = el && el.closest(".rules-list li");
-      li ? show(li, last.x + 22, last.y - 150) : hide();
+      li ? show(li, last.x + 20, last.y - 160) : hide();
     }, { passive: true });
   } else {
     rows.forEach((li) => li.addEventListener("click", () => {

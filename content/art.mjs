@@ -1,6 +1,6 @@
 // Public-domain paintings and photographs from Wikimedia Commons used on the site.
 // id -> public/art/<id>.webp. crop = relative box [x0, y0, x1, y1] taken before resizing.
-const card = { size: [400, 560], fetchWidth: 960, position: "attention", quality: 78 };
+const card = { size: [400, 560], fetchWidth: 960, crop: [0.06, 0.06, 0.94, 0.94], position: "attention", quality: 78 };
 
 export const art = [
   // section images

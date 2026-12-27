@@ -1,5 +1,5 @@
 // Generates index.html, 404.html and public/sitemap.xml from content/site.mjs
-import { writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import * as C from "../content/site.mjs";
 import { art } from "../content/art.mjs";
 import * as K from "../content/certs.mjs";
@@ -173,11 +173,11 @@ const workSec = `<section class="work" id="work">
 </section>`;
 
 const R = C.rules;
-const initials = (n) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join("");
+const initials = (n) => (n === "Thalapathy Vijay" ? "V" : n.split(/\s+/).map((w) => w[0]).slice(0, 2).join(""));
 const rulesSec = `<section class="rules">
   <div class="rmarq" aria-hidden="true"><div class="rmarq-t">${Array.from({ length: 8 }, () => `<span>${R.marquee}</span><i></i>`).join("")}</div></div>
   <h2 class="sr">${esc(R.label)}</h2>
-  <p class="rules-intro">${R.introLines.map((l) => `<span>${esc(l)}</span>`).join("")}<small>${esc(R.note)}</small></p>
+  <p class="rules-intro">${R.introLines.map((l) => `<span>${esc(l)}</span>`).join("")}<small>${esc(R.note)} <a href="/credits">Image credits</a></small></p>
   <div class="hair"></div>
   <div class="wrapw rules-head">${sechead(R.index, R.label.toUpperCase())}</div>
   <div class="rules-glow" aria-hidden="true"></div>
@@ -213,7 +213,7 @@ const footBlock = (home) => `<div class="sign">
       <a href="${P.github}" target="_blank" rel="noopener">GITHUB</a>
       <a href="${P.certifications}">CERTIFICATIONS</a>
       <a href="${P.cv}" download>DOWNLOAD CV</a>
-      <span>PAINTINGS: PUBLIC DOMAIN, VIA WIKIMEDIA COMMONS</span>
+      <a href="/credits">IMAGE CREDITS</a>
       <a href="${home ? "#top" : "#main"}" class="totop">BACK TO TOP ↑</a>
     </div>
     <div class="giant" aria-hidden="true"><span>${esc(C.footer.wordmark)}</span></div>
@@ -287,7 +287,8 @@ ${header(false)}
     <p class="ch-intro">Engineering gave me a foundation in precision. Technology keeps giving me new questions to explore. These are some of the credentials and learning experiences behind my work.</p>
     <p class="ch-fine">Course certificates are listed as such; none is a proctored professional exam. Copies are shown with signatures and private QR codes blurred. VERIFY opens the link printed on the certificate.</p>
   </section>
-  <section class="cgrid-wrap" aria-label="Credentials">
+  <section class="cgrid-wrap" aria-labelledby="cred-h">
+    <h2 class="sr" id="cred-h">Credentials</h2>
     <div class="cfilters" role="group" aria-label="Filter credentials">${K.filters.map((f, i) => `<button type="button" class="cf" aria-pressed="${i === 0}" data-f="${esc(f)}">${esc(f)}</button>`).join("")}</div>
     <p class="ccount" aria-live="polite"><span>${Kc.length}</span> CREDENTIALS</p>
     <div class="cgrid">${Kc.map(certCard).join("")}</div>
@@ -311,8 +312,32 @@ ${header(false)}
 `;
 writeFileSync("certifications.html", certPage);
 
+// ---------- /credits (paintings, plus role-model photos when their files and credits are present)
+let people = [];
+try { people = JSON.parse(readFileSync("content/people-credits.json", "utf8")).filter((c) => existsSync(`public/people/${c.file}`)); } catch {}
+const commons = (t) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(t.replace(/ /g, "_"))}`;
+const creditsPage = `${head(`Image credits | ${P.name}`, "Sources and licences for the images used on datshinabinanth.com.", "/credits", "/src/certs.js")}
+<body class="certs-page">
+<a class="skip" href="#main">Skip to content</a>
+${header(false)}
+<main id="main">
+  <section class="ch">
+    <div class="wrapw">${sechead("01", "IMAGE CREDITS", "", "01")}</div>
+    <h1 class="ch-title"><span>Image credits.</span></h1>
+    <p class="ch-intro">Paintings are public domain, via Wikimedia Commons. They are cropped, resized and converted to WebP. Certificate copies are my own, with signatures and private QR codes blurred.</p>
+    <ul class="cred-list">${art.map((a) => { const [t, by] = a.caption.split(" // "); return `<li><b>${esc(t)}</b><span>${esc(by)}</span><span>Public domain</span><a href="${commons(a.title)}" target="_blank" rel="noopener">SOURCE ${arrow}</a></li>`; }).join("")}</ul>
+    ${people.length ? `<h2 class="h48 cstack-h">Role-model photographs</h2><p class="ch-fine">${esc(C.rules.note)} Photos are shown in black and white and cropped; adaptations are shared under the same licence where it requires that.</p>
+    <ul class="cred-list">${people.map((c) => `<li><b>${esc(c.rule)} · ${esc(c.person)}</b><span>${esc(c.credit)}</span><a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a><a href="${esc(c.source)}" target="_blank" rel="noopener">SOURCE ${arrow}</a>${c.modifications ? `<span>${esc(c.modifications)}</span>` : ""}</li>`).join("")}</ul>` : ""}
+  </section>
+  <section class="faq cert-foot">${footBlock(false)}</section>
+</main>
+</body>
+</html>
+`;
+writeFileSync("credits.html", creditsPage);
+
 mkdirSync("public", { recursive: true });
 writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${P.site}/</loc><changefreq>monthly</changefreq></url><url><loc>${P.site}/certifications</loc><changefreq>monthly</changefreq></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${P.site}/</loc><changefreq>monthly</changefreq></url><url><loc>${P.site}/certifications</loc><changefreq>monthly</changefreq></url><url><loc>${P.site}/credits</loc><changefreq>yearly</changefreq></url></urlset>
 `);
 console.log("pages built");

@@ -206,14 +206,14 @@ export const rules = {
   marquee: "WORK RULES",
   intro: "17 principles I work by. Inspired by people I admire.",
   introLines: ["17 principles I work by.", "Inspired by people I admire."],
-  note: "My own principles, inspired by these people. They are not quotations, and no endorsement is implied.",
+  note: "These are my personal working principles, inspired by people I admire. They are not quotations or endorsements.",
   // person: who inspired the rule; title verified Dec 2026 (sources in the delivery report)
   list: [
     { t: "START WITH THE RIGHT QUESTION.", p: "Sundar Pichai", r: "CEO, Google and Alphabet" },
     { t: "LOOK BEYOND THE FIRST ANSWER.", p: "Aravind Srinivas", r: "Co-founder and CEO, Perplexity" },
     { t: "BUILD THINGS THAT LAST.", p: "Shiv Nadar", r: "Founder, HCL" },
     { t: "UNDERSTAND THE PROBLEM DEEPLY.", p: "Sridhar Vembu", r: "Co-founder and Chief Scientist, Zoho" },
-    { t: "STAY GROUNDED AS YOU GROW.", p: "Vijay", r: "Chief Minister of Tamil Nadu; actor" },
+    { t: "STAY GROUNDED AS YOU GROW.", p: "Thalapathy Vijay", r: "Chief Minister of Tamil Nadu; actor" },
     { t: "QUESTION EVERY ASSUMPTION.", p: "Elon Musk", r: "Founder and CEO, SpaceX" },
     { t: "BUILD FOR REAL PEOPLE.", p: "Sam Altman", r: "CEO, OpenAI" },
     { t: "PUT SAFETY INTO THE DESIGN.", p: "Dario Amodei", r: "Co-founder and CEO, Anthropic" },

@@ -215,18 +215,20 @@ function initRuleCards() {
   const make = (li) => {
     const f = document.createElement("figure");
     f.className = "rcard";
-    const pic = li.dataset.img ? `<img src="${li.dataset.img}" alt="" width="168" height="210" decoding="async">` : `<span class="rc-mono">${li.dataset.i}</span>`;
-    f.innerHTML = `${pic}<figcaption><b>${li.dataset.p}</b>${li.dataset.r}<em>// INSPIRED BY</em></figcaption>`;
+    const mono = `<span class="rc-mono">${li.dataset.i}</span>`;
+    f.innerHTML = `${li.dataset.img ? `<img src="${li.dataset.img}" alt="" width="168" height="210" decoding="async">` : mono}<figcaption><b>${li.dataset.p}</b>${li.dataset.r}<em>// INSPIRED BY</em></figcaption>`;
+    const im = f.querySelector("img");
+    if (im) im.addEventListener("error", () => im.replaceWith(Object.assign(document.createElement("span"), { className: "rc-mono", textContent: li.dataset.i })), { once: true });
     f.dataset.r = (Math.random() * 12 - 6).toFixed(1);
     layer.appendChild(f);
     return f;
   };
   const place = (f, x, y) => { const tilt = Math.max(-9, Math.min(9, (target.x - pos.x) * 0.12)); f.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${(+f.dataset.r + tilt).toFixed(2)}deg)`; };
-  const retire = (f) => { if (!f) return; gsap.to(f, { opacity: 0, scale: 0.85, duration: 0.45, ease: "power2.out", onComplete: () => f.remove() }); };
+  const retire = (f) => { if (!f) return; if (reduced) { f.remove(); return; } gsap.to(f, { opacity: 0, scale: 0.85, duration: 0.45, ease: "power2.out", onComplete: () => f.remove() }); };
   const tick = () => {
     raf = 0;
     if (!current) return;
-    pos.x += (target.x - pos.x) * 0.18; pos.y += (target.y - pos.y) * 0.18;
+    const k = reduced ? 1 : 0.18; pos.x += (target.x - pos.x) * k; pos.y += (target.y - pos.y) * k;
     place(current, pos.x, pos.y);
     if (Math.abs(target.x - pos.x) > 0.3 || Math.abs(target.y - pos.y) > 0.3) raf = requestAnimationFrame(tick);
   };
@@ -239,7 +241,7 @@ function initRuleCards() {
     if (snap || !pos.x) pos = { x, y };
     target = { x, y };
     place(current, pos.x, pos.y);
-    gsap.fromTo(current, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" });
+    if (reduced) { current.style.opacity = 1; pos = { x, y }; } else gsap.fromTo(current, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" });
     if (!raf) raf = requestAnimationFrame(tick);
   };
   const hide = () => { rows.forEach((r) => r.classList.remove("on")); retire(current); current = null; activeRow = null; };

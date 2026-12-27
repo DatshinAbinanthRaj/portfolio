@@ -2,6 +2,8 @@ import "./style.css";
 import { initMenu } from "./nav.js";
 initMenu();
 
+if (document.getElementById("cdata")) {
+
 // filters
 const cards = [...document.querySelectorAll(".cc")], fbtn = [...document.querySelectorAll(".cf")], count = document.querySelector(".ccount span");
 fbtn.forEach((b) => b.addEventListener("click", () => {
@@ -45,3 +47,5 @@ addEventListener("keydown", (e) => {
     else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
   }
 });
+
+}

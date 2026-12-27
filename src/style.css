@@ -435,7 +435,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .blurwords .w { filter: none !important; opacity: 1 !important; }
-  .rcards { display: none; }
 }
 
 /* =============== Dec 2026 revision =============== */
@@ -602,3 +601,11 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .tab[aria-selected="true"] .tab-c { color: var(--dot); }
 @media (max-width: 1025.98px) { .tab-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; } .tab-name { flex: none; } }
 @media (max-width: 809px) { .prof-screen img { object-position: 50% 62%; } }
+.rules-intro small a { color: var(--off); border-bottom: 1px solid rgba(244,241,238,.4); }
+.cred-list { margin: 40px var(--pad) 0; border-top: 1px solid #222; }
+.cred-list li { display: grid; grid-template-columns: 2fr 1.4fr 1fr auto; gap: 8px 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid #222; font-size: 14px; line-height: 20px; color: #a9a9a9; }
+.cred-list b { color: #eee; font-weight: 400; }
+.cred-list a { font: 400 10px/12px var(--mono); color: var(--off); display: inline-flex; gap: 6px; align-items: center; }
+@media (max-width: 809px) { .cred-list li { grid-template-columns: 1fr; } }
+.cc-meta, .cc-note, .ccount, .ch-fine, .sg-note, .tab-legend, .pane-meta, .pane-priv { color: #9a9a9a; }
+@media (max-width: 809px) { .foot-row a { padding: 6px 0; } }

@@ -27,3 +27,9 @@ python3 scripts/make-cv.py   # rebuild the public CV PDF (no phone number)
 Vercel project `portfolio` deploys from this repo; `main` is production. Branch previews are created automatically.
 Rollback: Vercel dashboard > Deployments > Instant Rollback, or revert the merge commit on `main`.
 Older designs remain in branches `ascend-2026`, `redesign-2026` and in the `main` history.
+
+## Role-model photos (rules 001–017)
+The hover cards show initials until a photo file exists. To add photos you have the rights to use:
+1. Put `rule-NN.webp` files in `public/people/` (NN = 01–17). Leave out any rule without a cleared photo (rule 04 today); its card keeps the initials.
+2. Add `content/people-credits.json`: an array of `{ "rule": "001", "person": "...", "file": "rule-01.webp", "credit": "...", "license": "CC BY-SA 4.0", "licenseUrl": "...", "source": "...", "modifications": "Cropped, converted to greyscale WebP" }`.
+3. `npm run build`. The cards pick up the files and `/credits` lists each photo's source, credit, licence and changes.

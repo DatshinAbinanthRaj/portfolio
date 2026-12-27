@@ -234,7 +234,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .story-glow { height: 160px; margin-bottom: -40px; background: radial-gradient(60% 100% at 50% 100%, rgba(110,16,6,.3), rgba(0,0,0,0) 70%); }
 .story-panel { position: relative; border-radius: 80px 80px 0 0; overflow: hidden; padding: 30px 0 190px; background: #050505; }
 .story-bg { position: absolute; inset: 0; }
-.story-bg img { width: 100%; height: 118%; object-fit: cover; object-position: 50% 40%; transform: translateY(var(--y, 0)); }
+.story-bg img { width: 100%; height: 118%; object-fit: cover; object-position: 50% 40%; transform: translateY(var(--y, 0)); filter: saturate(.55) brightness(.78) contrast(1.12); }
 .story-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.1) 30%, rgba(0,0,0,.25) 70%, #000 100%); }
 .story-panel > .wrapw { position: relative; }
 .story-title { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; margin: 36px auto 34px; font-size: 64px; line-height: 64px; letter-spacing: -1px; color: var(--g233); }
@@ -281,6 +281,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hnav { width: auto; padding: 0 20px; gap: 48px; }
   .sechead { display: flex; justify-content: space-between; }
   .hero-title { top: calc(47% + 0px); font-size: 74px; line-height: 69px; letter-spacing: -3.7px; }
+  .partners { bottom: 130px; }
   .about { height: 1842px; }
   .about-pin { padding-top: 306px; height: 1566px; }
   .about-in { top: 296px; width: 432px; transform: none; }
@@ -347,6 +348,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hero { height: 100svh; min-height: 640px; }
   .hero-stage { width: 280px; height: 260px; top: 96px; }
   .hero-title { top: 38%; font-size: clamp(28px, 8vw, 39px); line-height: .9; letter-spacing: -.05em; padding: 0 8px; }
+  .partners { bottom: 0; }
   .partners-l { margin-bottom: 0; position: absolute; left: 0; right: 0; bottom: 330px; }
   .marq { opacity: 0; height: 40px; }
   .wm { font-size: 16px; padding: 0 30px; }
